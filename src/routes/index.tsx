@@ -173,13 +173,14 @@ function Hero() {
           transition={{ duration: 0.8, delay: 0.85 }}
           className="mt-10 flex flex-col sm:flex-row gap-3"
         >
-          <a
-            href={MAILTO}
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow"
+          <button
+            type="button"
+            onClick={openContact}
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow cursor-pointer"
           >
             Let's Work Together
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a>
+          </button>
           <a
             href="#work"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/30 px-6 py-3.5 text-sm font-medium text-foreground hover:border-primary/60 hover:bg-card/60 transition-all"
