@@ -300,7 +300,7 @@ function About() {
 
         <Reveal delay={3}>
           <div className="mt-14">
-            <CTAButton href={MAILTO}>Start a Project</CTAButton>
+            <CTAButton onClick={useOpenContact()}>Start a Project</CTAButton>
           </div>
         </Reveal>
       </div>
