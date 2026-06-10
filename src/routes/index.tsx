@@ -5,7 +5,7 @@ import {
   ArrowRight,
   Mail,
   Instagram,
-  Play,
+  
   Sparkles,
   Eye,
   Lightbulb,
