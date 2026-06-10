@@ -10,33 +10,61 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicUploadPortfolioVideoRouteImport } from './routes/api/public/upload-portfolio-video'
+import { Route as ApiPublicPortfolioSlotsRouteImport } from './routes/api/public/portfolio-slots'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicUploadPortfolioVideoRoute =
+  ApiPublicUploadPortfolioVideoRouteImport.update({
+    id: '/api/public/upload-portfolio-video',
+    path: '/api/public/upload-portfolio-video',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicPortfolioSlotsRoute = ApiPublicPortfolioSlotsRouteImport.update({
+  id: '/api/public/portfolio-slots',
+  path: '/api/public/portfolio-slots',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/portfolio-slots': typeof ApiPublicPortfolioSlotsRoute
+  '/api/public/upload-portfolio-video': typeof ApiPublicUploadPortfolioVideoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/portfolio-slots': typeof ApiPublicPortfolioSlotsRoute
+  '/api/public/upload-portfolio-video': typeof ApiPublicUploadPortfolioVideoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/portfolio-slots': typeof ApiPublicPortfolioSlotsRoute
+  '/api/public/upload-portfolio-video': typeof ApiPublicUploadPortfolioVideoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/portfolio-slots'
+    | '/api/public/upload-portfolio-video'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/api/public/portfolio-slots' | '/api/public/upload-portfolio-video'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/portfolio-slots'
+    | '/api/public/upload-portfolio-video'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicPortfolioSlotsRoute: typeof ApiPublicPortfolioSlotsRoute
+  ApiPublicUploadPortfolioVideoRoute: typeof ApiPublicUploadPortfolioVideoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +76,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/upload-portfolio-video': {
+      id: '/api/public/upload-portfolio-video'
+      path: '/api/public/upload-portfolio-video'
+      fullPath: '/api/public/upload-portfolio-video'
+      preLoaderRoute: typeof ApiPublicUploadPortfolioVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/portfolio-slots': {
+      id: '/api/public/portfolio-slots'
+      path: '/api/public/portfolio-slots'
+      fullPath: '/api/public/portfolio-slots'
+      preLoaderRoute: typeof ApiPublicPortfolioSlotsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicPortfolioSlotsRoute: ApiPublicPortfolioSlotsRoute,
+  ApiPublicUploadPortfolioVideoRoute: ApiPublicUploadPortfolioVideoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

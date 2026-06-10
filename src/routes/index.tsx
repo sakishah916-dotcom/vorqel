@@ -5,7 +5,7 @@ import {
   ArrowRight,
   Mail,
   Instagram,
-  Play,
+  
   Sparkles,
   Eye,
   Lightbulb,
@@ -15,6 +15,7 @@ import {
   Wand2,
 } from "lucide-react";
 import { ContactModal } from "@/components/ContactModal";
+import { PortfolioMedia } from "@/components/PortfolioMedia";
 
 const ContactCtx = createContext<() => void>(() => {});
 const useOpenContact = () => useContext(ContactCtx);
@@ -312,78 +313,9 @@ function About() {
   );
 }
 
-type Project = {
-  title: string;
-  desc: string;
-  tag: string;
-  orientation: "vertical" | "horizontal";
-};
-
-function ProjectCard({ p }: { p: Project }) {
-  const aspect = p.orientation === "vertical" ? "aspect-[9/16]" : "aspect-[16/9]";
-  return (
-    <Reveal>
-      <div className="hover-glow group cursor-pointer rounded-2xl border border-border bg-card/40 overflow-hidden">
-        <div
-          className={`relative ${aspect} overflow-hidden bg-gradient-to-br from-secondary to-background`}
-        >
-          {/* Decorative placeholder visual */}
-          <div className="absolute inset-0 grid-noise opacity-60" />
-          <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl transition-all duration-700 group-hover:scale-150" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-background/60 backdrop-blur transition-transform duration-500 group-hover:scale-110 group-hover:border-primary">
-              <Play className="h-6 w-6 text-foreground translate-x-0.5" fill="currentColor" />
-            </div>
-          </div>
-          <div className="absolute top-4 left-4 text-[10px] tracking-[0.25em] uppercase text-muted-foreground">
-            {p.tag}
-          </div>
-        </div>
-        <div className="p-5">
-          <h3 className="font-display text-lg font-semibold text-foreground">{p.title}</h3>
-          <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-        </div>
-      </div>
-    </Reveal>
-  );
-}
 
 function Work() {
-  const vertical: Project[] = [
-    {
-      title: "Short-Form Edit 01",
-      desc: "Fast-paced vertical edit built around a single retention hook.",
-      tag: "Short Form",
-      orientation: "vertical",
-    },
-    {
-      title: "Creator Reel 02",
-      desc: "Psychology-driven pacing for sustained viewer attention.",
-      tag: "Reels",
-      orientation: "vertical",
-    },
-    {
-      title: "Motion Story 03",
-      desc: "Typography motion blended with narrative voiceover.",
-      tag: "Motion",
-      orientation: "vertical",
-    },
-  ];
-  const horizontal: Project[] = [
-    {
-      title: "Brand Story 04",
-      desc: "Long-form narrative edit with motion graphics and color treatment.",
-      tag: "Long Form",
-      orientation: "horizontal",
-    },
-    {
-      title: "Motion Reel 05",
-      desc: "Animated identity sequence designed for product launch.",
-      tag: "Reel",
-      orientation: "horizontal",
-    },
-  ];
-
+  const openContact = useOpenContact();
   return (
     <section id="work" className="relative py-32 md:py-40 border-t border-border">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
@@ -393,21 +325,11 @@ function Work() {
           subtitle="A collection of my best work in short-form editing and motion graphics."
         />
 
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {vertical.map((p) => (
-            <ProjectCard key={p.title} p={p} />
-          ))}
-        </div>
-
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
-          {horizontal.map((p) => (
-            <ProjectCard key={p.title} p={p} />
-          ))}
-        </div>
+        <PortfolioMedia />
 
         <Reveal>
           <div className="mt-14">
-            <CTAButton onClick={useOpenContact()}>Let's Discuss Your Project</CTAButton>
+            <CTAButton onClick={openContact}>Let's Discuss Your Project</CTAButton>
           </div>
         </Reveal>
       </div>
