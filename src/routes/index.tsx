@@ -313,41 +313,6 @@ function About() {
   );
 }
 
-type Project = {
-  title: string;
-  desc: string;
-  tag: string;
-  orientation: "vertical" | "horizontal";
-};
-
-function ProjectCard({ p }: { p: Project }) {
-  const aspect = p.orientation === "vertical" ? "aspect-[9/16]" : "aspect-[16/9]";
-  return (
-    <Reveal>
-      <div className="hover-glow group cursor-pointer rounded-2xl border border-border bg-card/40 overflow-hidden">
-        <div
-          className={`relative ${aspect} overflow-hidden bg-gradient-to-br from-secondary to-background`}
-        >
-          {/* Decorative placeholder visual */}
-          <div className="absolute inset-0 grid-noise opacity-60" />
-          <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl transition-all duration-700 group-hover:scale-150" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-background/60 backdrop-blur transition-transform duration-500 group-hover:scale-110 group-hover:border-primary">
-              <Play className="h-6 w-6 text-foreground translate-x-0.5" fill="currentColor" />
-            </div>
-          </div>
-          <div className="absolute top-4 left-4 text-[10px] tracking-[0.25em] uppercase text-muted-foreground">
-            {p.tag}
-          </div>
-        </div>
-        <div className="p-5">
-          <h3 className="font-display text-lg font-semibold text-foreground">{p.title}</h3>
-          <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-        </div>
-      </div>
-    </Reveal>
-  );
-}
 
 function Work() {
   const openContact = useOpenContact();
