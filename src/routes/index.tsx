@@ -606,16 +606,20 @@ function Footer() {
 }
 
 function Index() {
+  const [contactOpen, setContactOpen] = useState(false);
   return (
-    <main className="relative bg-background text-foreground">
-      <Nav />
-      <Hero />
-      <About />
-      <Work />
-      <WhyMe />
-      <Process />
-      <FinalCTA />
-      <Footer />
-    </main>
+    <ContactCtx.Provider value={() => setContactOpen(true)}>
+      <main className="relative bg-background text-foreground">
+        <Nav />
+        <Hero />
+        <About />
+        <Work />
+        <WhyMe />
+        <Process />
+        <FinalCTA />
+        <Footer />
+      </main>
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+    </ContactCtx.Provider>
   );
 }
