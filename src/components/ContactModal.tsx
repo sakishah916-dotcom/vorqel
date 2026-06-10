@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight, Instagram, CheckCircle2 } from "lucide-react";
 
-const INSTAGRAM_URL_FALLBACK = "https://www.instagram.com/vorqel/";
+
 const INSTAGRAM = "https://www.instagram.com/vorqel/";
 
 const PROJECT_TYPES = [
