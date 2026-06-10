@@ -349,41 +349,7 @@ function ProjectCard({ p }: { p: Project }) {
 }
 
 function Work() {
-  const vertical: Project[] = [
-    {
-      title: "Short-Form Edit 01",
-      desc: "Fast-paced vertical edit built around a single retention hook.",
-      tag: "Short Form",
-      orientation: "vertical",
-    },
-    {
-      title: "Creator Reel 02",
-      desc: "Psychology-driven pacing for sustained viewer attention.",
-      tag: "Reels",
-      orientation: "vertical",
-    },
-    {
-      title: "Motion Story 03",
-      desc: "Typography motion blended with narrative voiceover.",
-      tag: "Motion",
-      orientation: "vertical",
-    },
-  ];
-  const horizontal: Project[] = [
-    {
-      title: "Brand Story 04",
-      desc: "Long-form narrative edit with motion graphics and color treatment.",
-      tag: "Long Form",
-      orientation: "horizontal",
-    },
-    {
-      title: "Motion Reel 05",
-      desc: "Animated identity sequence designed for product launch.",
-      tag: "Reel",
-      orientation: "horizontal",
-    },
-  ];
-
+  const openContact = useOpenContact();
   return (
     <section id="work" className="relative py-32 md:py-40 border-t border-border">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
@@ -393,21 +359,11 @@ function Work() {
           subtitle="A collection of my best work in short-form editing and motion graphics."
         />
 
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {vertical.map((p) => (
-            <ProjectCard key={p.title} p={p} />
-          ))}
-        </div>
-
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
-          {horizontal.map((p) => (
-            <ProjectCard key={p.title} p={p} />
-          ))}
-        </div>
+        <PortfolioMedia />
 
         <Reveal>
           <div className="mt-14">
-            <CTAButton onClick={useOpenContact()}>Let's Discuss Your Project</CTAButton>
+            <CTAButton onClick={openContact}>Let's Discuss Your Project</CTAButton>
           </div>
         </Reveal>
       </div>
