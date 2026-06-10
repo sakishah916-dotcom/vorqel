@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      contact_submissions: {
+        Row: {
+          budget: string
+          contact_info: string
+          contact_method: string
+          created_at: string
+          description: string
+          email_sent: boolean
+          id: string
+          instagram_username: string | null
+          name: string
+          project_type: string
+        }
+        Insert: {
+          budget: string
+          contact_info: string
+          contact_method: string
+          created_at?: string
+          description: string
+          email_sent?: boolean
+          id?: string
+          instagram_username?: string | null
+          name: string
+          project_type: string
+        }
+        Update: {
+          budget?: string
+          contact_info?: string
+          contact_method?: string
+          created_at?: string
+          description?: string
+          email_sent?: boolean
+          id?: string
+          instagram_username?: string | null
+          name?: string
+          project_type?: string
+        }
+        Relationships: []
+      }
       portfolio_slots: {
         Row: {
           description: string
