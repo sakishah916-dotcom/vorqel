@@ -495,7 +495,7 @@ function Process() {
 
         <Reveal>
           <div className="mt-16">
-            <CTAButton href={MAILTO}>
+            <CTAButton onClick={useOpenContact()}>
               <MessageSquare className="h-4 w-4" /> Contact Me
             </CTAButton>
           </div>
