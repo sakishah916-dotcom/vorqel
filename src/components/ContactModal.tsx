@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight, Instagram, CheckCircle2 } from "lucide-react";
 
-const EMAIL = "theeditrommofficial@gmail.com";
+
 const INSTAGRAM = "https://www.instagram.com/vorqel/";
 
 const PROJECT_TYPES = [
@@ -63,7 +63,9 @@ export function ContactModal({
     };
   }, [open, onClose]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -87,24 +89,31 @@ export function ContactModal({
       return;
     }
 
-    const subject = `New Project Inquiry — ${name}`;
-    const body = [
-      `Name: ${name}`,
-      `Project Type: ${form.projectType}`,
-      `Budget: ${form.budget}`,
-      `Preferred Contact: ${form.contactMethod}`,
-      `Contact Info: ${contactInfo}`,
-      ``,
-      `Project Description:`,
-      description,
-    ].join("\n");
-
-    // Open user's mail client with the structured message (no backend required).
-    const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailto;
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/public/submit-contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name,
+          projectType: form.projectType,
+          description,
+          budget: form.budget,
+          contactMethod: form.contactMethod,
+          contactInfo,
+        }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data?.error ?? "Could not send. Please try again.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) =>
@@ -271,10 +280,13 @@ export function ContactModal({
 
                     <button
                       type="submit"
-                      className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow"
+                      disabled={submitting}
+                      className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      Send Message
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      {submitting ? "Sending..." : "Send Message"}
+                      {!submitting && (
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      )}
                     </button>
 
                     <div className="relative my-2">
