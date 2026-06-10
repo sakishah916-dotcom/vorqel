@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 import {
   ArrowRight,
   Mail,
@@ -14,6 +14,10 @@ import {
   Palette,
   Wand2,
 } from "lucide-react";
+import { ContactModal } from "@/components/ContactModal";
+
+const ContactCtx = createContext<() => void>(() => {});
+const useOpenContact = () => useContext(ContactCtx);
 
 export const Route = createFileRoute("/")({
   head: () => ({
