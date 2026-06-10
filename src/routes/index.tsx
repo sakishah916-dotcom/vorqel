@@ -75,6 +75,7 @@ function Reveal({
 }
 
 function Nav() {
+  const openContact = useOpenContact();
   return (
     <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/40 border-b border-border">
       <div className="mx-auto max-w-7xl px-6 md:px-10 h-16 flex items-center justify-between">
@@ -91,20 +92,22 @@ function Nav() {
           <a href="#about" className="hover:text-foreground transition-colors">About</a>
           <a href="#work" className="hover:text-foreground transition-colors">Work</a>
           <a href="#process" className="hover:text-foreground transition-colors">Process</a>
-          <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
+          <button type="button" onClick={openContact} className="hover:text-foreground transition-colors cursor-pointer">Contact</button>
         </nav>
-        <a
-          href={MAILTO}
-          className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary-glow transition-colors"
+        <button
+          type="button"
+          onClick={openContact}
+          className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary-glow transition-colors cursor-pointer"
         >
           Hire Me <ArrowRight className="h-3.5 w-3.5" />
-        </a>
+        </button>
       </div>
     </header>
   );
 }
 
 function Hero() {
+  const openContact = useOpenContact();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
