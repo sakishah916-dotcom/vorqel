@@ -403,7 +403,7 @@ function Work() {
 
         <Reveal>
           <div className="mt-14">
-            <CTAButton href={MAILTO}>Let's Discuss Your Project</CTAButton>
+            <CTAButton onClick={useOpenContact()}>Let's Discuss Your Project</CTAButton>
           </div>
         </Reveal>
       </div>
