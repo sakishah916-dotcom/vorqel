@@ -510,6 +510,7 @@ function Process() {
 }
 
 function FinalCTA() {
+  const openContact = useOpenContact();
   return (
     <section id="contact" className="relative py-32 md:py-44 border-t border-border overflow-hidden">
       <div className="absolute inset-0 grid-noise opacity-40" />
@@ -532,14 +533,15 @@ function FinalCTA() {
         </Reveal>
         <Reveal delay={3}>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a
-              href={MAILTO}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow"
+            <button
+              type="button"
+              onClick={openContact}
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow cursor-pointer"
             >
               <Mail className="h-4 w-4" />
-              Send Email
+              Start a Project
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
+            </button>
             <a
               href={INSTAGRAM}
               target="_blank"
@@ -552,12 +554,13 @@ function FinalCTA() {
           </div>
         </Reveal>
         <Reveal delay={4}>
-          <a
-            href={MAILTO}
-            className="mt-8 inline-block text-sm text-muted-foreground hover:text-primary transition-colors"
+          <button
+            type="button"
+            onClick={openContact}
+            className="mt-8 inline-block text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer"
           >
             {EMAIL}
-          </a>
+          </button>
         </Reveal>
       </div>
     </section>
