@@ -280,10 +280,13 @@ export function ContactModal({
 
                     <button
                       type="submit"
-                      className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow"
+                      disabled={submitting}
+                      className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      Send Message
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      {submitting ? "Sending..." : "Send Message"}
+                      {!submitting && (
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      )}
                     </button>
 
                     <div className="relative my-2">
