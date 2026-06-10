@@ -15,6 +15,7 @@ import {
   Wand2,
 } from "lucide-react";
 import { ContactModal } from "@/components/ContactModal";
+import { PortfolioMedia } from "@/components/PortfolioMedia";
 
 const ContactCtx = createContext<() => void>(() => {});
 const useOpenContact = () => useContext(ContactCtx);
