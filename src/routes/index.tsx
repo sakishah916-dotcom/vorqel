@@ -227,25 +227,25 @@ function SectionHeading({
 }
 
 function CTAButton({
-  href,
+  onClick,
   children,
   variant = "primary",
 }: {
-  href: string;
+  onClick: () => void;
   children: React.ReactNode;
   variant?: "primary" | "ghost";
 }) {
   const base =
-    "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-all";
+    "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-all cursor-pointer";
   const styles =
     variant === "primary"
       ? "bg-primary text-primary-foreground hover:bg-primary-glow purple-glow"
       : "border border-border bg-card/30 text-foreground hover:border-primary/60";
   return (
-    <a href={href} className={`${base} ${styles}`}>
+    <button type="button" onClick={onClick} className={`${base} ${styles}`}>
       {children}
       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-    </a>
+    </button>
   );
 }
 
