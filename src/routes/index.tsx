@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 import {
   ArrowRight,
   Mail,
@@ -14,6 +14,10 @@ import {
   Palette,
   Wand2,
 } from "lucide-react";
+import { ContactModal } from "@/components/ContactModal";
+
+const ContactCtx = createContext<() => void>(() => {});
+const useOpenContact = () => useContext(ContactCtx);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,6 +75,7 @@ function Reveal({
 }
 
 function Nav() {
+  const openContact = useOpenContact();
   return (
     <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/40 border-b border-border">
       <div className="mx-auto max-w-7xl px-6 md:px-10 h-16 flex items-center justify-between">
@@ -87,20 +92,22 @@ function Nav() {
           <a href="#about" className="hover:text-foreground transition-colors">About</a>
           <a href="#work" className="hover:text-foreground transition-colors">Work</a>
           <a href="#process" className="hover:text-foreground transition-colors">Process</a>
-          <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
+          <button type="button" onClick={openContact} className="hover:text-foreground transition-colors cursor-pointer">Contact</button>
         </nav>
-        <a
-          href={MAILTO}
-          className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary-glow transition-colors"
+        <button
+          type="button"
+          onClick={openContact}
+          className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary-glow transition-colors cursor-pointer"
         >
           Hire Me <ArrowRight className="h-3.5 w-3.5" />
-        </a>
+        </button>
       </div>
     </header>
   );
 }
 
 function Hero() {
+  const openContact = useOpenContact();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
@@ -166,13 +173,14 @@ function Hero() {
           transition={{ duration: 0.8, delay: 0.85 }}
           className="mt-10 flex flex-col sm:flex-row gap-3"
         >
-          <a
-            href={MAILTO}
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow"
+          <button
+            type="button"
+            onClick={openContact}
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow cursor-pointer"
           >
             Let's Work Together
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a>
+          </button>
           <a
             href="#work"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/30 px-6 py-3.5 text-sm font-medium text-foreground hover:border-primary/60 hover:bg-card/60 transition-all"
@@ -223,25 +231,25 @@ function SectionHeading({
 }
 
 function CTAButton({
-  href,
+  onClick,
   children,
   variant = "primary",
 }: {
-  href: string;
+  onClick: () => void;
   children: React.ReactNode;
   variant?: "primary" | "ghost";
 }) {
   const base =
-    "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-all";
+    "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-all cursor-pointer";
   const styles =
     variant === "primary"
       ? "bg-primary text-primary-foreground hover:bg-primary-glow purple-glow"
       : "border border-border bg-card/30 text-foreground hover:border-primary/60";
   return (
-    <a href={href} className={`${base} ${styles}`}>
+    <button type="button" onClick={onClick} className={`${base} ${styles}`}>
       {children}
       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-    </a>
+    </button>
   );
 }
 
@@ -296,7 +304,7 @@ function About() {
 
         <Reveal delay={3}>
           <div className="mt-14">
-            <CTAButton href={MAILTO}>Start a Project</CTAButton>
+            <CTAButton onClick={useOpenContact()}>Start a Project</CTAButton>
           </div>
         </Reveal>
       </div>
@@ -399,7 +407,7 @@ function Work() {
 
         <Reveal>
           <div className="mt-14">
-            <CTAButton href={MAILTO}>Let's Discuss Your Project</CTAButton>
+            <CTAButton onClick={useOpenContact()}>Let's Discuss Your Project</CTAButton>
           </div>
         </Reveal>
       </div>
@@ -491,7 +499,7 @@ function Process() {
 
         <Reveal>
           <div className="mt-16">
-            <CTAButton href={MAILTO}>
+            <CTAButton onClick={useOpenContact()}>
               <MessageSquare className="h-4 w-4" /> Contact Me
             </CTAButton>
           </div>
@@ -502,6 +510,7 @@ function Process() {
 }
 
 function FinalCTA() {
+  const openContact = useOpenContact();
   return (
     <section id="contact" className="relative py-32 md:py-44 border-t border-border overflow-hidden">
       <div className="absolute inset-0 grid-noise opacity-40" />
@@ -524,14 +533,15 @@ function FinalCTA() {
         </Reveal>
         <Reveal delay={3}>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a
-              href={MAILTO}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow"
+            <button
+              type="button"
+              onClick={openContact}
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow cursor-pointer"
             >
               <Mail className="h-4 w-4" />
-              Send Email
+              Start a Project
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
+            </button>
             <a
               href={INSTAGRAM}
               target="_blank"
@@ -544,12 +554,13 @@ function FinalCTA() {
           </div>
         </Reveal>
         <Reveal delay={4}>
-          <a
-            href={MAILTO}
-            className="mt-8 inline-block text-sm text-muted-foreground hover:text-primary transition-colors"
+          <button
+            type="button"
+            onClick={openContact}
+            className="mt-8 inline-block text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer"
           >
             {EMAIL}
-          </a>
+          </button>
         </Reveal>
       </div>
     </section>
@@ -595,16 +606,20 @@ function Footer() {
 }
 
 function Index() {
+  const [contactOpen, setContactOpen] = useState(false);
   return (
-    <main className="relative bg-background text-foreground">
-      <Nav />
-      <Hero />
-      <About />
-      <Work />
-      <WhyMe />
-      <Process />
-      <FinalCTA />
-      <Footer />
-    </main>
+    <ContactCtx.Provider value={() => setContactOpen(true)}>
+      <main className="relative bg-background text-foreground">
+        <Nav />
+        <Hero />
+        <About />
+        <Work />
+        <WhyMe />
+        <Process />
+        <FinalCTA />
+        <Footer />
+      </main>
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+    </ContactCtx.Provider>
   );
 }
