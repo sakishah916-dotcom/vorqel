@@ -14,7 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      portfolio_slots: {
+        Row: {
+          description: string
+          id: string
+          orientation: string
+          position: number
+          storage_path: string | null
+          tag: string
+          title: string
+          updated_at: string
+          video_url: string | null
+        }
+        Insert: {
+          description?: string
+          id: string
+          orientation: string
+          position: number
+          storage_path?: string | null
+          tag?: string
+          title?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Update: {
+          description?: string
+          id?: string
+          orientation?: string
+          position?: number
+          storage_path?: string | null
+          tag?: string
+          title?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
