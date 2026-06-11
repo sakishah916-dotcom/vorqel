@@ -121,6 +121,19 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      // Ctrl + Alt + V -> open admin
+      if (e.ctrlKey && e.altKey && (e.key === "v" || e.key === "V")) {
+        e.preventDefault();
+        router.navigate({ to: "/admin" });
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -129,3 +142,4 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
+
