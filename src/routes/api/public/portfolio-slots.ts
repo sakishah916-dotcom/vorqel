@@ -30,7 +30,10 @@ export const Route = createFileRoute("/api/public/portfolio-slots")({
                 .createSignedUrl(slot.storage_path, SIGNED_URL_TTL);
               url = signed?.signedUrl ?? null;
             }
-            return { ...slot, video_url: url };
+            // Strip storage_path from public response to avoid leaking
+            // private bucket object paths.
+            const { storage_path: _omit, ...safe } = slot;
+            return { ...safe, video_url: url };
           }),
         );
 
