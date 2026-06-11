@@ -90,7 +90,14 @@ export const Route = createFileRoute("/api/public/admin-projects")({
 
           case "update": {
             const patch = body.patch ?? {};
-            const safe: Record<string, unknown> = { updated_at: new Date().toISOString() };
+            const safe: {
+              updated_at: string;
+              title?: string;
+              description?: string;
+              tag?: string;
+              featured?: boolean;
+              orientation?: "vertical" | "horizontal";
+            } = { updated_at: new Date().toISOString() };
             if (typeof patch.title === "string") safe.title = patch.title.slice(0, 200);
             if (typeof patch.description === "string")
               safe.description = patch.description.slice(0, 1000);
@@ -107,6 +114,7 @@ export const Route = createFileRoute("/api/public/admin-projects")({
             if (error) return json({ error: error.message }, 500);
             return json({ project: data });
           }
+
 
           case "toggle_featured": {
             const { data: cur } = await supabaseAdmin

@@ -80,7 +80,12 @@ export const Route = createFileRoute("/api/public/upload-portfolio-video")({
           return json({ error: "Upload failed" }, 500);
         }
 
-        const update: Record<string, unknown> = { updated_at: new Date().toISOString() };
+        const update: {
+          updated_at: string;
+          storage_path?: string;
+          video_url?: string | null;
+          thumbnail_path?: string;
+        } = { updated_at: new Date().toISOString() };
         if (isVideo) {
           update.storage_path = path;
           update.video_url = null;
@@ -92,6 +97,7 @@ export const Route = createFileRoute("/api/public/upload-portfolio-video")({
           .from("portfolio_slots")
           .update(update)
           .eq("id", slotId);
+
 
         if (updateErr) {
           console.error("Slot update failed:", updateErr);
