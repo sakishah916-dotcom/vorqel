@@ -10,39 +10,44 @@ export const Route = createFileRoute("/api/public/portfolio-slots")({
       GET: async () => {
         const { data: slots, error } = await supabaseAdmin
           .from("portfolio_slots")
-          .select("id, orientation, position, title, description, tag, video_url, storage_path, updated_at")
+          .select(
+            "id, orientation, position, title, description, tag, video_url, storage_path, thumbnail_path, featured, updated_at",
+          )
+          .order("featured", { ascending: false })
           .order("orientation", { ascending: false })
           .order("position", { ascending: true });
 
         if (error) {
-          return new Response(
-            JSON.stringify({ error: "Failed to load slots" }),
-            { status: 500, headers: { "content-type": "application/json" } },
-          );
+          return new Response(JSON.stringify({ error: "Failed to load slots" }), {
+            status: 500,
+            headers: { "content-type": "application/json" },
+          });
         }
 
         const withUrls = await Promise.all(
           (slots ?? []).map(async (slot) => {
-            let url: string | null = null;
+            let url: string | null = slot.video_url ?? null;
             if (slot.storage_path) {
               const { data: signed } = await supabaseAdmin.storage
                 .from(BUCKET)
                 .createSignedUrl(slot.storage_path, SIGNED_URL_TTL);
               url = signed?.signedUrl ?? null;
             }
-            // Strip storage_path from public response to avoid leaking
-            // private bucket object paths.
-            const { storage_path: _omit, ...safe } = slot;
-            return { ...safe, video_url: url };
+            let thumb: string | null = null;
+            if (slot.thumbnail_path) {
+              const { data: signed } = await supabaseAdmin.storage
+                .from(BUCKET)
+                .createSignedUrl(slot.thumbnail_path, SIGNED_URL_TTL);
+              thumb = signed?.signedUrl ?? null;
+            }
+            const { storage_path: _o, thumbnail_path: _t, ...safe } = slot;
+            return { ...safe, video_url: url, thumbnail_url: thumb };
           }),
         );
 
         return new Response(JSON.stringify({ slots: withUrls }), {
           status: 200,
-          headers: {
-            "content-type": "application/json",
-            "cache-control": "no-store",
-          },
+          headers: { "content-type": "application/json", "cache-control": "no-store" },
         });
       },
     },

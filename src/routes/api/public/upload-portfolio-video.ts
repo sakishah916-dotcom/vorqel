@@ -3,9 +3,10 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { isValidPasscode } from "@/lib/admin.server";
 
 const BUCKET = "portfolio-videos";
-const MAX_BYTES = 200 * 1024 * 1024; // 200 MB
-const ALLOWED_TYPES = new Set(["video/mp4", "video/quicktime", "video/webm"]);
-const ALLOWED_SLOTS = new Set(["v1", "v2", "v3", "h1", "h2"]);
+const MAX_VIDEO_BYTES = 200 * 1024 * 1024; // 200 MB
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
+const ALLOWED_VIDEO = new Set(["video/mp4", "video/quicktime", "video/webm"]);
+const ALLOWED_IMAGE = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -19,9 +20,7 @@ export const Route = createFileRoute("/api/public/upload-portfolio-video")({
     handlers: {
       POST: async ({ request }) => {
         const passcode = request.headers.get("x-admin-passcode");
-        if (!isValidPasscode(passcode)) {
-          return json({ error: "Unauthorized" }, 401);
-        }
+        if (!isValidPasscode(passcode)) return json({ error: "Unauthorized" }, 401);
 
         let form: FormData;
         try {
@@ -31,62 +30,74 @@ export const Route = createFileRoute("/api/public/upload-portfolio-video")({
         }
 
         const slotId = String(form.get("slotId") ?? "");
+        const kind = String(form.get("kind") ?? "video"); // "video" | "thumbnail"
         const file = form.get("file");
 
-        if (!ALLOWED_SLOTS.has(slotId)) {
+        if (!slotId || slotId.length > 64 || !/^[a-zA-Z0-9_-]+$/.test(slotId)) {
           return json({ error: "Invalid slot" }, 400);
         }
-        if (!(file instanceof File)) {
-          return json({ error: "Missing file" }, 400);
+        if (!(file instanceof File)) return json({ error: "Missing file" }, 400);
+
+        const isVideo = kind === "video";
+        const allowed = isVideo ? ALLOWED_VIDEO : ALLOWED_IMAGE;
+        const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+
+        if (file.size === 0 || file.size > maxBytes) {
+          return json({ error: `File too large (max ${maxBytes / 1024 / 1024} MB)` }, 400);
         }
-        if (file.size === 0 || file.size > MAX_BYTES) {
-          return json({ error: "File too large (max 200 MB)" }, 400);
-        }
-        if (!ALLOWED_TYPES.has(file.type)) {
-          return json({ error: "Only MP4, MOV, or WebM accepted" }, 400);
+        if (!allowed.has(file.type)) {
+          return json(
+            { error: isVideo ? "Only MP4, MOV, or WebM accepted" : "Only JPG, PNG, WebP, AVIF accepted" },
+            400,
+          );
         }
 
-        // Look up existing slot for replacement
         const { data: existing, error: fetchErr } = await supabaseAdmin
           .from("portfolio_slots")
-          .select("storage_path")
+          .select("storage_path, thumbnail_path")
           .eq("id", slotId)
           .maybeSingle();
 
-        if (fetchErr || !existing) {
-          return json({ error: "Slot not found" }, 404);
+        if (fetchErr || !existing) return json({ error: "Slot not found" }, 404);
+
+        const prevPath = isVideo ? existing.storage_path : existing.thumbnail_path;
+        if (prevPath) {
+          await supabaseAdmin.storage.from(BUCKET).remove([prevPath]);
         }
 
-        // Delete previous file (best effort)
-        if (existing.storage_path) {
-          await supabaseAdmin.storage.from(BUCKET).remove([existing.storage_path]);
-        }
-
-        const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "mp4";
-        const safeExt = ext.length <= 5 ? ext : "mp4";
-        const path = `${slotId}/${Date.now()}.${safeExt}`;
+        const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || (isVideo ? "mp4" : "jpg");
+        const safeExt = ext.length <= 5 ? ext : isVideo ? "mp4" : "jpg";
+        const folder = isVideo ? slotId : `thumbs/${slotId}`;
+        const path = `${folder}/${Date.now()}.${safeExt}`;
 
         const arrayBuffer = await file.arrayBuffer();
         const { error: uploadErr } = await supabaseAdmin.storage
           .from(BUCKET)
-          .upload(path, arrayBuffer, {
-            contentType: file.type,
-            upsert: true,
-          });
+          .upload(path, arrayBuffer, { contentType: file.type, upsert: true });
 
         if (uploadErr) {
           console.error("Storage upload failed:", uploadErr);
           return json({ error: "Upload failed" }, 500);
         }
 
+        const update: {
+          updated_at: string;
+          storage_path?: string;
+          video_url?: string | null;
+          thumbnail_path?: string;
+        } = { updated_at: new Date().toISOString() };
+        if (isVideo) {
+          update.storage_path = path;
+          update.video_url = null;
+        } else {
+          update.thumbnail_path = path;
+        }
+
         const { error: updateErr } = await supabaseAdmin
           .from("portfolio_slots")
-          .update({
-            storage_path: path,
-            video_url: null,
-            updated_at: new Date().toISOString(),
-          })
+          .update(update)
           .eq("id", slotId);
+
 
         if (updateErr) {
           console.error("Slot update failed:", updateErr);

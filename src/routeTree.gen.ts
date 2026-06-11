@@ -10,15 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminInquiriesRouteImport } from './routes/admin.inquiries'
 import { Route as ApiPublicUploadPortfolioVideoRouteImport } from './routes/api/public/upload-portfolio-video'
 import { Route as ApiPublicSubmitContactRouteImport } from './routes/api/public/submit-contact'
 import { Route as ApiPublicPortfolioSlotsRouteImport } from './routes/api/public/portfolio-slots'
 import { Route as ApiPublicListInquiriesRouteImport } from './routes/api/public/list-inquiries'
+import { Route as ApiPublicAdminProjectsRouteImport } from './routes/api/public/admin-projects'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminInquiriesRoute = AdminInquiriesRouteImport.update({
@@ -47,10 +54,17 @@ const ApiPublicListInquiriesRoute = ApiPublicListInquiriesRouteImport.update({
   path: '/api/public/list-inquiries',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAdminProjectsRoute = ApiPublicAdminProjectsRouteImport.update({
+  id: '/api/public/admin-projects',
+  path: '/api/public/admin-projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/': typeof AdminIndexRoute
+  '/api/public/admin-projects': typeof ApiPublicAdminProjectsRoute
   '/api/public/list-inquiries': typeof ApiPublicListInquiriesRoute
   '/api/public/portfolio-slots': typeof ApiPublicPortfolioSlotsRoute
   '/api/public/submit-contact': typeof ApiPublicSubmitContactRoute
@@ -59,6 +73,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin': typeof AdminIndexRoute
+  '/api/public/admin-projects': typeof ApiPublicAdminProjectsRoute
   '/api/public/list-inquiries': typeof ApiPublicListInquiriesRoute
   '/api/public/portfolio-slots': typeof ApiPublicPortfolioSlotsRoute
   '/api/public/submit-contact': typeof ApiPublicSubmitContactRoute
@@ -68,6 +84,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/': typeof AdminIndexRoute
+  '/api/public/admin-projects': typeof ApiPublicAdminProjectsRoute
   '/api/public/list-inquiries': typeof ApiPublicListInquiriesRoute
   '/api/public/portfolio-slots': typeof ApiPublicPortfolioSlotsRoute
   '/api/public/submit-contact': typeof ApiPublicSubmitContactRoute
@@ -78,6 +96,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin/inquiries'
+    | '/admin/'
+    | '/api/public/admin-projects'
     | '/api/public/list-inquiries'
     | '/api/public/portfolio-slots'
     | '/api/public/submit-contact'
@@ -86,6 +106,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin/inquiries'
+    | '/admin'
+    | '/api/public/admin-projects'
     | '/api/public/list-inquiries'
     | '/api/public/portfolio-slots'
     | '/api/public/submit-contact'
@@ -94,6 +116,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin/inquiries'
+    | '/admin/'
+    | '/api/public/admin-projects'
     | '/api/public/list-inquiries'
     | '/api/public/portfolio-slots'
     | '/api/public/submit-contact'
@@ -103,6 +127,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminInquiriesRoute: typeof AdminInquiriesRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  ApiPublicAdminProjectsRoute: typeof ApiPublicAdminProjectsRoute
   ApiPublicListInquiriesRoute: typeof ApiPublicListInquiriesRoute
   ApiPublicPortfolioSlotsRoute: typeof ApiPublicPortfolioSlotsRoute
   ApiPublicSubmitContactRoute: typeof ApiPublicSubmitContactRoute
@@ -116,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/inquiries': {
@@ -153,12 +186,21 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicListInquiriesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/admin-projects': {
+      id: '/api/public/admin-projects'
+      path: '/api/public/admin-projects'
+      fullPath: '/api/public/admin-projects'
+      preLoaderRoute: typeof ApiPublicAdminProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminInquiriesRoute: AdminInquiriesRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  ApiPublicAdminProjectsRoute: ApiPublicAdminProjectsRoute,
   ApiPublicListInquiriesRoute: ApiPublicListInquiriesRoute,
   ApiPublicPortfolioSlotsRoute: ApiPublicPortfolioSlotsRoute,
   ApiPublicSubmitContactRoute: ApiPublicSubmitContactRoute,
