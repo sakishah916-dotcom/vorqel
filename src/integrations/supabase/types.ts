@@ -56,33 +56,39 @@ export type Database = {
       portfolio_slots: {
         Row: {
           description: string
+          featured: boolean
           id: string
           orientation: string
           position: number
           storage_path: string | null
           tag: string
+          thumbnail_path: string | null
           title: string
           updated_at: string
           video_url: string | null
         }
         Insert: {
           description?: string
-          id: string
+          featured?: boolean
+          id?: string
           orientation: string
           position: number
           storage_path?: string | null
           tag?: string
+          thumbnail_path?: string | null
           title?: string
           updated_at?: string
           video_url?: string | null
         }
         Update: {
           description?: string
+          featured?: boolean
           id?: string
           orientation?: string
           position?: number
           storage_path?: string | null
           tag?: string
+          thumbnail_path?: string | null
           title?: string
           updated_at?: string
           video_url?: string | null
