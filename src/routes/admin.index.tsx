@@ -403,6 +403,7 @@ function ProjectRow({
   const [title, setTitle] = useState(project.title);
   const [description, setDescription] = useState(project.description);
   const [tag, setTag] = useState(project.tag);
+  const [tools, setTools] = useState((project.tools_used ?? []).join(", "));
   const [saving, setSaving] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const videoRef = useRef<HTMLInputElement>(null);
@@ -412,10 +413,19 @@ function ProjectRow({
     setTitle(project.title);
     setDescription(project.description);
     setTag(project.tag);
-  }, [project.title, project.description, project.tag]);
+    setTools((project.tools_used ?? []).join(", "));
+  }, [project.title, project.description, project.tag, project.tools_used]);
 
+  const parsedTools = tools
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+  const originalTools = (project.tools_used ?? []).join("|");
   const dirty =
-    title !== project.title || description !== project.description || tag !== project.tag;
+    title !== project.title ||
+    description !== project.description ||
+    tag !== project.tag ||
+    parsedTools.join("|") !== originalTools;
 
   const save = async () => {
     setSaving(true);
@@ -423,7 +433,7 @@ function ProjectRow({
       await api({
         action: "update",
         id: project.id,
-        patch: { title, description, tag },
+        patch: { title, description, tag, tools_used: parsedTools },
       });
       await onChange();
     } finally {
