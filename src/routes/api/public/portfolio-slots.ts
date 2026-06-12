@@ -11,7 +11,7 @@ export const Route = createFileRoute("/api/public/portfolio-slots")({
         const { data: slots, error } = await supabaseAdmin
           .from("portfolio_slots")
           .select(
-            "id, orientation, position, title, description, tag, video_url, storage_path, thumbnail_path, featured, updated_at",
+            "id, orientation, position, title, description, tag, tools_used, video_url, storage_path, thumbnail_path, featured, updated_at",
           )
           .order("featured", { ascending: false })
           .order("orientation", { ascending: false })
@@ -41,7 +41,12 @@ export const Route = createFileRoute("/api/public/portfolio-slots")({
               thumb = signed?.signedUrl ?? null;
             }
             const { storage_path: _o, thumbnail_path: _t, ...safe } = slot;
-            return { ...safe, video_url: url, thumbnail_url: thumb };
+            return {
+              ...safe,
+              tools_used: Array.isArray(slot.tools_used) ? slot.tools_used : [],
+              video_url: url,
+              thumbnail_url: thumb,
+            };
           }),
         );
 
