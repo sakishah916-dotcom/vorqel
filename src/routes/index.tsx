@@ -262,11 +262,11 @@ function About() {
   ];
 
   return (
-    <section id="about" className="relative py-32 md:py-40">
+    <section id="about" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <SectionHeading eyebrow="About Me" title="A self-taught editor obsessed with retention." />
 
-        <div className="mt-14 grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div className="mt-11 grid lg:grid-cols-12 gap-10 lg:gap-16">
           <Reveal delay={1} className="lg:col-span-7 space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
             <p>
               I am <span className="text-foreground font-medium">AbdulRahman</span>, a self-taught
@@ -304,7 +304,7 @@ function About() {
         </div>
 
         <Reveal delay={3}>
-          <div className="mt-14">
+          <div className="mt-11">
             <CTAButton onClick={useOpenContact()}>Start a Project</CTAButton>
           </div>
         </Reveal>
@@ -317,7 +317,7 @@ function About() {
 function Work() {
   const openContact = useOpenContact();
   return (
-    <section id="work" className="relative py-32 md:py-40 border-t border-border">
+    <section id="work" className="relative py-24 md:py-32 border-t border-border">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <SectionHeading
           eyebrow="Selected Projects"
@@ -328,7 +328,7 @@ function Work() {
         <PortfolioMedia />
 
         <Reveal>
-          <div className="mt-14">
+          <div className="mt-11">
             <CTAButton onClick={openContact}>Let's Discuss Your Project</CTAButton>
           </div>
         </Reveal>
@@ -362,11 +362,11 @@ function WhyMe() {
   ];
 
   return (
-    <section className="relative py-32 md:py-40 border-t border-border">
+    <section className="relative py-24 md:py-32 border-t border-border">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <SectionHeading eyebrow="Why Me" title="Why Clients Choose My Work" />
 
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {items.map((it, i) => (
             <Reveal key={it.title} delay={i}>
               <div className="hover-glow h-full rounded-2xl border border-border bg-card/40 p-6">
@@ -394,11 +394,11 @@ function Process() {
   ];
 
   return (
-    <section id="process" className="relative py-32 md:py-40 border-t border-border">
+    <section id="process" className="relative py-24 md:py-32 border-t border-border">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <SectionHeading eyebrow="How It Works" title="Simple Process" />
 
-        <div className="mt-16 relative">
+        <div className="mt-12 relative">
           <div className="absolute left-0 right-0 top-7 h-px bg-border hidden md:block" />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6">
             {steps.map((s, i) => (
@@ -420,7 +420,7 @@ function Process() {
         </div>
 
         <Reveal>
-          <div className="mt-16">
+          <div className="mt-12">
             <CTAButton onClick={useOpenContact()}>
               <MessageSquare className="h-4 w-4" /> Contact Me
             </CTAButton>
@@ -434,7 +434,7 @@ function Process() {
 function FinalCTA() {
   const openContact = useOpenContact();
   return (
-    <section id="contact" className="relative py-32 md:py-44 border-t border-border overflow-hidden">
+    <section id="contact" className="relative py-24 md:py-36 border-t border-border overflow-hidden">
       <div className="absolute inset-0 grid-noise opacity-40" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[700px] rounded-full bg-primary/15 blur-[140px]" />
 
