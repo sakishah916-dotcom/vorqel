@@ -238,6 +238,26 @@ export function ContactModal({
                       />
                     </Field>
 
+                    <Field label="Project Goal">
+                      <select
+                        required
+                        value={form.projectGoal}
+                        onChange={(e) =>
+                          update("projectGoal", e.target.value as FormState["projectGoal"])
+                        }
+                        className={inputCls}
+                      >
+                        <option value="" disabled>
+                          Select a goal…
+                        </option>
+                        {PROJECT_GOALS.map((g) => (
+                          <option key={g} value={g}>
+                            {g}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+
                     <Field label="Project Description">
                       <textarea
                         required
