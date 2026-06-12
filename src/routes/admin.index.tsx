@@ -548,6 +548,12 @@ function ProjectRow({
               rows={2}
               className="w-full rounded-lg border border-border bg-background/60 px-3 py-2 text-sm focus:outline-none focus:border-primary/60"
             />
+            <input
+              value={tools}
+              onChange={(e) => setTools(e.target.value)}
+              placeholder="Tools used (comma separated) — e.g. DaVinci Resolve, Photoshop"
+              className="w-full rounded-lg border border-border bg-background/60 px-3 py-2 text-sm focus:outline-none focus:border-primary/60"
+            />
 
             <div className="flex flex-wrap items-center gap-2">
               <button
