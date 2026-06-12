@@ -107,6 +107,7 @@ export const Route = createFileRoute("/api/public/submit-contact")({
             const lines = [
               `Name: ${name}`,
               `Project Type: ${projectType}`,
+              `Project Goal: ${projectGoal}`,
               `Budget: ${budget}`,
               `Preferred Contact: ${contactMethod}`,
               `Contact Info: ${contactInfo}`,
@@ -120,6 +121,7 @@ export const Route = createFileRoute("/api/public/submit-contact")({
               <h2 style="margin:0 0 12px">New Project Inquiry</h2>
               <p><strong>Name:</strong> ${escapeHtml(name)}</p>
               <p><strong>Project Type:</strong> ${escapeHtml(projectType)}</p>
+              <p><strong>Project Goal:</strong> ${escapeHtml(projectGoal)}</p>
               <p><strong>Budget:</strong> ${escapeHtml(budget)}</p>
               <p><strong>Preferred Contact:</strong> ${escapeHtml(contactMethod)}</p>
               <p><strong>Contact Info:</strong> ${escapeHtml(contactInfo)}</p>
