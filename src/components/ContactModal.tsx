@@ -12,12 +12,27 @@ const PROJECT_TYPES = [
   "Other",
 ] as const;
 
-const BUDGETS = ["Under $100", "$100–300", "$300–500", "$500+"] as const;
+const BUDGETS = [
+  "Under $100",
+  "$100–300",
+  "$300–500",
+  "$500–1000",
+  "$1000+",
+] as const;
 const CONTACT_METHODS = ["Email", "Instagram"] as const;
+const PROJECT_GOALS = [
+  "Grow Audience",
+  "Increase Engagement",
+  "Improve Retention",
+  "Promote Product or Service",
+  "Build Personal Brand",
+  "Other",
+] as const;
 
 type FormState = {
   name: string;
   projectType: (typeof PROJECT_TYPES)[number] | "";
+  projectGoal: (typeof PROJECT_GOALS)[number] | "";
   description: string;
   budget: (typeof BUDGETS)[number] | "";
   contactMethod: (typeof CONTACT_METHODS)[number] | "";
@@ -27,6 +42,7 @@ type FormState = {
 const initial: FormState = {
   name: "",
   projectType: "",
+  projectGoal: "",
   description: "",
   budget: "",
   contactMethod: "",
@@ -76,6 +92,7 @@ export function ContactModal({
     if (
       !name ||
       !form.projectType ||
+      !form.projectGoal ||
       !description ||
       !form.budget ||
       !form.contactMethod ||
@@ -97,6 +114,7 @@ export function ContactModal({
         body: JSON.stringify({
           name,
           projectType: form.projectType,
+          projectGoal: form.projectGoal,
           description,
           budget: form.budget,
           contactMethod: form.contactMethod,
