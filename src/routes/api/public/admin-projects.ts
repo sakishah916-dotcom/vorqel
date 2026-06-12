@@ -29,6 +29,7 @@ type Action =
         tag: string;
         featured: boolean;
         orientation: "vertical" | "horizontal";
+        tools_used: string[];
       }>;
     }
   | { action: "delete"; id: string }
@@ -97,6 +98,7 @@ export const Route = createFileRoute("/api/public/admin-projects")({
               tag?: string;
               featured?: boolean;
               orientation?: "vertical" | "horizontal";
+              tools_used?: string[];
             } = { updated_at: new Date().toISOString() };
             if (typeof patch.title === "string") safe.title = patch.title.slice(0, 200);
             if (typeof patch.description === "string")
@@ -105,6 +107,11 @@ export const Route = createFileRoute("/api/public/admin-projects")({
             if (typeof patch.featured === "boolean") safe.featured = patch.featured;
             if (patch.orientation && ["vertical", "horizontal"].includes(patch.orientation))
               safe.orientation = patch.orientation;
+            if (Array.isArray(patch.tools_used))
+              safe.tools_used = patch.tools_used
+                .map((t) => String(t).trim().slice(0, 60))
+                .filter(Boolean)
+                .slice(0, 12);
             const { data, error } = await supabaseAdmin
               .from("portfolio_slots")
               .update(safe)

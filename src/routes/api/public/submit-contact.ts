@@ -14,8 +14,22 @@ const PROJECT_TYPES = new Set([
   "YouTube Editing",
   "Other",
 ]);
-const BUDGETS = new Set(["Under $100", "$100–300", "$300–500", "$500+"]);
+const BUDGETS = new Set([
+  "Under $100",
+  "$100–300",
+  "$300–500",
+  "$500–1000",
+  "$1000+",
+]);
 const CONTACT_METHODS = new Set(["Email", "Instagram"]);
+const PROJECT_GOALS = new Set([
+  "Grow Audience",
+  "Increase Engagement",
+  "Improve Retention",
+  "Promote Product or Service",
+  "Build Personal Brand",
+  "Other",
+]);
 
 export const Route = createFileRoute("/api/public/submit-contact")({
   server: {
@@ -30,6 +44,7 @@ export const Route = createFileRoute("/api/public/submit-contact")({
 
         const name = String(body.name ?? "").trim();
         const projectType = String(body.projectType ?? "").trim();
+        const projectGoal = String(body.projectGoal ?? "").trim();
         const description = String(body.description ?? "").trim();
         const budget = String(body.budget ?? "").trim();
         const contactMethod = String(body.contactMethod ?? "").trim();
@@ -38,6 +53,7 @@ export const Route = createFileRoute("/api/public/submit-contact")({
         if (
           !name ||
           !projectType ||
+          !projectGoal ||
           !description ||
           !budget ||
           !contactMethod ||
@@ -53,6 +69,7 @@ export const Route = createFileRoute("/api/public/submit-contact")({
           return json({ error: "Inputs too long" }, 400);
         }
         if (!PROJECT_TYPES.has(projectType)) return json({ error: "Invalid project type" }, 400);
+        if (!PROJECT_GOALS.has(projectGoal)) return json({ error: "Invalid project goal" }, 400);
         if (!BUDGETS.has(budget)) return json({ error: "Invalid budget" }, 400);
         if (!CONTACT_METHODS.has(contactMethod)) return json({ error: "Invalid contact method" }, 400);
 
@@ -66,6 +83,7 @@ export const Route = createFileRoute("/api/public/submit-contact")({
           .insert({
             name,
             project_type: projectType,
+            project_goal: projectGoal,
             description,
             budget,
             contact_method: contactMethod,
@@ -89,6 +107,7 @@ export const Route = createFileRoute("/api/public/submit-contact")({
             const lines = [
               `Name: ${name}`,
               `Project Type: ${projectType}`,
+              `Project Goal: ${projectGoal}`,
               `Budget: ${budget}`,
               `Preferred Contact: ${contactMethod}`,
               `Contact Info: ${contactInfo}`,
@@ -102,6 +121,7 @@ export const Route = createFileRoute("/api/public/submit-contact")({
               <h2 style="margin:0 0 12px">New Project Inquiry</h2>
               <p><strong>Name:</strong> ${escapeHtml(name)}</p>
               <p><strong>Project Type:</strong> ${escapeHtml(projectType)}</p>
+              <p><strong>Project Goal:</strong> ${escapeHtml(projectGoal)}</p>
               <p><strong>Budget:</strong> ${escapeHtml(budget)}</p>
               <p><strong>Preferred Contact:</strong> ${escapeHtml(contactMethod)}</p>
               <p><strong>Contact Info:</strong> ${escapeHtml(contactInfo)}</p>
