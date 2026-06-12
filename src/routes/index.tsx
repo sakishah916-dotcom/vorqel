@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { ContactModal } from "@/components/ContactModal";
 import { PortfolioMedia } from "@/components/PortfolioMedia";
+import { Magnetic } from "@/components/Magnetic";
 
 const ContactCtx = createContext<() => void>(() => {});
 const useOpenContact = () => useContext(ContactCtx);
@@ -95,13 +96,15 @@ function Nav() {
           <a href="#process" className="hover:text-foreground transition-colors">Process</a>
           <button type="button" onClick={openContact} className="hover:text-foreground transition-colors cursor-pointer">Contact</button>
         </nav>
-        <button
-          type="button"
-          onClick={openContact}
-          className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary-glow transition-colors cursor-pointer"
-        >
-          Hire Me <ArrowRight className="h-3.5 w-3.5" />
-        </button>
+        <Magnetic className="hidden sm:inline-flex">
+          <button
+            type="button"
+            onClick={openContact}
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:bg-primary-glow transition-colors cursor-pointer"
+          >
+            Hire Me <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </Magnetic>
       </div>
     </header>
   );
@@ -174,14 +177,16 @@ function Hero() {
           transition={{ duration: 0.8, delay: 0.85 }}
           className="mt-10 flex flex-col sm:flex-row gap-3"
         >
-          <button
-            type="button"
-            onClick={openContact}
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow cursor-pointer"
-          >
-            Let's Work Together
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </button>
+          <Magnetic>
+            <button
+              type="button"
+              onClick={openContact}
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow cursor-pointer"
+            >
+              Let's Work Together
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </button>
+          </Magnetic>
           <a
             href="#work"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/30 px-6 py-3.5 text-sm font-medium text-foreground hover:border-primary/60 hover:bg-card/60 transition-all"
@@ -247,10 +252,12 @@ function CTAButton({
       ? "bg-primary text-primary-foreground hover:bg-primary-glow purple-glow"
       : "border border-border bg-card/30 text-foreground hover:border-primary/60";
   return (
-    <button type="button" onClick={onClick} className={`${base} ${styles}`}>
-      {children}
-      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-    </button>
+    <Magnetic className="inline-block">
+      <button type="button" onClick={onClick} className={`${base} ${styles}`}>
+        {children}
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+      </button>
+    </Magnetic>
   );
 }
 
@@ -455,15 +462,17 @@ function FinalCTA() {
         </Reveal>
         <Reveal delay={3}>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={openContact}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow cursor-pointer"
-            >
-              <Mail className="h-4 w-4" />
-              Start a Project
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
+            <Magnetic>
+              <button
+                type="button"
+                onClick={openContact}
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground hover:bg-primary-glow transition-all purple-glow cursor-pointer"
+              >
+                <Mail className="h-4 w-4" />
+                Start a Project
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </Magnetic>
             <a
               href={INSTAGRAM}
               target="_blank"
