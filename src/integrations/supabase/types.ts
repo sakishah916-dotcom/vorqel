@@ -25,6 +25,7 @@ export type Database = {
           id: string
           instagram_username: string | null
           name: string
+          project_goal: string | null
           project_type: string
         }
         Insert: {
@@ -37,6 +38,7 @@ export type Database = {
           id?: string
           instagram_username?: string | null
           name: string
+          project_goal?: string | null
           project_type: string
         }
         Update: {
@@ -49,6 +51,7 @@ export type Database = {
           id?: string
           instagram_username?: string | null
           name?: string
+          project_goal?: string | null
           project_type?: string
         }
         Relationships: []
@@ -64,6 +67,7 @@ export type Database = {
           tag: string
           thumbnail_path: string | null
           title: string
+          tools_used: string[]
           updated_at: string
           video_url: string | null
         }
@@ -77,6 +81,7 @@ export type Database = {
           tag?: string
           thumbnail_path?: string | null
           title?: string
+          tools_used?: string[]
           updated_at?: string
           video_url?: string | null
         }
@@ -90,6 +95,7 @@ export type Database = {
           tag?: string
           thumbnail_path?: string | null
           title?: string
+          tools_used?: string[]
           updated_at?: string
           video_url?: string | null
         }
