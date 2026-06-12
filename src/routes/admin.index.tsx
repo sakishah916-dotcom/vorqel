@@ -52,6 +52,7 @@ type Project = {
   title: string;
   description: string;
   tag: string;
+  tools_used: string[];
   video_url: string | null;
   storage_path: string | null;
   thumbnail_path: string | null;
