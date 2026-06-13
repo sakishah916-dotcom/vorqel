@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { isValidPasscode } from "@/lib/admin.server";
 
 const BUCKET = "portfolio-videos";
@@ -21,6 +20,7 @@ export const Route = createFileRoute("/api/public/upload-portfolio-video")({
       POST: async ({ request }) => {
         const passcode = request.headers.get("x-admin-passcode");
         if (!isValidPasscode(passcode)) return json({ error: "Unauthorized" }, 401);
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
         let form: FormData;
         try {
@@ -59,11 +59,6 @@ export const Route = createFileRoute("/api/public/upload-portfolio-video")({
           .maybeSingle();
 
         if (fetchErr || !existing) return json({ error: "Slot not found" }, 404);
-
-        const prevPath = isVideo ? existing.storage_path : existing.thumbnail_path;
-        if (prevPath) {
-          await supabaseAdmin.storage.from(BUCKET).remove([prevPath]);
-        }
 
         const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || (isVideo ? "mp4" : "jpg");
         const safeExt = ext.length <= 5 ? ext : isVideo ? "mp4" : "jpg";

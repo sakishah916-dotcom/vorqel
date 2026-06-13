@@ -16,14 +16,20 @@ export type PortfolioSlot = {
   updated_at: string;
 };
 
-export function PortfolioMedia() {
+export function PortfolioMedia({ previewPasscode }: { previewPasscode?: string } = {}) {
   const [slots, setSlots] = useState<PortfolioSlot[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeSlot, setActiveSlot] = useState<PortfolioSlot | null>(null);
 
   const loadSlots = useCallback(async () => {
     try {
-      const res = await fetch("/api/public/portfolio-slots", { cache: "no-store" });
+      const res = await fetch(
+        previewPasscode ? "/api/public/portfolio-slots?preview=true" : "/api/public/portfolio-slots",
+        {
+          cache: "no-store",
+          headers: previewPasscode ? { "x-admin-passcode": previewPasscode } : undefined,
+        },
+      );
       const json = await res.json();
       setSlots(json.slots ?? []);
     } catch (err) {
@@ -31,14 +37,11 @@ export function PortfolioMedia() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [previewPasscode]);
 
   useEffect(() => {
     loadSlots();
   }, [loadSlots]);
-
-  const vertical = slots.filter((s) => s.orientation === "vertical");
-  const horizontal = slots.filter((s) => s.orientation === "horizontal");
 
   return (
     <>
@@ -48,18 +51,12 @@ export function PortfolioMedia() {
         </div>
       ) : (
         <>
-          {vertical.length > 0 && (
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {vertical.map((s) => (
-                <VideoCard key={s.id} slot={s} onOpen={() => setActiveSlot(s)} />
-              ))}
-            </div>
-          )}
-
-          {horizontal.length > 0 && (
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
-              {horizontal.map((s) => (
-                <VideoCard key={s.id} slot={s} onOpen={() => setActiveSlot(s)} />
+          {slots.length > 0 && (
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-6 gap-5 items-start">
+              {slots.map((s) => (
+                <div key={s.id} className={s.orientation === "vertical" ? "sm:col-span-2" : "sm:col-span-3"}>
+                  <VideoCard slot={s} onOpen={() => setActiveSlot(s)} />
+                </div>
               ))}
             </div>
           )}

@@ -56,6 +56,27 @@ export type Database = {
         }
         Relationships: []
       }
+      portfolio_publications: {
+        Row: {
+          id: boolean
+          projects: Json
+          published_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: boolean
+          projects?: Json
+          published_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          projects?: Json
+          published_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       portfolio_slots: {
         Row: {
           description: string
