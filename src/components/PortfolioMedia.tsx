@@ -96,7 +96,7 @@ function VideoCard({ slot, onOpen }: { slot: PortfolioSlot; onOpen: () => void }
       data-cursor={slot.video_url ? "video" : undefined}
       className={`group relative rounded-2xl border border-border bg-card/40 overflow-hidden transition-all duration-500 ${
         slot.video_url ? "cursor-pointer" : "cursor-default"
-      } ${hovering && slot.video_url ? "scale-[1.015] border-primary/60 shadow-[0_20px_60px_-20px_color-mix(in_oklab,var(--primary)_55%,transparent)]" : ""}`}
+      } ${hovering && slot.video_url ? "scale-[1.015]" : ""}`}
     >
       <div className={`relative ${aspect} overflow-hidden bg-gradient-to-br from-secondary to-background`}>
         {slot.thumbnail_url && (
@@ -118,7 +118,7 @@ function VideoCard({ slot, onOpen }: { slot: PortfolioSlot; onOpen: () => void }
             loop
             preload="metadata"
             className={`absolute inset-0 h-full w-full object-cover transition-[filter] duration-500 ${
-              hovering ? "contrast-110 saturate-110" : ""
+              hovering ? "contrast-110" : ""
             }`}
           />
         ) : !slot.thumbnail_url ? (
@@ -127,17 +127,6 @@ function VideoCard({ slot, onOpen }: { slot: PortfolioSlot; onOpen: () => void }
             <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl transition-all duration-700 group-hover:scale-150" />
           </>
         ) : null}
-
-        {/* Subtle purple accent on hover */}
-        <div
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-            hovering && slot.video_url ? "opacity-100" : "opacity-0"
-          }`}
-          style={{
-            background:
-              "linear-gradient(180deg, color-mix(in oklab, var(--primary) 0%, transparent) 0%, color-mix(in oklab, var(--primary) 22%, transparent) 100%)",
-          }}
-        />
 
         <div
           className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
