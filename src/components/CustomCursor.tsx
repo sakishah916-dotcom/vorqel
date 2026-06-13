@@ -16,7 +16,7 @@ export function CustomCursor() {
     syncPointer();
     pointer.addEventListener("change", syncPointer);
     return () => pointer.removeEventListener("change", syncPointer);
-  }, [enabled]);
+  }, []);
 
   useEffect(() => {
     if (!enabled) return;
@@ -72,7 +72,7 @@ export function CustomCursor() {
       window.removeEventListener("mouseleave", onLeave);
       document.documentElement.classList.remove("cursor-none-root");
     };
-  }, []);
+  }, [enabled]);
 
   if (!enabled) return null;
 
