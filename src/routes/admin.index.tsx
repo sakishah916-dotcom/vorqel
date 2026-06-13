@@ -194,5 +194,13 @@ function SortableProject({ project, passcode, api, refresh, setPreviewing }: { p
 }
 
 function PreviewModal({ passcode, onClose }: { passcode: string; onClose: () => void }) {
-  return <div className="fixed inset-0 z-50 bg-background"><div className="flex h-14 items-center justify-between border-b border-border px-5"><div><span className="text-xs font-medium">Draft preview</span><span className="ml-2 text-[10px] text-muted-foreground">Private · unpublished</span></div><button onClick={onClose} className="admin-icon" aria-label="Close preview"><X className="h-4 w-4" /></button></div><iframe title="Draft portfolio preview" src={`/api/public/portfolio-preview?passcode=${encodeURIComponent(passcode)}`} className="h-[calc(100vh-3.5rem)] w-full border-0" /></div>;
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    fetch("/api/public/portfolio-slots?preview=true", { headers: { "x-admin-passcode": passcode } })
+      .then((response) => response.json())
+      .then((data) => setProjects(data.slots ?? []))
+      .finally(() => setLoading(false));
+  }, [passcode]);
+  return <div className="fixed inset-0 z-50 overflow-y-auto bg-background"><div className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-border bg-background/90 px-5 backdrop-blur"><div><span className="text-xs font-medium">Draft preview</span><span className="ml-2 text-[10px] text-muted-foreground">Private · unpublished</span></div><button onClick={onClose} className="admin-icon" aria-label="Close preview"><X className="h-4 w-4" /></button></div><div className="mx-auto max-w-6xl px-6 py-10"><h2 className="font-display text-3xl font-bold">Selected work</h2>{loading ? <div className="flex justify-center py-20"><Loader2 className="h-5 w-5 animate-spin" /></div> : <div className="mt-8 grid grid-cols-1 items-start gap-5 sm:grid-cols-6">{projects.map((project) => <div key={project.id} className={project.orientation === "vertical" ? "sm:col-span-2" : "sm:col-span-3"}><div className={`${project.orientation === "vertical" ? "aspect-[9/16]" : "aspect-video"} relative overflow-hidden rounded-2xl border border-border bg-card/40`}>{project.thumbnail_url ? <img src={project.thumbnail_url} alt={project.title} className="h-full w-full object-cover" /> : project.video_url ? <video src={project.video_url} muted playsInline controls className="h-full w-full object-cover" /> : null}</div><h3 className="mt-4 font-display text-lg font-semibold">{project.title}</h3><p className="mt-1 text-sm text-muted-foreground">{project.description}</p></div>)}</div>}</div></div>;
 }
