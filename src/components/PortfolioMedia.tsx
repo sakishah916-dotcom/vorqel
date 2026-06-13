@@ -37,9 +37,6 @@ export function PortfolioMedia() {
     loadSlots();
   }, [loadSlots]);
 
-  const vertical = slots.filter((s) => s.orientation === "vertical");
-  const horizontal = slots.filter((s) => s.orientation === "horizontal");
-
   return (
     <>
       {loading ? (
@@ -48,18 +45,12 @@ export function PortfolioMedia() {
         </div>
       ) : (
         <>
-          {vertical.length > 0 && (
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {vertical.map((s) => (
-                <VideoCard key={s.id} slot={s} onOpen={() => setActiveSlot(s)} />
-              ))}
-            </div>
-          )}
-
-          {horizontal.length > 0 && (
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
-              {horizontal.map((s) => (
-                <VideoCard key={s.id} slot={s} onOpen={() => setActiveSlot(s)} />
+          {slots.length > 0 && (
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-6 gap-5 items-start">
+              {slots.map((s) => (
+                <div key={s.id} className={s.orientation === "vertical" ? "sm:col-span-2" : "sm:col-span-3"}>
+                  <VideoCard slot={s} onOpen={() => setActiveSlot(s)} />
+                </div>
               ))}
             </div>
           )}
