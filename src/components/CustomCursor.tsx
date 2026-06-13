@@ -16,7 +16,7 @@ export function CustomCursor() {
     syncPointer();
     pointer.addEventListener("change", syncPointer);
     return () => pointer.removeEventListener("change", syncPointer);
-  }, []);
+  }, [enabled]);
 
   useEffect(() => {
     if (!enabled) return;
