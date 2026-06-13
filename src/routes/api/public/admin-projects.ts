@@ -69,7 +69,10 @@ export const Route = createFileRoute("/api/public/admin-projects")({
               supabaseAdmin.from("portfolio_publications").select("projects, published_at").eq("id", true).maybeSingle(),
             ]);
             const published = Array.isArray(publication.data?.projects) ? publication.data.projects : [];
-            const draftSafe = projects.map(({ video_url: _video, thumbnail_url: _thumbnail, ...project }) => project);
+            const draftSafe = projects.map(({ thumbnail_url: _thumbnail, ...project }) => ({
+              ...project,
+              video_url: project.storage_path ? null : project.video_url,
+            }));
             return json({ projects, publishedAt: publication.data?.published_at ?? null, hasDraftChanges: JSON.stringify(draftSafe) !== JSON.stringify(published) });
           }
 

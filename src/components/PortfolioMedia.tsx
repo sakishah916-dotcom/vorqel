@@ -16,14 +16,20 @@ export type PortfolioSlot = {
   updated_at: string;
 };
 
-export function PortfolioMedia() {
+export function PortfolioMedia({ previewPasscode }: { previewPasscode?: string } = {}) {
   const [slots, setSlots] = useState<PortfolioSlot[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeSlot, setActiveSlot] = useState<PortfolioSlot | null>(null);
 
   const loadSlots = useCallback(async () => {
     try {
-      const res = await fetch("/api/public/portfolio-slots", { cache: "no-store" });
+      const res = await fetch(
+        previewPasscode ? "/api/public/portfolio-slots?preview=true" : "/api/public/portfolio-slots",
+        {
+          cache: "no-store",
+          headers: previewPasscode ? { "x-admin-passcode": previewPasscode } : undefined,
+        },
+      );
       const json = await res.json();
       setSlots(json.slots ?? []);
     } catch (err) {
@@ -31,7 +37,7 @@ export function PortfolioMedia() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [previewPasscode]);
 
   useEffect(() => {
     loadSlots();
