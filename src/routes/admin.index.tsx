@@ -38,6 +38,7 @@ function AdminPanel() {
   const [publishedAt, setPublishedAt] = useState<string | null>(null);
   const [previewing, setPreviewing] = useState(false);
   const [creating, setCreating] = useState<Orientation | null>(null);
+  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
 
   useEffect(() => {
     const saved = typeof window === "undefined" ? null : sessionStorage.getItem(KEY);
@@ -120,7 +121,6 @@ function AdminPanel() {
     </div>
   );
 
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
