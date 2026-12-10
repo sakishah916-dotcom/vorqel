@@ -442,14 +442,14 @@ function Index() {
               alt="A paper lantern glows on a wooden dock at a calm mountain lake under the stars."
               loading="lazy"
               style={{ y: lakeY }}
-              className="absolute inset-0 h-[118%] w-full object-cover object-[45%_center]"
+              className="absolute inset-x-0 top-[-9%] h-[118%] w-full object-cover object-[45%_center]"
             />
             <div
               aria-hidden="true"
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, #0f0d21 0%, rgba(15,13,33,0.2) 22%, rgba(15,13,33,0) 60%, #0d0b1d 100%)",
+                  "linear-gradient(180deg, #0f0d21 0%, rgba(15,13,33,0.2) 22%, rgba(15,13,33,0) 52%, rgba(13,11,29,0.75) 80%, #0d0b1d 94%, #0d0b1d 100%)",
               }}
             />
             <Fireflies count={10} seed={23} className="top-1/2" />
