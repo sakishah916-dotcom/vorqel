@@ -1,17 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
-import {
-  ArrowDown,
-  ArrowRight,
-  Check,
-  Copy,
-  Instagram,
-  Mail,
-  Menu,
-  Play,
-  X,
-} from "lucide-react";
+import { useCallback, useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { ArrowDown, ArrowRight, Check, Copy, Instagram, Mail, Menu, Play, X } from "lucide-react";
 import { PortfolioMedia, type PortfolioSlot } from "@/components/PortfolioMedia";
 import { ProjectInquiryForm } from "@/components/ProjectInquiryForm";
 import { RetentionMonitor } from "@/components/RetentionMonitor";
@@ -20,17 +10,17 @@ import { VorqelMark } from "@/components/VorqelMark";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VORQEL — AbdulRahman | Video Editor & Motion Graphics Designer" },
+      { title: "VORQEL — AbdulRahman | Video Editing & Motion Design" },
       {
         name: "description",
         content:
-          "High-retention Reels, Shorts, YouTube edits, and custom motion graphics by AbdulRahman (VORQEL). Delivered in 48–72 hours.",
+          "Edits people actually finish. Clean, engaging Reels, Shorts, YouTube edits, and custom motion graphics by AbdulRahman (VORQEL).",
       },
-      { property: "og:title", content: "VORQEL — High-Retention Video Editing & Motion Graphics" },
+      { property: "og:title", content: "VORQEL — Video Editing & Motion Design" },
       {
         property: "og:description",
         content:
-          "Attention is earned. I make sure you keep it. High-retention Reels, Shorts, and custom motion graphics delivered in 48–72 hours.",
+          "Edits people actually finish. Clean video editing and custom motion graphics delivered in 48–72 hours.",
       },
     ],
   }),
@@ -41,110 +31,32 @@ const EMAIL = "theeditrommofficial@gmail.com";
 const MAILTO = `mailto:${EMAIL}`;
 const INSTAGRAM = "https://www.instagram.com/vorqel/";
 
-const CHAPTERS = [
-  { id: "top", code: "01", label: "Intro" },
-  { id: "work", code: "02", label: "Edits" },
-  { id: "timeline", code: "03", label: "Timeline" },
-  { id: "capabilities", code: "04", label: "Craft" },
-  { id: "contact", code: "05", label: "Hire" },
-] as const;
-
-const CAPABILITIES = [
+const STEPS = [
   {
-    id: "short-form",
-    title: "High-Retention Reels, TikToks & Shorts",
-    summary:
-      "Fast, intentional cuts built around hook tension, visual rhythm, and clean sound design so viewers stay through the final frame.",
-    deliverables: [
-      "Opening 3-second visual + audio hook lock",
-      "Tight rhythm cuts with zero dead air or filler pauses",
-      "Dynamic framing, pacing shifts & SFX layering",
-      "9:16 platform-ready master delivered in 48–72h",
-    ],
-    tools: "DaVinci Resolve · After Effects",
+    n: "01",
+    title: "Send your clips",
+    desc: "Drop raw footage with a quick voice note or reference link.",
   },
   {
-    id: "motion",
-    title: "Custom Motion Graphics & Visual Storytelling",
-    summary:
-      "Bespoke After Effects animations, UI callouts, and kinetic typography crafted from scratch—never recycled preset packs.",
-    deliverables: [
-      "Custom vector diagrams & branded callout systems",
-      "Spring-eased kinetic type and screen/product animations",
-      "Clean visual hierarchy built for mobile screens",
-      "Reusable brand motion language across your episodes",
-    ],
-    tools: "After Effects · Illustrator · Photoshop",
+    n: "02",
+    title: "I cut & animate",
+    desc: "Clean story pacing, custom After Effects motion, sound, and color.",
   },
   {
-    id: "long-form",
-    title: "YouTube & Founder Brand Stories",
-    summary:
-      "Story-first widescreen edits that hold retention past the intro and make your channel or brand feel like a flagship production.",
-    deliverables: [
-      "Narrative structuring from raw talking-head footage",
-      "B-roll architecture, visual chapters & motion explainers",
-      "Color grading & crisp dialogue mastering in DaVinci Resolve",
-      "Matching thumbnail visual direction in Photoshop",
-    ],
-    tools: "DaVinci Resolve · After Effects · Photoshop",
-  },
-  {
-    id: "retainer",
-    title: "Monthly Editing Partner for Creators & Brands",
-    summary:
-      "Drop raw footage and a voice note; receive polished, ready-to-post videos on a reliable 48–72 hour publishing cadence.",
-    deliverables: [
-      "Dedicated post-production pipeline under one roof",
-      "Consistent visual taste across every weekly upload",
-      "Direct communication with AbdulRahman—zero hand-offs",
-      "Focused frame-accurate revision round included",
-    ],
-    tools: "Resolve · After Effects · Photoshop · Illustrator",
+    n: "03",
+    title: "Delivered in 48–72h",
+    desc: "One focused revision round, exported ready to post.",
   },
 ] as const;
 
-const WORKFLOW_STAGES = [
-  {
-    window: "Day 0",
-    title: "Share raw footage & direction",
-    detail:
-      "Drop clips via Drive, Dropbox, or Frame.io with a quick note or reference link. Zero bloated onboarding calls.",
-  },
-  {
-    window: "Hours 0–48",
-    title: "Narrative cut, motion & sound",
-    detail:
-      "I engineer the opening hook, pace the story, animate custom After Effects graphics, balance audio, and grade in DaVinci Resolve.",
-  },
-  {
-    window: "Hours 48–72",
-    title: "Polish pass & ready-to-post master",
-    detail:
-      "Review one tight cut, request any frame-accurate tweaks, and receive clean 9:16 or 16:9 exports ready to publish.",
-  },
+const TOOLS = [
+  "DaVinci Resolve",
+  "After Effects",
+  "Photoshop",
+  "Illustrator",
 ] as const;
 
-const STUDIO_TOOLS = [
-  {
-    name: "DaVinci Resolve",
-    role: "Story cut, retention pacing, color grading, dialogue & SFX mix",
-  },
-  {
-    name: "Adobe After Effects",
-    role: "Custom motion graphics, UI animations, kinetic typography",
-  },
-  {
-    name: "Adobe Photoshop",
-    role: "Thumbnails, visual compositing, frame retouching",
-  },
-  {
-    name: "Adobe Illustrator",
-    role: "Vector assets, diagrams, icons & clean brand graphics",
-  },
-] as const;
-
-function FocusReveal({
+function GentleRise({
   children,
   delay = 0,
   className,
@@ -157,7 +69,7 @@ function FocusReveal({
     <motion.div
       initial={{ y: 18 }}
       whileInView={{ y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
@@ -166,59 +78,8 @@ function FocusReveal({
   );
 }
 
-function CrimsonManifestoBand() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const xTop = useTransform(scrollYProgress, [0, 1], ["-3%", "3%"]);
-  const xBottom = useTransform(scrollYProgress, [0, 1], ["3%", "-3%"]);
-
-  return (
-    <section
-      ref={ref}
-      aria-label="Editing philosophy"
-      className="relative overflow-hidden border-y border-white/10 bg-primary py-20 text-primary-foreground sm:py-28"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="space-y-2 sm:space-y-3">
-          <motion.p
-            style={{ x: xTop }}
-            className="font-display text-4xl font-extrabold leading-[0.94] tracking-[-0.035em] text-white sm:text-6xl lg:text-[5.25rem]"
-          >
-            MOST EDITORS ADD EFFECTS.
-          </motion.p>
-          <motion.p
-            style={{ x: xBottom }}
-            className="font-display text-4xl font-extrabold leading-[0.94] tracking-[-0.035em] text-[#08090C] sm:text-6xl lg:text-[5.25rem]"
-          >
-            I CUT FOR WATCH TIME.
-          </motion.p>
-        </div>
-
-        <div className="mt-8 flex flex-col justify-between gap-6 border-t border-white/25 pt-6 sm:flex-row sm:items-end">
-          <p className="max-w-[54ch] text-base leading-relaxed text-white/95 sm:text-lg">
-            Transitions don&apos;t save a slow intro or cluttered graphics. Every frame in a VORQEL
-            edit earns the next second of attention and elevates how clients perceive your brand.
-          </p>
-          <a
-            href="#contact"
-            className="group inline-flex min-h-[48px] w-fit shrink-0 items-center gap-2 rounded-md bg-[#08090C] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#08090C]"
-          >
-            Start a Project
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Index() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [activeChapter, setActiveChapter] = useState<string>("top");
-  const [activeCapability, setActiveCapability] = useState<string>(CAPABILITIES[0].id);
   const [heroReel, setHeroReel] = useState<PortfolioSlot | null>(null);
   const [externalModalSlot, setExternalModalSlot] = useState<PortfolioSlot | null>(null);
   const [bookingReference, setBookingReference] = useState<string | undefined>(undefined);
@@ -227,8 +88,8 @@ function Index() {
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress: pageProgress } = useScroll();
   const smoothProgress = useSpring(pageProgress, {
-    stiffness: 180,
-    damping: 30,
+    stiffness: 160,
+    damping: 28,
     restDelta: 0.001,
   });
 
@@ -236,30 +97,7 @@ function Index() {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const heroMediaY = useTransform(heroScroll, [0, 1], [0, 48]);
-  const heroMediaScale = useTransform(heroScroll, [0, 1], [1, 0.96]);
-
-  useEffect(() => {
-    const sections = CHAPTERS.map((c) => document.getElementById(c.id)).filter(
-      Boolean,
-    ) as HTMLElement[];
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          setActiveChapter(visible.target.id);
-        }
-      },
-      { threshold: [0.2, 0.45, 0.7] },
-    );
-
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
+  const reelY = useTransform(heroScroll, [0, 1], [0, 44]);
 
   const handleSlotsLoaded = useCallback((slots: PortfolioSlot[]) => {
     const preferred =
@@ -287,76 +125,45 @@ function Index() {
     }
   };
 
-  const activeChapterIndex = Math.max(
-    1,
-    CHAPTERS.findIndex((c) => c.id === activeChapter) + 1,
-  );
-
   return (
-    <div className="relative min-h-screen bg-background text-foreground">
-      {/* Global Cinema Scroll Playhead Bar */}
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Subtle Sunset-Orange Scroll Progress Line */}
       <motion.div
         style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
         aria-hidden="true"
-        className="fixed left-0 right-0 top-0 z-[70] h-[2px] bg-signal-bright"
+        className="fixed left-0 right-0 top-0 z-[70] h-[2px] bg-sunset"
       />
 
-      {/* Right-Edge Architectural Chapter Rail (Desktop xl+, inspired by reference framing) */}
-      <aside
-        aria-label="Page chapters"
-        className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-4 xl:flex"
-      >
-        <span className="font-mono-spec text-[10px] text-muted-foreground">
-          {String(activeChapterIndex).padStart(2, "0")} / 0{CHAPTERS.length}
-        </span>
-        <div className="flex flex-col items-center gap-2.5 rounded-full border border-border-strong bg-background/85 px-2 py-3 backdrop-blur-xs">
-          {CHAPTERS.map((ch) => {
-            const active = activeChapter === ch.id;
-            return (
-              <a
-                key={ch.id}
-                href={`#${ch.id}`}
-                aria-label={`Jump to ${ch.label}`}
-                title={ch.label}
-                className="group flex h-5 w-5 items-center justify-center"
-              >
-                <span
-                  className={`block rounded-full transition-all duration-200 ${
-                    active
-                      ? "h-2.5 w-2.5 bg-signal-bright"
-                      : "h-1.5 w-1.5 bg-white/30 group-hover:bg-white"
-                  }`}
-                />
-              </a>
-            );
-          })}
-        </div>
-      </aside>
-
-      {/* Persistent Cinema Topbar */}
-      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      {/* Minimal Twilight Header */}
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-twilight/90 text-twilight-ink backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 sm:px-10">
           <a
             href="#top"
-            className="inline-flex min-h-[44px] items-center gap-2.5 text-foreground"
+            className="inline-flex min-h-[44px] items-center gap-2.5 text-twilight-ink"
             aria-label="VORQEL Home"
           >
-            <VorqelMark className="h-5 w-5 text-foreground" />
-            <span className="font-display text-base font-extrabold tracking-[0.18em]">VORQEL</span>
+            <VorqelMark className="h-5 w-5" />
+            <span className="font-display text-sm font-extrabold tracking-[0.2em]">VORQEL</span>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
-            <a href="#work" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-9 md:flex">
+            <a
+              href="#work"
+              className="text-sm font-medium text-twilight-muted transition-colors hover:text-twilight-ink"
+            >
               Work
             </a>
-            <a href="#timeline" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-              Edit Breakdown
+            <a
+              href="#timeline"
+              className="text-sm font-medium text-twilight-muted transition-colors hover:text-twilight-ink"
+            >
+              How I Edit
             </a>
-            <a href="#capabilities" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-              Capabilities
-            </a>
-            <a href="#studio" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-              Process
+            <a
+              href="#about"
+              className="text-sm font-medium text-twilight-muted transition-colors hover:text-twilight-ink"
+            >
+              About
             </a>
           </nav>
 
@@ -364,10 +171,9 @@ function Index() {
             <button
               type="button"
               onClick={() => jumpToContact()}
-              className="hidden min-h-[42px] items-center gap-1.5 rounded-md bg-foreground px-4 py-2 text-xs font-bold text-background transition-colors hover:bg-primary hover:text-primary-foreground sm:inline-flex cursor-pointer"
+              className="hidden min-h-[40px] items-center gap-1.5 rounded-full border border-white/25 px-5 py-2 text-xs font-semibold text-twilight-ink transition-colors hover:border-sunset hover:bg-sunset hover:text-twilight sm:inline-flex cursor-pointer"
             >
-              Start a Project
-              <ArrowRight className="h-3.5 w-3.5" />
+              Let&apos;s Talk
             </button>
 
             <button
@@ -376,7 +182,7 @@ function Index() {
               aria-expanded={mobileNavOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border-strong bg-card text-foreground md:hidden cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-twilight-ink md:hidden cursor-pointer"
             >
               {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -386,20 +192,19 @@ function Index() {
         {mobileNavOpen && (
           <div
             id="mobile-nav-drawer"
-            className="border-t border-border bg-background px-5 py-4 md:hidden"
+            className="border-t border-white/10 bg-twilight px-6 py-5 md:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {[
                 { href: "#work", label: "Work" },
-                { href: "#timeline", label: "Edit Breakdown" },
-                { href: "#capabilities", label: "Capabilities" },
-                { href: "#studio", label: "Process" },
+                { href: "#timeline", label: "How I Edit" },
+                { href: "#about", label: "About" },
               ].map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileNavOpen(false)}
-                  className="flex min-h-[44px] items-center text-sm font-medium text-foreground"
+                  className="flex min-h-[44px] items-center text-sm font-medium text-twilight-ink"
                 >
                   {item.label}
                 </a>
@@ -407,10 +212,9 @@ function Index() {
               <button
                 type="button"
                 onClick={() => jumpToContact()}
-                className="mt-2 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground cursor-pointer"
+                className="mt-3 inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-sunset px-5 py-2.5 text-sm font-bold text-twilight cursor-pointer"
               >
                 Start a Project
-                <ArrowRight className="h-4 w-4" />
               </button>
             </nav>
           </div>
@@ -418,34 +222,24 @@ function Index() {
       </header>
 
       <main id="main-content">
-        {/* ACT 1 — MONUMENTAL CINEMA HERO WITH LIVE REEL SHOWCASE */}
+        {/* SECTION 1 — SERENE, BOLD TWILIGHT HERO (Ref #3, #4, #5 Palette + Open Space) */}
         <section
           id="top"
           ref={heroRef}
-          className="relative overflow-hidden border-b border-border bg-background"
+          className="relative overflow-hidden twilight-atmosphere text-twilight-ink"
         >
-          {/* Subtle architectural directional rim light (no floating neon purple blobs) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 65% 55% at 78% 28%, rgba(200, 38, 25, 0.14), transparent 70%)",
-            }}
-          />
-
-          <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-7xl flex-col justify-between px-5 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-12">
-            <div className="my-auto grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-              {/* Left 7 Cols: Monumental Kinetic Display Thesis */}
+          <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col justify-between px-6 py-14 sm:px-10 sm:py-20">
+            <div className="my-auto grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+              {/* Left 7 Cols: Bold Display + Calm Human Clarity */}
               <div className="lg:col-span-7">
-                <h1 className="font-display text-[2.6rem] font-extrabold leading-[0.94] tracking-[-0.038em] text-foreground sm:text-5xl lg:text-[4.15rem] xl:text-[4.55rem]">
+                <h1 className="font-display text-[2.75rem] font-extrabold leading-[0.98] text-twilight-ink text-balance sm:text-6xl lg:text-[4.5rem]">
                   <motion.span
                     className="block"
                     initial={{ y: 12 }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    ATTENTION IS EARNED.
+                    Edits people
                   </motion.span>
                   <motion.span
                     className="mt-1 block"
@@ -453,30 +247,21 @@ function Index() {
                     animate={{ y: 0 }}
                     transition={{ duration: 0.6, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    I MAKE SURE{" "}
-                    <span className="text-signal-bright">YOU KEEP IT.</span>
+                    actually <span className="text-sunset">finish.</span>
                   </motion.span>
                 </h1>
 
-                <motion.p
-                  initial={{ y: 10 }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="mt-5 max-w-[54ch] text-base leading-relaxed text-muted-foreground sm:text-lg"
-                >
-                  I&apos;m <span className="font-semibold text-foreground">AbdulRahman</span>—the
-                  video editor and motion graphics designer behind{" "}
-                  <span className="font-semibold text-foreground">VORQEL</span>. I build
-                  high-retention Reels, Shorts, YouTube edits, and custom motion graphics for
-                  creators, founders, and brands.
-                </motion.p>
+                <p className="mt-7 max-w-[44ch] text-base leading-relaxed text-twilight-muted sm:text-lg">
+                  I&apos;m AbdulRahman—a video editor and motion designer crafting clean Reels,
+                  Shorts, and brand videos that hold attention naturally.
+                </p>
 
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-9 flex flex-wrap items-center gap-4">
                   <button
                     id="hero-primary-cta"
                     type="button"
                     onClick={() => jumpToContact()}
-                    className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-md bg-foreground px-7 py-3 text-sm font-bold text-background transition-colors hover:bg-primary hover:text-primary-foreground cursor-pointer"
+                    className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-twilight-ink px-7 py-3 text-sm font-bold text-twilight transition-colors hover:bg-sunset cursor-pointer"
                   >
                     Start a Project
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -484,160 +269,94 @@ function Index() {
 
                   <a
                     href="#work"
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-md border border-border-strong bg-card/80 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-foreground hover:bg-secondary"
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-twilight-muted transition-colors hover:text-twilight-ink"
                   >
-                    Watch Selected Edits
+                    Watch my work
+                    <ArrowDown className="h-4 w-4" />
                   </a>
                 </div>
-
-                {/* Verified Truth Strip */}
-                <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-5 sm:gap-6">
-                  <div>
-                    <dt className="font-mono-spec text-base font-semibold text-foreground sm:text-lg">
-                      48–72h
-                    </dt>
-                    <dd className="mt-1 text-xs leading-snug text-muted-foreground">
-                      Delivery turnaround per cut
-                    </dd>
-                  </div>
-                  <div className="border-l border-border pl-4 sm:pl-6">
-                    <dt className="font-mono-spec text-base font-semibold text-foreground sm:text-lg">
-                      2+ Yrs
-                    </dt>
-                    <dd className="mt-1 text-xs leading-snug text-muted-foreground">
-                      Retention &amp; motion craft
-                    </dd>
-                  </div>
-                  <div className="border-l border-border pl-4 sm:pl-6">
-                    <dt className="font-display text-sm font-bold text-foreground sm:text-base">
-                      Resolve · AE · PS · AI
-                    </dt>
-                    <dd className="mt-1 text-xs leading-snug text-muted-foreground">
-                      End-to-end post pipeline
-                    </dd>
-                  </div>
-                </dl>
               </div>
 
-              {/* Right 5 Cols: Live Auto-Looping Cinema Showreel Frame */}
-              <motion.div
-                style={{ y: heroMediaY, scale: heroMediaScale }}
-                initial={{ y: 14 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-5"
-              >
-                <div className="overflow-hidden rounded-xl border border-border-strong bg-card cinema-depth">
-                  <div className="flex items-center justify-between border-b border-border px-4 py-2.5 text-xs">
-                    <span className="inline-flex items-center gap-2 font-medium text-foreground">
-                      <span className="h-2 w-2 rounded-full bg-signal-bright" aria-hidden="true" />
-                      {heroReel ? heroReel.title.trim() : "Featured Showreel"}
-                    </span>
-                    <span className="font-mono-spec text-[11px] text-muted-foreground">
-                      {heroReel?.orientation === "vertical" ? "9:16" : "16:9"} · LIVE REEL
-                    </span>
-                  </div>
+              {/* Right 5 Cols: Floating Live Showreel Window */}
+              <motion.div style={{ y: reelY }} className="lg:col-span-5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (heroReel) setExternalModalSlot(heroReel);
+                    else {
+                      document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
+                  aria-label="Watch featured Motion Reel with sound"
+                  className="group relative block aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-twilight text-left twilight-shadow cursor-pointer"
+                >
+                  {heroReel?.video_url ? (
+                    <video
+                      src={heroReel.video_url}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-twilight-card text-xs text-twilight-muted">
+                      Loading reel…
+                    </div>
+                  )}
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (heroReel) setExternalModalSlot(heroReel);
-                      else {
-                        const el = document.getElementById("work");
-                        el?.scrollIntoView({ behavior: "smooth" });
-                      }
-                    }}
-                    aria-label="Watch featured showreel with audio"
-                    className="group relative block aspect-video w-full overflow-hidden bg-[#050608] text-left cursor-pointer"
-                  >
-                    {heroReel?.video_url ? (
-                      <video
-                        src={heroReel.video_url}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#0D1016] px-6 text-center">
-                        <span className="font-mono-spec text-xs text-muted-foreground">
-                          LOADING LIVE SHOWREEL…
-                        </span>
-                      </div>
-                    )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-twilight/75 via-transparent to-transparent" />
 
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-
-                    {heroReel?.video_url && (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/40 bg-black/60 text-white backdrop-blur-xs transition-transform duration-300 group-hover:scale-110 group-hover:border-signal-bright group-hover:bg-primary">
-                          <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-xs">
-                      <span className="font-semibold text-white">Watch with sound</span>
-                      <span className="font-mono-spec text-[11px] text-white/80">
-                        5 EDITS BELOW ↓
+                  {heroReel?.video_url && (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sunset text-twilight shadow-lg transition-transform duration-300 group-hover:scale-110">
+                        <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
                       </span>
                     </div>
-                  </button>
+                  )}
 
-                  <div className="flex items-center justify-between gap-3 border-t border-border bg-[#0C0E12] px-4 py-3 text-xs text-muted-foreground">
-                    <span>Hover or click any cut below to inspect pacing &amp; motion</span>
-                    <a
-                      href="#timeline"
-                      className="shrink-0 font-semibold text-signal-bright hover:underline"
-                    >
-                      Open timeline →
-                    </a>
+                  <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-twilight-ink">
+                    <span className="font-semibold">
+                      {heroReel ? heroReel.title.trim() : "Featured Reel"}
+                    </span>
+                    <span className="text-twilight-muted">Play with sound</span>
                   </div>
-                </div>
+                </button>
               </motion.div>
             </div>
 
-            {/* Bottom Scroll Cue (echoing Reference #2) */}
-            <div className="mt-10 flex items-center justify-between border-t border-border pt-5 text-xs text-muted-foreground">
-              <span>AbdulRahman · Video Editing &amp; Motion Graphics</span>
-              <a
-                href="#work"
-                aria-label="Scroll to selected edits"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-strong text-foreground transition-colors hover:border-signal-bright hover:bg-primary hover:text-primary-foreground"
-              >
-                <ArrowDown className="h-4 w-4" />
-              </a>
-              <span className="hidden font-mono-spec sm:inline">SCROLL TO WATCH</span>
+            {/* Quiet Bottom Cue */}
+            <div className="mt-12 flex items-center justify-between text-xs text-twilight-muted">
+              <span>AbdulRahman · VORQEL</span>
+              <span>48–72h turnaround</span>
             </div>
           </div>
         </section>
 
-        {/* ACT 2 — SELECTED EDITS (ALL LIVE VIDEOS FRONT & CENTER) */}
-        <section id="work" className="border-b border-border bg-[#0B0D11]">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
-            <FocusReveal>
-              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-                <div className="max-w-2xl">
-                  <h2 className="font-display text-4xl font-extrabold leading-[1.0] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                    Selected edits.
+        {/* SECTION 2 — SELECTED WORK IN EXPANSIVE GALLERY WHITE SPACE (Ref #6/#7 Spirit) */}
+        <section id="work" className="bg-background text-foreground">
+          <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32 lg:py-40">
+            <GentleRise>
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h2 className="font-display text-4xl font-extrabold leading-[1.02] text-foreground sm:text-5xl">
+                    Selected work.
                   </h2>
-                  <p className="mt-3.5 max-w-[54ch] text-base leading-relaxed text-muted-foreground">
-                    Real short-form Reels, motion pieces, and brand stories edited for retention,
-                    pacing, and visual clarity.
+                  <p className="mt-3 max-w-[44ch] text-base leading-relaxed text-muted-foreground">
+                    Short-form Reels, motion design, and brand stories.
                   </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => jumpToContact()}
-                  className="inline-flex min-h-[46px] w-fit items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-glow cursor-pointer"
+                  className="inline-flex min-h-[44px] w-fit items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-foreground cursor-pointer"
                 >
-                  Book an edit like these
+                  Work together
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
-            </FocusReveal>
+            </GentleRise>
 
             <PortfolioMedia
               onSlotsLoaded={handleSlotsLoaded}
@@ -648,249 +367,118 @@ function Index() {
           </div>
         </section>
 
-        {/* ACT 3 — UPGRADED INTERACTIVE PLAYABLE & SCRUBBABLE NLE TIMELINE */}
-        <section id="timeline" className="bg-background">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
-            <FocusReveal>
-              <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-                <div className="max-w-2xl">
-                  <h2 className="font-display text-4xl font-extrabold leading-[1.0] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                    Inside a 45-second cut.
-                  </h2>
-                  <p className="mt-3.5 max-w-[56ch] text-base leading-relaxed text-muted-foreground">
-                    Press play, drag the playhead, or switch between{" "}
-                    <span className="font-semibold text-foreground">VORQEL Cut</span> and{" "}
-                    <span className="font-semibold text-foreground">Raw Footage</span> to see how
-                    pacing, custom motion, and audio turn raw clips into watch-time machines.
-                  </p>
-                </div>
-              </div>
-            </FocusReveal>
+        {/* SECTION 3 — EFFORTLESS PLAYABLE TIMELINE (DEEP TWILIGHT STAGE) */}
+        <section id="timeline" className="twilight-atmosphere text-twilight-ink">
+          <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32 lg:py-40">
+            <GentleRise className="mx-auto mb-12 max-w-2xl text-center">
+              <h2 className="font-display text-4xl font-extrabold leading-[1.04] text-twilight-ink sm:text-5xl">
+                How a raw clip becomes a finished edit.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-twilight-muted">
+                Press play or drag the orange bar to see what changes at each moment.
+              </p>
+            </GentleRise>
 
-            <FocusReveal delay={0.1}>
-              <RetentionMonitor onStartProject={() => jumpToContact()} />
-            </FocusReveal>
+            <GentleRise delay={0.08}>
+              <RetentionMonitor />
+            </GentleRise>
           </div>
         </section>
 
-        {/* ACT 4 — BOLD FULL-BLEED EDITORIAL CRIMSON MANIFESTO BREAK */}
-        <CrimsonManifestoBand />
+        {/* SECTION 4 — CALM PROCESS & HONEST ABOUT (EXPANSIVE WHITE SPACE) */}
+        <section id="about" className="bg-background text-foreground">
+          <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32 lg:py-40">
+            <GentleRise>
+              <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-foreground sm:text-5xl">
+                Simple from start to export.
+              </h2>
+            </GentleRise>
 
-        {/* ACT 5 — HIGH-CONTRAST ARCHITECTURAL IVORY ACT: CAPABILITIES, PROCESS & STUDIO */}
-        <section id="capabilities" className="bg-paper text-paper-ink">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
-            <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
-                <FocusReveal>
-                  <h2 className="font-display text-4xl font-extrabold leading-[1.0] tracking-tight text-paper-ink sm:text-5xl">
-                    What you get when you hire VORQEL.
-                  </h2>
-                  <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-paper-muted">
-                    Select any format on the right to inspect exact deliverables and tools. Every
-                    project ships on a predictable <span className="font-mono-spec font-semibold text-paper-ink">48–72h</span>{" "}
-                    turnaround.
-                  </p>
-                  <div className="mt-8">
-                    <button
-                      type="button"
-                      onClick={() => jumpToContact()}
-                      className="group inline-flex min-h-[48px] items-center gap-2 rounded-md bg-paper-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary cursor-pointer"
-                    >
-                      Scope Your Project
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </button>
+            <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-12">
+              {STEPS.map((step, idx) => (
+                <GentleRise key={step.n} delay={idx * 0.06}>
+                  <div className="border-t border-border-strong pt-6">
+                    <span className="font-mono-spec text-xs font-medium text-primary">
+                      {step.n}
+                    </span>
+                    <h3 className="mt-3 font-display text-xl font-bold text-foreground">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 max-w-[32ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
+                      {step.desc}
+                    </p>
                   </div>
-                </FocusReveal>
-              </div>
-
-              {/* Interactive Focus-Directing Capabilities Accordion */}
-              <div className="lg:col-span-7 border-t border-black/20">
-                {CAPABILITIES.map((cap, idx) => {
-                  const open = activeCapability === cap.id;
-                  return (
-                    <div
-                      key={cap.id}
-                      className="border-b border-black/14 transition-colors"
-                    >
-                      <button
-                        type="button"
-                        aria-expanded={open}
-                        onClick={() => setActiveCapability(cap.id)}
-                        onMouseEnter={() => setActiveCapability(cap.id)}
-                        className="flex w-full items-baseline justify-between gap-4 py-6 text-left cursor-pointer"
-                      >
-                        <div className="flex items-baseline gap-4">
-                          <span
-                            className={`font-mono-spec text-xs font-semibold transition-colors ${
-                              open ? "text-primary" : "text-paper-muted"
-                            }`}
-                          >
-                            0{idx + 1}
-                          </span>
-                          <h3
-                            className={`font-display text-xl font-bold leading-snug transition-colors sm:text-2xl ${
-                              open ? "text-paper-ink" : "text-paper-ink/70 hover:text-paper-ink"
-                            }`}
-                          >
-                            {cap.title}
-                          </h3>
-                        </div>
-                        <span
-                          className={`font-mono-spec text-lg font-medium transition-transform duration-200 ${
-                            open ? "rotate-45 text-primary" : "text-paper-muted"
-                          }`}
-                          aria-hidden="true"
-                        >
-                          +
-                        </span>
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                        {open && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                            className="overflow-hidden"
-                          >
-                            <div className="pb-7 pl-0 sm:pl-9">
-                              <p className="max-w-[58ch] text-sm leading-relaxed text-paper-muted sm:text-base">
-                                {cap.summary}
-                              </p>
-                              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                                {cap.deliverables.map((d) => (
-                                  <li
-                                    key={d}
-                                    className="flex items-start gap-2 text-sm text-paper-ink"
-                                  >
-                                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                                    <span>{d}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                              <p className="mt-4 text-xs font-semibold text-primary">
-                                Pipeline: {cap.tools}
-                              </p>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </div>
+                </GentleRise>
+              ))}
             </div>
 
-            {/* Process & Behind VORQEL inside the Crisp Ivory Band */}
-            <div
-              id="studio"
-              className="mt-20 grid gap-14 border-t border-black/15 pt-16 lg:grid-cols-12"
-            >
-              <FocusReveal className="lg:col-span-6">
-                <h2 className="font-display text-3xl font-extrabold leading-[1.06] tracking-tight text-paper-ink sm:text-4xl">
-                  From raw drop to final export in 48–72 hours.
-                </h2>
-                <p className="mt-3 max-w-[50ch] text-base leading-relaxed text-paper-muted">
-                  Three clean handoffs built for creators and founders publishing on a real weekly
-                  calendar.
-                </p>
-
-                <ol className="mt-8 border-t border-black/20">
-                  {WORKFLOW_STAGES.map((stage) => (
-                    <li
-                      key={stage.window}
-                      className="grid gap-2 border-b border-black/12 py-6 sm:grid-cols-12 sm:gap-4"
-                    >
-                      <div className="font-mono-spec text-xs font-semibold text-primary sm:col-span-3 sm:pt-1">
-                        {stage.window}
-                      </div>
-                      <div className="sm:col-span-9">
-                        <h3 className="font-display text-lg font-bold text-paper-ink">
-                          {stage.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-paper-muted">
-                          {stage.detail}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </FocusReveal>
-
-              <FocusReveal
-                delay={0.1}
-                className="lg:col-span-6 lg:border-l lg:border-black/15 lg:pl-12"
-              >
-                <h2 className="font-display text-3xl font-extrabold leading-[1.06] tracking-tight text-paper-ink sm:text-4xl">
-                  Behind VORQEL.
-                </h2>
-                <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-paper-muted">
-                  I&apos;m <span className="font-semibold text-paper-ink">AbdulRahman</span>—an
-                  independent video editor, motion graphics designer, and graphic designer with{" "}
-                  <span className="font-semibold text-paper-ink">2 years of hands-on focus</span>{" "}
-                  building attention-focused content.
-                </p>
-                <p className="mt-3.5 max-w-[54ch] text-base leading-relaxed text-paper-muted">
-                  Because pacing, motion animation, color grading, and graphic design happen under
-                  one roof, your videos carry one cohesive visual language—never watered down by
-                  junior handoffs or template packs.
-                </p>
-
-                <div className="mt-8">
-                  <h3 className="text-sm font-bold text-paper-ink">Production Stack</h3>
-                  <dl className="mt-3 border-t border-black/20">
-                    {STUDIO_TOOLS.map((tool) => (
-                      <div
-                        key={tool.name}
-                        className="grid gap-1 border-b border-black/12 py-3.5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
-                      >
-                        <dt className="text-sm font-bold text-paper-ink sm:col-span-5">
-                          {tool.name}
-                        </dt>
-                        <dd className="text-xs leading-relaxed text-paper-muted sm:col-span-7 sm:text-sm">
-                          {tool.role}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+            {/* Quiet, Believable Human Note */}
+            <GentleRise className="mt-24 border-t border-border pt-20 sm:mt-32 sm:pt-24">
+              <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+                <div className="lg:col-span-5">
+                  <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-foreground sm:text-4xl">
+                    One editor.
+                    <br />
+                    No middlemen.
+                  </h2>
                 </div>
-              </FocusReveal>
-            </div>
+                <div className="lg:col-span-7">
+                  <p className="max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    I&apos;m <span className="font-semibold text-foreground">AbdulRahman</span>. For
+                    the past two years, I&apos;ve focused on editing and motion design that respects
+                    the viewer&apos;s time—clear pacing, custom graphics, and zero recycled
+                    templates.
+                  </p>
+                  <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    You talk directly with the person cutting your videos, from raw upload to final
+                    export.
+                  </p>
+
+                  <div className="mt-8 flex flex-wrap gap-2.5">
+                    {TOOLS.map((tool) => (
+                      <span
+                        key={tool}
+                        className="rounded-full border border-border-strong bg-card px-4 py-1.5 text-xs font-semibold text-foreground"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </GentleRise>
           </div>
         </section>
 
-        {/* ACT 6 — DIRECT PROJECT BOOKING FINALE (DEEP OBSIDIAN STAGE + CRISP IVORY FORM) */}
-        <section id="contact" className="border-t border-border bg-background text-foreground">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
-            <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-              <FocusReveal className="lg:col-span-5">
-                <h2 className="font-display text-4xl font-extrabold leading-[1.0] tracking-tight text-foreground sm:text-5xl">
-                  Ready to make people stop scrolling?
+        {/* SECTION 5 — CALM TWILIGHT BOOKING CLOSE */}
+        <section id="contact" className="twilight-atmosphere text-twilight-ink">
+          <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32 lg:py-36">
+            <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
+              <GentleRise className="lg:col-span-5">
+                <h2 className="font-display text-4xl font-extrabold leading-[1.04] text-twilight-ink sm:text-5xl">
+                  Let&apos;s build your next video.
                 </h2>
-                <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-muted-foreground">
-                  Tell me what you&apos;re publishing—short-form Reels, motion graphics, or a
-                  monthly editing cadence. You&apos;ll hear back directly from AbdulRahman with a
-                  clear plan and delivery window.
+                <p className="mt-5 max-w-[38ch] text-base leading-relaxed text-twilight-muted">
+                  Tell me what you&apos;re working on. I read every brief myself and reply directly.
                 </p>
 
-                <div className="mt-8 space-y-3 border-t border-border pt-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border-strong bg-card px-4 py-3">
+                <div className="mt-10 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/15 bg-twilight/70 px-4 py-3.5">
                     <a
                       href={MAILTO}
-                      className="inline-flex items-center gap-2.5 text-sm font-semibold text-foreground transition-colors hover:text-signal-bright break-all"
+                      className="inline-flex items-center gap-2.5 text-sm font-medium text-twilight-ink transition-colors hover:text-sunset break-all"
                     >
-                      <Mail className="h-4 w-4 shrink-0 text-signal-bright" />
+                      <Mail className="h-4 w-4 shrink-0 text-sunset" />
                       {EMAIL}
                     </a>
                     <button
                       type="button"
                       onClick={copyEmail}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-border-strong bg-background px-2.5 py-1 text-xs font-semibold text-foreground transition-colors hover:border-foreground cursor-pointer"
+                      className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-twilight-ink transition-colors hover:border-sunset hover:text-sunset cursor-pointer"
                     >
                       {copiedEmail ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-signal-bright" />
+                          <Check className="h-3.5 w-3.5 text-sunset" />
                           Copied
                         </>
                       ) : (
@@ -906,93 +494,56 @@ function Index() {
                     href={INSTAGRAM}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[52px] items-center justify-between rounded-lg border border-border-strong bg-card px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:border-foreground"
+                    className="flex min-h-[52px] items-center justify-between rounded-xl border border-white/15 bg-twilight/70 px-4 py-3.5 text-sm font-medium text-twilight-ink transition-colors hover:border-sunset"
                   >
                     <span className="inline-flex items-center gap-2.5">
-                      <Instagram className="h-4 w-4 text-signal-bright" />
-                      Instagram · @vorqel
+                      <Instagram className="h-4 w-4 text-sunset" />
+                      @vorqel on Instagram
                     </span>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                    <ArrowRight className="h-4 w-4 text-twilight-muted" />
                   </a>
                 </div>
+              </GentleRise>
 
-                <p className="mt-6 text-xs text-muted-foreground">
-                  Reels · Shorts · Motion Graphics · YouTube ·{" "}
-                  <span className="font-mono-spec">48–72h</span> turnaround
-                </p>
-              </FocusReveal>
-
-              <FocusReveal
+              <GentleRise
                 delay={0.08}
-                className="rounded-xl border border-white/15 bg-paper p-6 text-paper-ink sm:p-8 lg:col-span-7 cinema-depth"
+                className="rounded-2xl bg-card p-7 text-foreground sm:p-9 lg:col-span-7 twilight-shadow"
               >
-                <div className="mb-6 border-b border-black/12 pb-4">
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-paper-ink">
-                    Start a Project
-                  </h3>
-                  <p className="mt-1 text-sm text-paper-muted">
-                    Share your format, goal, and footage details—takes under a minute.
-                  </p>
-                </div>
                 <ProjectInquiryForm referenceTitle={bookingReference} />
-              </FocusReveal>
+              </GentleRise>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Cinema Footer */}
-      <footer className="border-t border-border bg-[#050608] text-foreground">
-        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <div>
-              <a href="#top" className="inline-flex items-center gap-2.5 text-foreground">
-                <VorqelMark className="h-5 w-5" />
-                <span className="font-display text-lg font-extrabold tracking-[0.18em]">
-                  VORQEL
-                </span>
-              </a>
-              <p className="mt-2.5 text-sm font-medium text-foreground">AbdulRahman</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Video Editing · Motion Graphics · Graphic Design
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-              <a href="#work" className="text-muted-foreground transition-colors hover:text-foreground">
-                Work
-              </a>
-              <a href="#timeline" className="text-muted-foreground transition-colors hover:text-foreground">
-                Edit Breakdown
-              </a>
-              <a href="#capabilities" className="text-muted-foreground transition-colors hover:text-foreground">
-                Capabilities
-              </a>
-              <a href="#studio" className="text-muted-foreground transition-colors hover:text-foreground">
-                Process
-              </a>
-              <a
-                href={INSTAGRAM}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground transition-colors hover:text-foreground"
-              >
-                @vorqel
-              </a>
-              <a
-                href={MAILTO}
-                className="text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {EMAIL}
-              </a>
-            </div>
+      {/* Quiet Twilight Footer */}
+      <footer className="border-t border-white/10 bg-twilight text-twilight-ink">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-6 py-10 text-xs text-twilight-muted sm:flex-row sm:items-center sm:px-10">
+          <div className="flex items-center gap-2.5 text-twilight-ink">
+            <VorqelMark className="h-4 w-4" />
+            <span className="font-display font-bold tracking-[0.18em]">VORQEL</span>
+            <span className="text-twilight-muted">· AbdulRahman</span>
           </div>
 
-          <div className="mt-8 flex flex-col justify-between gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-            <span>© {new Date().getFullYear()} VORQEL · AbdulRahman</span>
-            <span>
-              <span className="font-mono-spec">48–72h</span> turnaround · Worldwide remote
-            </span>
+          <div className="flex flex-wrap items-center gap-6">
+            <a href="#work" className="hover:text-twilight-ink transition-colors">
+              Work
+            </a>
+            <a href="#timeline" className="hover:text-twilight-ink transition-colors">
+              How I Edit
+            </a>
+            <a href="#about" className="hover:text-twilight-ink transition-colors">
+              About
+            </a>
+            <a
+              href={INSTAGRAM}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-twilight-ink transition-colors"
+            >
+              @vorqel
+            </a>
+            <span>© {new Date().getFullYear()}</span>
           </div>
         </div>
       </footer>

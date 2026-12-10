@@ -8,7 +8,7 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -24,61 +24,63 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-signal: var(--signal);
-  --color-signal-bright: var(--signal-bright);
-  --color-paper: var(--paper);
-  --color-paper-surface: var(--paper-surface);
-  --color-paper-ink: var(--paper-ink);
-  --color-paper-muted: var(--paper-muted);
+  --color-twilight: var(--twilight);
+  --color-twilight-mid: var(--twilight-mid);
+  --color-twilight-card: var(--twilight-card);
+  --color-twilight-ink: var(--twilight-ink);
+  --color-twilight-muted: var(--twilight-muted);
+  --color-sunset: var(--sunset);
+  --color-sunset-deep: var(--sunset-deep);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anybody", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Chivo Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.625rem;
 
-  /* Cinema Obsidian Stage — primary theatrical dark canvas */
-  --background: #08090c;
-  --foreground: #f5f3ee;
-  --card: #111318;
-  --card-foreground: #f5f3ee;
-  --popover: #111318;
-  --popover-foreground: #f5f3ee;
+  /* Airy Gallery White Space — primary open canvas & /admin clarity */
+  --background: #faf9fc;
+  --foreground: #16132e;
+  --card: #ffffff;
+  --card-foreground: #16132e;
+  --popover: #ffffff;
+  --popover-foreground: #16132e;
 
-  /* Editorial Crimson Signal — inspired by classic cinema poster & tally lighting */
-  --primary: #c82619;
+  /* Warm Sunset Orange — focal accent (WCAG AA+ on white, luminous on twilight) */
+  --primary: #ba4508;
   --primary-foreground: #ffffff;
-  --primary-glow: #df3325;
-  --signal: #c82619;
-  --signal-bright: #ff5a45;
+  --primary-glow: #9e3905;
+  --sunset: #ff933b;
+  --sunset-deep: #ba4508;
 
-  /* Dark Stage Neutrals */
-  --secondary: #171a21;
-  --secondary-foreground: #f5f3ee;
-  --muted: #14171d;
-  --muted-foreground: #a9aeb8;
-  --accent: rgba(200, 38, 25, 0.14);
-  --accent-foreground: #ff5a45;
+  /* Twilight Indigo-Violet — atmospheric canvas inspired by dusk sky references */
+  --twilight: #141229;
+  --twilight-mid: #241f4d;
+  --twilight-card: #1d193a;
+  --twilight-ink: #f7f6fa;
+  --twilight-muted: #c4c0df;
 
-  /* High-Contrast Daylight Editorial Contrast Act */
-  --paper: #f4f3ee;
-  --paper-surface: #ffffff;
-  --paper-ink: #0b0c0f;
-  --paper-muted: #44474e;
+  /* Calm Indigo-Tinted Neutrals on Gallery White */
+  --secondary: #f1eff7;
+  --secondary-foreground: #16132e;
+  --muted: #f1eff7;
+  --muted-foreground: #4c4968;
+  --accent: #fff1e6;
+  --accent-foreground: #ba4508;
 
-  --destructive: #ef4444;
+  --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
-  --border: rgba(245, 243, 238, 0.11);
-  --border-strong: rgba(245, 243, 238, 0.24);
-  --input: rgba(245, 243, 238, 0.2);
-  --ring: #ff5a45;
+  --border: rgba(22, 19, 46, 0.1);
+  --border-strong: rgba(22, 19, 46, 0.22);
+  --input: rgba(22, 19, 46, 0.2);
+  --ring: #ba4508;
 }
 
 @layer base {
@@ -88,9 +90,9 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--background);
+    background-color: var(--twilight);
     color: var(--foreground);
-    scrollbar-color: rgba(245, 243, 238, 0.24) var(--background);
+    scrollbar-color: rgba(22, 19, 46, 0.25) var(--background);
     scrollbar-width: thin;
   }
 
@@ -98,24 +100,23 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01" on, "cv01" on;
-    caret-color: var(--signal-bright);
+    caret-color: var(--primary);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: var(--primary);
-    color: var(--primary-foreground);
+    background-color: var(--sunset);
+    color: var(--twilight);
   }
 
   a {
-    text-underline-offset: 0.22em;
+    text-underline-offset: 0.24em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--sunset);
     outline-offset: 2px;
   }
 
@@ -129,20 +130,20 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(245, 243, 238, 0.22);
+    background: rgba(22, 19, 46, 0.22);
     border: 2px solid var(--background);
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(245, 243, 238, 0.42);
+    background: rgba(22, 19, 46, 0.38);
   }
 }
 
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.032em;
+    letter-spacing: -0.025em;
   }
 
   .font-mono-spec {
@@ -158,19 +159,21 @@
     text-wrap: balance;
   }
 
-  .cinema-depth {
-    box-shadow: 0 28px 64px -24px rgba(0, 0, 0, 0.72),
-                0 6px 18px -6px rgba(0, 0, 0, 0.45);
+  .twilight-atmosphere {
+    background:
+      radial-gradient(ellipse 68% 58% at 82% 88%, rgba(255, 147, 59, 0.22), transparent 64%),
+      radial-gradient(ellipse 75% 65% at 18% 12%, rgba(77, 62, 168, 0.36), transparent 65%),
+      linear-gradient(160deg, #121026 0%, #1d1842 52%, #292056 100%);
   }
 
-  .paper-depth {
-    box-shadow: 0 18px 40px -20px rgba(11, 12, 15, 0.16),
-                0 2px 6px -2px rgba(11, 12, 15, 0.06);
+  .gallery-shadow {
+    box-shadow: 0 22px 48px -24px rgba(22, 19, 46, 0.16),
+                0 4px 12px -4px rgba(22, 19, 46, 0.06);
   }
 
-  .writing-vertical {
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
+  .twilight-shadow {
+    box-shadow: 0 32px 72px -24px rgba(8, 6, 20, 0.65),
+                0 8px 20px -8px rgba(8, 6, 20, 0.4);
   }
 }
 
@@ -190,18 +193,18 @@
 /* Admin workspace shared controls (preserved for /admin and /admin/inquiries) */
 @layer components {
   .admin-control {
-    @apply inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-md border border-border-strong bg-card px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-foreground hover:bg-secondary disabled:pointer-events-none disabled:opacity-40 cursor-pointer;
+    @apply inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-border-strong bg-card px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-foreground hover:bg-secondary disabled:pointer-events-none disabled:opacity-40 cursor-pointer;
   }
   .admin-primary {
-    @apply inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-glow disabled:pointer-events-none disabled:opacity-40 cursor-pointer;
+    @apply inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-glow disabled:pointer-events-none disabled:opacity-40 cursor-pointer;
   }
   .admin-icon {
-    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border-strong bg-card text-muted-foreground transition-colors hover:border-foreground hover:text-foreground disabled:pointer-events-none disabled:opacity-40 cursor-pointer;
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-strong bg-card text-muted-foreground transition-colors hover:border-foreground hover:text-foreground disabled:pointer-events-none disabled:opacity-40 cursor-pointer;
   }
   .admin-badge {
     @apply inline-flex items-center gap-1 rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground;
   }
   .admin-input {
-    @apply w-full rounded-md border border-input bg-card px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-signal-bright focus:ring-2 focus:ring-primary/25;
+    @apply w-full rounded-lg border border-input bg-card px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20;
   }
 }

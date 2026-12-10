@@ -45,7 +45,7 @@ function makeInitialState(referenceTitle?: string): FormState {
     projectType: "",
     projectGoal: "",
     description: referenceTitle
-      ? `Interested in a similar editing & motion style to "${referenceTitle}". `
+      ? `Interested in a similar direction to "${referenceTitle}". `
       : "",
     budget: "",
     contactMethod: "Email",
@@ -101,27 +101,27 @@ export function ProjectInquiryForm({
     const contactInfo = form.contactInfo.trim();
 
     if (!name) {
-      setError("Enter your name so AbdulRahman knows who to reply to.");
+      setError("Please add your name.");
       return;
     }
     if (!form.projectType) {
-      setError("Choose the content format you want edited.");
+      setError("Choose the type of video you need.");
       return;
     }
     if (!form.projectGoal) {
-      setError("Select your primary goal for the edit.");
+      setError("Select your main goal.");
       return;
     }
     if (!description) {
-      setError("Share a quick overview of your footage, cadence, or target deadline.");
+      setError("Add a short note about your project or footage.");
       return;
     }
     if (!form.budget) {
-      setError("Select an estimated budget range so we can scope the right deliverable.");
+      setError("Select an estimated budget range.");
       return;
     }
     if (!form.contactMethod || !contactInfo) {
-      setError("Add your email address or Instagram handle so I can reply directly.");
+      setError("Add your email or Instagram handle so I can reply.");
       return;
     }
     if (name.length > 100 || description.length > 1500 || contactInfo.length > 200) {
@@ -148,15 +148,13 @@ export function ProjectInquiryForm({
         const data = await res.json().catch(() => ({}));
         setError(
           data?.error ??
-            "Could not deliver your brief right now. Email theeditrommofficial@gmail.com or DM @vorqel directly.",
+            "Could not send right now. Email theeditrommofficial@gmail.com or DM @vorqel.",
         );
         return;
       }
       setSubmitted(true);
     } catch {
-      setError(
-        "Network interruption while sending. Retry below, or message @vorqel on Instagram directly.",
-      );
+      setError("Network error while sending. Retry below or DM @vorqel on Instagram.");
     } finally {
       setSubmitting(false);
     }
@@ -164,27 +162,27 @@ export function ProjectInquiryForm({
 
   if (submitted) {
     return (
-      <div className="py-6" role="status" aria-live="polite">
-        <div className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-primary/15 text-primary">
+      <div className="py-8" role="status" aria-live="polite">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent text-primary">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-paper-ink">
-          Project brief received.
+        <h3 className="mt-5 font-display text-2xl font-bold text-foreground">
+          Got it — I&apos;ll be in touch soon.
         </h3>
-        <p className="mt-2.5 max-w-md text-sm leading-relaxed text-paper-muted">
-          AbdulRahman reviews every project personally and replies via{" "}
-          <span className="font-semibold text-paper-ink">{form.contactMethod}</span> with clear
-          next steps and delivery timing.
+        <p className="mt-2.5 max-w-md text-sm leading-relaxed text-muted-foreground">
+          I read every message personally and will reply via{" "}
+          <span className="font-semibold text-foreground">{form.contactMethod}</span> with next
+          steps.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
             href={INSTAGRAM}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-black/25 bg-white px-4 py-2.5 text-sm font-semibold text-paper-ink transition-colors hover:border-black"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-border-strong bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-foreground"
           >
             <Instagram className="h-4 w-4" />
-            Message @vorqel
+            @vorqel
           </a>
           <button
             type="button"
@@ -193,9 +191,9 @@ export function ProjectInquiryForm({
               setForm(makeInitialState());
               if (onClose) onClose();
             }}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-md px-4 py-2.5 text-sm font-medium text-paper-muted transition-colors hover:text-paper-ink cursor-pointer"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full px-4 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
           >
-            {onClose ? "Close" : "Send another brief"}
+            {onClose ? "Close" : "Send another"}
           </button>
         </div>
       </div>
@@ -203,12 +201,12 @@ export function ProjectInquiryForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor={`${uid}-name`}
-            className="mb-1.5 block text-xs font-semibold text-paper-ink"
+            className="mb-2 block text-xs font-semibold text-foreground"
           >
             Your name
           </label>
@@ -221,7 +219,7 @@ export function ProjectInquiryForm({
             maxLength={100}
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
-            placeholder="e.g. Jordan Reyes"
+            placeholder="Alex Rivera"
             className={inputCls}
           />
         </div>
@@ -229,9 +227,9 @@ export function ProjectInquiryForm({
         <div>
           <label
             htmlFor={`${uid}-goal`}
-            className="mb-1.5 block text-xs font-semibold text-paper-ink"
+            className="mb-2 block text-xs font-semibold text-foreground"
           >
-            Primary goal
+            Main goal
           </label>
           <select
             id={`${uid}-goal`}
@@ -241,7 +239,7 @@ export function ProjectInquiryForm({
             className={inputCls}
           >
             <option value="" disabled>
-              Select outcome…
+              Select one…
             </option>
             {PROJECT_GOALS.map((g) => (
               <option key={g} value={g}>
@@ -253,7 +251,7 @@ export function ProjectInquiryForm({
       </div>
 
       <fieldset>
-        <legend className="mb-2 text-xs font-semibold text-paper-ink">Content format</legend>
+        <legend className="mb-2.5 text-xs font-semibold text-foreground">What are we making?</legend>
         <div className="flex flex-wrap gap-2">
           {PROJECT_TYPES.map((opt) => {
             const active = form.projectType === opt;
@@ -263,10 +261,10 @@ export function ProjectInquiryForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => update("projectType", opt)}
-                className={`min-h-[42px] rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`min-h-[42px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-black/22 bg-white text-paper-ink hover:border-black hover:bg-black/[0.04]"
+                    : "border-border-strong bg-card text-foreground hover:border-foreground hover:bg-secondary"
                 }`}
               >
                 {opt}
@@ -279,26 +277,24 @@ export function ProjectInquiryForm({
       <div>
         <label
           htmlFor={`${uid}-desc`}
-          className="mb-1.5 block text-xs font-semibold text-paper-ink"
+          className="mb-2 block text-xs font-semibold text-foreground"
         >
-          Project brief, footage links &amp; timeline
+          About the project
         </label>
         <textarea
           id={`${uid}-desc`}
           required
           maxLength={1500}
-          rows={4}
+          rows={3}
           value={form.description}
           onChange={(e) => update("description", e.target.value)}
-          placeholder="Tell me what you're publishing, how many videos you need, reference links, or target delivery dates…"
+          placeholder="Links, timeline, or anything helpful…"
           className={`${inputCls} resize-y`}
         />
       </div>
 
       <fieldset>
-        <legend className="mb-2 text-xs font-semibold text-paper-ink">
-          Estimated budget range
-        </legend>
+        <legend className="mb-2.5 text-xs font-semibold text-foreground">Budget range</legend>
         <div className="flex flex-wrap gap-2">
           {BUDGETS.map((opt) => {
             const active = form.budget === opt;
@@ -308,10 +304,10 @@ export function ProjectInquiryForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => update("budget", opt)}
-                className={`min-h-[42px] rounded-md border px-3.5 py-2 font-mono-spec text-xs font-medium transition-colors cursor-pointer ${
+                className={`min-h-[42px] rounded-full border px-4 py-2 font-mono-spec text-xs font-medium transition-colors cursor-pointer ${
                   active
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-black/22 bg-white text-paper-ink hover:border-black hover:bg-black/[0.04]"
+                    : "border-border-strong bg-card text-foreground hover:border-foreground hover:bg-secondary"
                 }`}
               >
                 {opt}
@@ -323,7 +319,7 @@ export function ProjectInquiryForm({
 
       <div className="grid gap-4 sm:grid-cols-12">
         <fieldset className="sm:col-span-5">
-          <legend className="mb-1.5 text-xs font-semibold text-paper-ink">Reply via</legend>
+          <legend className="mb-2 text-xs font-semibold text-foreground">Reply via</legend>
           <div className="grid grid-cols-2 gap-2">
             {CONTACT_METHODS.map((opt) => {
               const active = form.contactMethod === opt;
@@ -333,10 +329,10 @@ export function ProjectInquiryForm({
                   type="button"
                   aria-pressed={active}
                   onClick={() => update("contactMethod", opt)}
-                  className={`min-h-[44px] rounded-md border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     active
-                      ? "border-paper-ink bg-paper-ink text-white"
-                      : "border-black/22 bg-white text-paper-ink hover:border-black"
+                      ? "border-foreground bg-foreground text-white"
+                      : "border-border-strong bg-card text-foreground hover:border-foreground"
                   }`}
                 >
                   {opt}
@@ -349,9 +345,9 @@ export function ProjectInquiryForm({
         <div className="sm:col-span-7">
           <label
             htmlFor={`${uid}-contact`}
-            className="mb-1.5 block text-xs font-semibold text-paper-ink"
+            className="mb-2 block text-xs font-semibold text-foreground"
           >
-            {form.contactMethod === "Instagram" ? "Your Instagram handle" : "Your email address"}
+            {form.contactMethod === "Instagram" ? "Instagram handle" : "Email address"}
           </label>
           <input
             id={`${uid}-contact`}
@@ -361,7 +357,7 @@ export function ProjectInquiryForm({
             maxLength={200}
             value={form.contactInfo}
             onChange={(e) => update("contactInfo", e.target.value)}
-            placeholder={form.contactMethod === "Instagram" ? "@yourhandle" : "you@company.com"}
+            placeholder={form.contactMethod === "Instagram" ? "@yourhandle" : "you@example.com"}
             className={inputCls}
           />
         </div>
@@ -370,7 +366,7 @@ export function ProjectInquiryForm({
       {error && (
         <div
           role="alert"
-          className="rounded-md border border-red-600/30 bg-red-600/10 px-3.5 py-2.5 text-xs font-semibold text-red-700"
+          className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-2.5 text-xs font-semibold text-destructive"
         >
           {error}
         </div>
@@ -380,16 +376,16 @@ export function ProjectInquiryForm({
         type="submit"
         disabled={submitting}
         aria-busy={submitting}
-        className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-glow disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+        className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-glow disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
       >
         {submitting ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" />
-            Sending brief…
+            Sending…
           </>
         ) : (
           <>
-            Send Project Brief
+            Send Brief
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </>
         )}
@@ -399,4 +395,4 @@ export function ProjectInquiryForm({
 }
 
 const inputCls =
-  "w-full min-h-[44px] rounded-md border border-black/24 bg-white px-3.5 py-2.5 text-sm text-paper-ink placeholder:text-paper-muted transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
+  "w-full min-h-[46px] rounded-lg border border-input bg-card px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";

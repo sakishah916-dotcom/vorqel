@@ -95,60 +95,52 @@ export function PortfolioMedia({
     <>
       {loading ? (
         <div
-          className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-6"
+          className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-6 lg:gap-10"
           aria-label="Loading selected edits"
         >
           {[0, 1].map((i) => (
-            <div
-              key={`h-${i}`}
-              className="sm:col-span-3 overflow-hidden rounded-xl border border-border bg-card"
-            >
-              <div className="aspect-video animate-pulse bg-white/[0.05]" />
-              <div className="space-y-2.5 p-5">
-                <div className="h-4 w-1/2 rounded animate-pulse bg-white/10" />
-                <div className="h-3 w-3/4 rounded animate-pulse bg-white/[0.06]" />
-              </div>
+            <div key={`h-${i}`} className="sm:col-span-3 space-y-4">
+              <div className="aspect-video animate-pulse rounded-2xl bg-secondary" />
+              <div className="h-5 w-1/3 rounded animate-pulse bg-secondary" />
             </div>
           ))}
         </div>
       ) : slots.length === 0 ? (
-        <div className="mt-10 rounded-xl border border-border-strong bg-card p-8 sm:p-10">
-          <div className="max-w-xl">
-            <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">
-              {loadError
-                ? "Unable to load embedded videos right now."
-                : "New portfolio edits are being published."}
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-              Watch recent cuts directly on Instagram @vorqel or send your project brief below.
-            </p>
-            <div className="mt-6">
-              <a
-                href={INSTAGRAM}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-md bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
-              >
-                <Instagram className="h-4 w-4" />
-                Watch Reels on @vorqel
-              </a>
-            </div>
+        <div className="mt-12 rounded-2xl border border-border bg-card p-10 gallery-shadow">
+          <h3 className="font-display text-2xl font-bold text-foreground">
+            {loadError
+              ? "Videos are temporarily unavailable here."
+              : "New edits are being published."}
+          </h3>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Watch recent Reels on Instagram @vorqel or send a project note below.
+          </p>
+          <div className="mt-6">
+            <a
+              href={INSTAGRAM}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-foreground px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary"
+            >
+              <Instagram className="h-4 w-4" />
+              Watch on @vorqel
+            </a>
           </div>
         </div>
       ) : (
         <>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-            {hasBothFormats ? (
+          {hasBothFormats && (
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
               <div
                 role="group"
-                aria-label="Filter projects by aspect ratio"
-                className="flex flex-wrap gap-2"
+                aria-label="Filter edits by format"
+                className="inline-flex flex-wrap gap-2"
               >
                 {(
                   [
-                    { id: "all", label: "All Edits", count: counts.all },
-                    { id: "horizontal", label: "Widescreen 16:9", count: counts.horizontal },
-                    { id: "vertical", label: "Vertical 9:16", count: counts.vertical },
+                    { id: "all", label: "All", count: counts.all },
+                    { id: "horizontal", label: "16:9", count: counts.horizontal },
+                    { id: "vertical", label: "9:16", count: counts.vertical },
                   ] as const
                 ).map((tab) => {
                   const active = filter === tab.id;
@@ -158,30 +150,28 @@ export function PortfolioMedia({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setFilter(tab.id)}
-                      className={`relative inline-flex min-h-[42px] items-center gap-2 rounded-md border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         active
-                          ? "border-foreground bg-foreground text-background"
+                          ? "border-foreground bg-foreground text-white"
                           : "border-border-strong bg-card text-muted-foreground hover:border-foreground hover:text-foreground"
                       }`}
                     >
                       <span>{tab.label}</span>
-                      <span className="font-mono-spec opacity-75">{tab.count}</span>
+                      <span className="font-mono-spec opacity-70">{tab.count}</span>
                     </button>
                   );
                 })}
               </div>
-            ) : (
-              <div />
-            )}
 
-            <span className="text-xs text-muted-foreground">
-              Hover any frame to preview · Click to watch full-screen with audio
-            </span>
-          </div>
+              <span className="text-xs text-muted-foreground">
+                Hover to preview · Click to watch with sound
+              </span>
+            </div>
+          )}
 
           <motion.div
             layout
-            className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-6 items-start"
+            className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-6 lg:gap-x-10 lg:gap-y-14 items-start"
           >
             {visibleSlots.map((slot, index) => {
               const isDimmed = hoveredId !== null && hoveredId !== slot.id;
@@ -203,7 +193,6 @@ export function PortfolioMedia({
                 >
                   <VideoCard
                     slot={slot}
-                    reelIndex={index + 1}
                     dimmed={isDimmed}
                     onHoverChange={(hovering) =>
                       setHoveredId(hovering ? slot.id : (prev) => (prev === slot.id ? null : prev))
@@ -235,20 +224,16 @@ export function PortfolioMedia({
 
 function VideoCard({
   slot,
-  reelIndex,
   dimmed,
   onHoverChange,
   onOpen,
 }: {
   slot: PortfolioSlot;
-  reelIndex: number;
   dimmed: boolean;
   onHoverChange: (hovering: boolean) => void;
   onOpen: () => void;
 }) {
   const aspect = slot.orientation === "vertical" ? "aspect-[9/16]" : "aspect-video";
-  const ratioLabel = slot.orientation === "vertical" ? "9:16" : "16:9";
-  const reelCode = `REEL ${String(reelIndex).padStart(2, "0")}`;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hovering, setHovering] = useState(false);
 
@@ -258,7 +243,7 @@ function VideoCard({
     try {
       v.currentTime = Math.min(2.2, v.duration * 0.3);
     } catch {
-      // Ignore seek restrictions
+      // ignore
     }
   };
 
@@ -290,33 +275,16 @@ function VideoCard({
         setHovering(false);
         onHoverChange(false);
       }}
-      className={`group overflow-hidden rounded-xl border bg-card transition-all duration-300 ${
-        hovering
-          ? "border-signal-bright -translate-y-1 cinema-depth opacity-100"
-          : dimmed
-            ? "border-border opacity-55"
-            : "border-border-strong opacity-100"
-      }`}
+      className={`group transition-opacity duration-300 ${dimmed ? "opacity-50" : "opacity-100"}`}
     >
-      {/* Top Cinema Frame Metadata Bar */}
-      <div className="flex items-center justify-between border-b border-border px-4 py-2.5 text-[11px] text-muted-foreground">
-        <span className="font-mono-spec font-medium text-foreground">{reelCode}</span>
-        <div className="flex items-center gap-2">
-          {slot.tag && <span className="font-medium">{slot.tag}</span>}
-          <span className="opacity-40">·</span>
-          <span className="font-mono-spec">{ratioLabel}</span>
-        </div>
-      </div>
-
-      {/* Video Stage */}
       <button
         type="button"
         onClick={() => slot.video_url && onOpen()}
         disabled={!slot.video_url}
-        aria-label={`Play ${slot.title} with audio`}
-        className={`relative block w-full ${aspect} overflow-hidden bg-[#050608] text-left ${
+        aria-label={`Play ${slot.title} with sound`}
+        className={`relative block w-full ${aspect} overflow-hidden rounded-2xl bg-twilight text-left transition-all duration-300 gallery-shadow ${
           slot.video_url ? "cursor-pointer" : "cursor-default"
-        }`}
+        } ${hovering ? "-translate-y-1.5 ring-2 ring-sunset" : ""}`}
       >
         {slot.thumbnail_url && (
           <img
@@ -343,70 +311,42 @@ function VideoCard({
             }`}
           />
         ) : !slot.thumbnail_url ? (
-          <div className="absolute inset-0 flex items-center justify-center font-mono-spec text-xs text-muted-foreground">
+          <div className="absolute inset-0 flex items-center justify-center font-mono-spec text-xs text-twilight-muted">
             MEDIA PENDING
           </div>
         ) : null}
 
-        {/* Subtle bottom vignette for focal depth */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-twilight/60 to-transparent" />
 
-        {/* Focal Play Button */}
         {slot.video_url && (
           <div
             className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${
               hovering ? "opacity-0" : "opacity-100"
             }`}
           >
-            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/35 bg-black/60 text-white backdrop-blur-xs transition-transform duration-300 group-hover:scale-110">
-              <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-twilight shadow-lg transition-transform duration-300 group-hover:scale-110">
+              <Play className="h-5 w-5 translate-x-0.5" fill="currentColor" />
             </span>
-          </div>
-        )}
-
-        {/* Active Hover Sound Prompt */}
-        {slot.video_url && hovering && (
-          <div className="pointer-events-none absolute bottom-3 right-3 rounded bg-black/75 px-2.5 py-1 text-[11px] font-semibold text-white">
-            Click for sound
           </div>
         )}
       </button>
 
-      {/* Card Footer */}
-      <div className="p-4 sm:p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg font-bold leading-snug text-foreground sm:text-xl">
+      {/* Clean Minimal Caption Underneath — Zero Clutter */}
+      <div className="mt-4 flex items-baseline justify-between gap-4 px-1">
+        <div>
+          <h3 className="font-display text-lg font-bold text-foreground sm:text-xl">
             {slot.title.trim()}
           </h3>
-          {slot.video_url && (
-            <button
-              type="button"
-              onClick={onOpen}
-              className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-signal-bright hover:underline cursor-pointer"
-            >
-              Watch
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
+          {slot.description && (
+            <p className="mt-1 max-w-[44ch] text-sm leading-relaxed text-muted-foreground">
+              {slot.description}
+            </p>
           )}
         </div>
-
-        {slot.description && (
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-            {slot.description}
-          </p>
-        )}
-
-        {slot.tools_used && slot.tools_used.length > 0 && (
-          <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-border pt-3">
-            {slot.tools_used.map((tool) => (
-              <span
-                key={tool}
-                className="rounded bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
-              >
-                {tool}
-              </span>
-            ))}
-          </div>
+        {slot.tag && (
+          <span className="shrink-0 text-xs font-semibold text-primary">
+            {slot.tag}
+          </span>
         )}
       </div>
     </article>
@@ -472,7 +412,7 @@ export function VideoPlayerModal({
           transition={{ duration: 0.18 }}
         >
           <div
-            className="absolute inset-0 bg-black/92 backdrop-blur-xs"
+            className="absolute inset-0 bg-twilight/92 backdrop-blur-xs"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -480,34 +420,30 @@ export function VideoPlayerModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="video-modal-title"
-            initial={{ opacity: 0, scale: 0.96, y: 14 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 10 }}
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative my-auto w-full rounded-xl border border-border-strong bg-card p-4 sm:p-6 text-foreground cinema-depth ${
-              slot.orientation === "vertical" ? "max-w-[490px]" : "max-w-4xl"
+            className={`relative my-auto w-full rounded-2xl border border-white/15 bg-twilight-card p-5 text-twilight-ink sm:p-6 twilight-shadow ${
+              slot.orientation === "vertical" ? "max-w-[460px]" : "max-w-4xl"
             }`}
           >
             <div className="mb-4 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                {slot.tag && <span className="font-semibold text-foreground">{slot.tag}</span>}
-                <span className="opacity-40">·</span>
-                <span className="font-mono-spec">
-                  {slot.orientation === "vertical" ? "9:16" : "16:9"}
-                </span>
-              </div>
+              <span className="text-xs font-medium text-twilight-muted">
+                {slot.tag || "Selected Edit"}
+              </span>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close video player"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-strong bg-background text-muted-foreground transition-colors hover:border-foreground hover:text-foreground cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-twilight text-twilight-muted transition-colors hover:border-white/40 hover:text-twilight-ink cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div
-              className={`relative overflow-hidden rounded-lg border border-border bg-black ${
+              className={`relative overflow-hidden rounded-xl bg-black ${
                 slot.orientation === "vertical"
                   ? "mx-auto aspect-[9/16] max-h-[64vh]"
                   : "aspect-video"
@@ -525,7 +461,7 @@ export function VideoPlayerModal({
                   className="absolute inset-0 h-full w-full object-contain"
                 />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
+                <div className="absolute inset-0 flex items-center justify-center text-sm text-twilight-muted">
                   No video uploaded
                 </div>
               )}
@@ -540,21 +476,9 @@ export function VideoPlayerModal({
                   {slot.title.trim()}
                 </h3>
                 {slot.description && (
-                  <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-twilight-muted">
                     {slot.description}
                   </p>
-                )}
-                {slot.tools_used && slot.tools_used.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {slot.tools_used.map((tool) => (
-                      <span
-                        key={tool}
-                        className="rounded border border-border bg-background px-2.5 py-1 text-xs font-medium text-muted-foreground"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
                 )}
               </div>
 
@@ -565,7 +489,7 @@ export function VideoPlayerModal({
                       type="button"
                       onClick={togglePlay}
                       aria-label={playing ? "Pause video" : "Play video"}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-strong bg-background text-foreground hover:border-foreground cursor-pointer"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-twilight text-twilight-ink hover:border-white/40 cursor-pointer"
                     >
                       {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                     </button>
@@ -573,7 +497,7 @@ export function VideoPlayerModal({
                       type="button"
                       onClick={() => setMuted((m) => !m)}
                       aria-label={muted ? "Unmute video" : "Mute video"}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-strong bg-background text-foreground hover:border-foreground cursor-pointer"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-twilight text-twilight-ink hover:border-white/40 cursor-pointer"
                     >
                       {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                     </button>
@@ -583,9 +507,9 @@ export function VideoPlayerModal({
                   <button
                     type="button"
                     onClick={() => onRequestSimilar(slot)}
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-glow cursor-pointer"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-sunset px-5 py-2 text-xs font-bold text-twilight transition-colors hover:bg-white cursor-pointer"
                   >
-                    Book a similar edit
+                    Want something like this?
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 )}
