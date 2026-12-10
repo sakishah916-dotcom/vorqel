@@ -374,7 +374,7 @@ function Index() {
             </div>
 
             <Rise className="relative z-10 mx-auto -mt-24 max-w-5xl sm:-mt-40">
-              <RetentionMonitor />
+              <RetentionMonitor onStartProject={() => startProject()} />
             </Rise>
           </div>
 
