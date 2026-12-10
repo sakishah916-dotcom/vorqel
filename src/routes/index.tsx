@@ -428,7 +428,7 @@ function Index() {
               </Rise>
               <Rise delay={0.08} className="lg:col-span-6 lg:col-start-7">
                 <p className="text-[17px] leading-[1.8] text-twilight-ink/85">
-                  For the last two years I&apos;ve done one thing: make videos people don&apos;t
+                  For the last 3.68 years I&apos;ve done one thing: make videos people don&apos;t
                   scroll past. I cut, animate, mix and grade every project myself — so the person
                   you brief is the person who delivers.
                 </p>
