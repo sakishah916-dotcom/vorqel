@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight, Check, Copy, Instagram, Mail, Menu, Play, X } from "lucide-react";
 import { PortfolioMedia, type PortfolioSlot } from "@/components/PortfolioMedia";
 import { ProjectInquiryForm } from "@/components/ProjectInquiryForm";
 import { RetentionMonitor } from "@/components/RetentionMonitor";
 import { VorqelMark } from "@/components/VorqelMark";
+import { SmoothScroll, smoothScrollTo } from "@/components/SmoothScroll";
+import { Fireflies, Ridge, Stars } from "@/components/Atmosphere";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -14,13 +16,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Edits people actually finish. Clean, engaging Reels, Shorts, YouTube edits, and custom motion graphics by AbdulRahman (VORQEL).",
+          "Edits that keep people watching. Reels, Shorts, brand films and custom motion design by AbdulRahman (VORQEL).",
       },
-      { property: "og:title", content: "VORQEL — Video Editing & Motion Design" },
+      { property: "og:title", content: "VORQEL — Edits that keep people watching" },
       {
         property: "og:description",
-        content:
-          "Edits people actually finish. Clean video editing and custom motion graphics delivered in 48–72 hours.",
+        content: "Reels, Shorts, brand films and custom motion design by AbdulRahman. Delivered in 48–72 hours.",
       },
     ],
   }),
@@ -30,33 +31,34 @@ export const Route = createFileRoute("/")({
 const EMAIL = "theeditrommofficial@gmail.com";
 const MAILTO = `mailto:${EMAIL}`;
 const INSTAGRAM = "https://www.instagram.com/vorqel/";
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+const NAV = [
+  { id: "work", label: "Work" },
+  { id: "edit", label: "Process" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+] as const;
 
 const STEPS = [
   {
-    n: "01",
-    title: "Send your clips",
-    desc: "Drop raw footage with a quick voice note or reference link.",
+    n: "i.",
+    title: "You send the clips",
+    desc: "Raw footage, a voice note, a reference you love. That's enough to begin.",
   },
   {
-    n: "02",
-    title: "I cut & animate",
-    desc: "Clean story pacing, custom After Effects motion, sound, and color.",
+    n: "ii.",
+    title: "I shape the story",
+    desc: "Pacing, sound, colour and custom motion — built around one idea worth watching.",
   },
   {
-    n: "03",
-    title: "Delivered in 48–72h",
-    desc: "One focused revision round, exported ready to post.",
+    n: "iii.",
+    title: "You post it",
+    desc: "A finished cut in 48–72 hours, with a round of changes if you need them.",
   },
 ] as const;
 
-const TOOLS = [
-  "DaVinci Resolve",
-  "After Effects",
-  "Photoshop",
-  "Illustrator",
-] as const;
-
-function GentleRise({
+function Rise({
   children,
   delay = 0,
   className,
@@ -67,10 +69,10 @@ function GentleRise({
 }) {
   return (
     <motion.div
-      initial={{ y: 18 }}
+      initial={{ y: 30 }}
       whileInView={{ y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.9, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -79,470 +81,491 @@ function GentleRise({
 }
 
 function Index() {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [heroReel, setHeroReel] = useState<PortfolioSlot | null>(null);
-  const [externalModalSlot, setExternalModalSlot] = useState<PortfolioSlot | null>(null);
-  const [bookingReference, setBookingReference] = useState<string | undefined>(undefined);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [modalSlot, setModalSlot] = useState<PortfolioSlot | null>(null);
+  const [reference, setReference] = useState<string | undefined>(undefined);
+  const [copied, setCopied] = useState(false);
 
+  // Global progress line
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 });
+
+  // Hero parallax: painting drifts slower than the copy
   const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress: pageProgress } = useScroll();
-  const smoothProgress = useSpring(pageProgress, {
-    stiffness: 160,
-    damping: 28,
-    restDelta: 0.001,
-  });
+  const { scrollYProgress: heroP } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const paintY = useTransform(heroP, [0, 1], ["0%", "18%"]);
+  const paintScale = useTransform(heroP, [0, 1], [1.04, 1.14]);
+  const copyY = useTransform(heroP, [0, 1], ["0%", "-38%"]);
+  const copyFade = useTransform(heroP, [0, 0.7], [1, 0]);
 
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const reelY = useTransform(heroScroll, [0, 1], [0, 44]);
+  // Night valley ridges: three depths moving at different speeds
+  const valleyRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: valleyP } = useScroll({ target: valleyRef, offset: ["start end", "end start"] });
+  const farY = useTransform(valleyP, [0, 1], [70, -20]);
+  const midY = useTransform(valleyP, [0, 1], [40, -10]);
 
-  const handleSlotsLoaded = useCallback((slots: PortfolioSlot[]) => {
-    const preferred =
-      slots.find((s) => s.orientation === "horizontal" && s.title.toLowerCase().includes("motion")) ??
-      slots.find((s) => s.orientation === "horizontal" && s.video_url) ??
-      slots.find((s) => s.video_url) ??
-      null;
-    setHeroReel(preferred);
+  // Cabin painting slow push-in
+  const cabinRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: cabinP } = useScroll({ target: cabinRef, offset: ["start end", "end start"] });
+  const cabinScale = useTransform(cabinP, [0, 1], [1.14, 1]);
+
+  // Lake painting drift
+  const lakeRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: lakeP } = useScroll({ target: lakeRef, offset: ["start end", "end start"] });
+  const lakeY = useTransform(lakeP, [0, 1], ["-10%", "8%"]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const jumpToContact = (reference?: string) => {
-    if (reference) setBookingReference(reference);
-    setMobileNavOpen(false);
-    const el = document.getElementById("contact");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const handleSlotsLoaded = useCallback((slots: PortfolioSlot[]) => {
+    setHeroReel(
+      slots.find((s) => s.orientation === "horizontal" && s.title.toLowerCase().includes("motion")) ??
+        slots.find((s) => s.orientation === "horizontal" && s.video_url) ??
+        slots.find((s) => s.video_url) ??
+        null,
+    );
+  }, []);
+
+  const goTo = (id: string) => {
+    setMenuOpen(false);
+    smoothScrollTo(id);
+  };
+
+  const startProject = (ref?: string) => {
+    if (ref) setReference(ref);
+    goTo("brief");
   };
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = MAILTO;
     }
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Subtle Sunset-Orange Scroll Progress Line */}
+    <div className="min-h-screen bg-twilight text-twilight-ink">
+      <SmoothScroll />
+
       <motion.div
-        style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
         aria-hidden="true"
-        className="fixed left-0 right-0 top-0 z-[70] h-[2px] bg-sunset"
+        style={{ scaleX: progress, transformOrigin: "0% 50%" }}
+        className="fixed inset-x-0 top-0 z-[70] h-px bg-sunset"
       />
 
-      {/* Minimal Twilight Header */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-twilight/90 text-twilight-ink backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 sm:px-10">
-          <a
-            href="#top"
-            className="inline-flex min-h-[44px] items-center gap-2.5 text-twilight-ink"
-            aria-label="VORQEL Home"
-          >
-            <VorqelMark className="h-5 w-5" />
-            <span className="font-display text-sm font-extrabold tracking-[0.2em]">VORQEL</span>
+      {/* ───────── Header ───────── */}
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+          scrolled ? "border-b border-white/[0.07] bg-twilight/75 backdrop-blur-md" : "bg-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-6 sm:px-10">
+          <a href="#top" aria-label="VORQEL home" className="inline-flex min-h-[44px] items-center gap-2.5">
+            <VorqelMark className="h-[18px] w-[18px]" />
+            <span className="text-[13px] font-semibold tracking-[0.32em]">VORQEL</span>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-9 md:flex">
-            <a
-              href="#work"
-              className="text-sm font-medium text-twilight-muted transition-colors hover:text-twilight-ink"
-            >
-              Work
-            </a>
-            <a
-              href="#timeline"
-              className="text-sm font-medium text-twilight-muted transition-colors hover:text-twilight-ink"
-            >
-              How I Edit
-            </a>
-            <a
-              href="#about"
-              className="text-sm font-medium text-twilight-muted transition-colors hover:text-twilight-ink"
-            >
-              About
-            </a>
+          <nav aria-label="Primary" className="hidden items-center gap-10 md:flex">
+            {NAV.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="text-[13px] text-twilight-ink/75 transition-colors hover:text-twilight-ink"
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => jumpToContact()}
-              className="hidden min-h-[40px] items-center gap-1.5 rounded-full border border-white/25 px-5 py-2 text-xs font-semibold text-twilight-ink transition-colors hover:border-sunset hover:bg-sunset hover:text-twilight sm:inline-flex cursor-pointer"
+              onClick={() => startProject()}
+              className="hidden min-h-[40px] items-center rounded-full border border-white/30 px-5 text-[13px] font-medium transition-colors hover:border-sunset hover:bg-sunset hover:text-twilight sm:inline-flex cursor-pointer"
             >
-              Let&apos;s Talk
+              Let&apos;s talk
             </button>
-
             <button
               type="button"
-              onClick={() => setMobileNavOpen((prev) => !prev)}
-              aria-expanded={mobileNavOpen}
-              aria-controls="mobile-nav-drawer"
-              aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-twilight-ink md:hidden cursor-pointer"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 md:hidden cursor-pointer"
             >
-              {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
-        {mobileNavOpen && (
-          <div
-            id="mobile-nav-drawer"
-            className="border-t border-white/10 bg-twilight px-6 py-5 md:hidden"
-          >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-              {[
-                { href: "#work", label: "Work" },
-                { href: "#timeline", label: "How I Edit" },
-                { href: "#about", label: "About" },
-              ].map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileNavOpen(false)}
-                  className="flex min-h-[44px] items-center text-sm font-medium text-twilight-ink"
+        {menuOpen && (
+          <div id="mobile-menu" className="border-t border-white/10 bg-twilight/95 px-6 py-6 backdrop-blur-md md:hidden">
+            <nav aria-label="Mobile" className="flex flex-col">
+              {NAV.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => goTo(item.id)}
+                  className="flex min-h-[48px] items-center font-display text-2xl text-twilight-ink cursor-pointer"
                 >
                   {item.label}
-                </a>
+                </button>
               ))}
-              <button
-                type="button"
-                onClick={() => jumpToContact()}
-                className="mt-3 inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-sunset px-5 py-2.5 text-sm font-bold text-twilight cursor-pointer"
-              >
-                Start a Project
-              </button>
             </nav>
           </div>
         )}
       </header>
 
       <main id="main-content">
-        {/* SECTION 1 — SERENE, BOLD TWILIGHT HERO (Ref #3, #4, #5 Palette + Open Space) */}
-        <section
-          id="top"
-          ref={heroRef}
-          className="relative overflow-hidden twilight-atmosphere text-twilight-ink"
-        >
-          <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col justify-between px-6 py-14 sm:px-10 sm:py-20">
-            <div className="my-auto grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-              {/* Left 7 Cols: Bold Display + Calm Human Clarity */}
-              <div className="lg:col-span-7">
-                <h1 className="font-display text-[2.75rem] font-extrabold leading-[0.98] text-twilight-ink text-balance sm:text-6xl lg:text-[4.5rem]">
-                  <motion.span
-                    className="block"
-                    initial={{ y: 12 }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    Edits people
-                  </motion.span>
-                  <motion.span
-                    className="mt-1 block"
-                    initial={{ y: 16 }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    actually <span className="text-sunset">finish.</span>
-                  </motion.span>
-                </h1>
+        {/* ───────── 1 · Dusk ───────── */}
+        <section id="top" ref={heroRef} className="relative h-[100svh] min-h-[640px] overflow-hidden">
+          <motion.img
+            src="/scenes/hero-dusk.webp"
+            alt="An editor sits on a mountain ridge at dusk, laptop glowing, watching the sun set over violet hills."
+            style={{ y: paintY, scale: paintScale }}
+            className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
+            fetchPriority="high"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(20,18,41,0.62) 0%, rgba(20,18,41,0.28) 42%, rgba(20,18,41,0) 65%), linear-gradient(180deg, rgba(20,18,41,0) 55%, #141229 100%)",
+            }}
+          />
+          <Fireflies count={12} seed={3} className="top-1/2" />
 
-                <p className="mt-7 max-w-[44ch] text-base leading-relaxed text-twilight-muted sm:text-lg">
-                  I&apos;m AbdulRahman—a video editor and motion designer crafting clean Reels,
-                  Shorts, and brand videos that hold attention naturally.
-                </p>
+          <motion.div
+            style={{ y: copyY, opacity: copyFade }}
+            className="relative mx-auto flex h-full max-w-[1240px] flex-col justify-center px-6 pt-16 sm:px-10"
+          >
+            <h1 className="font-display text-[3.3rem] leading-[1.02] tracking-[-0.015em] text-twilight-ink sm:text-[5rem] lg:text-[6.25rem]">
+              <motion.span
+                className="block"
+                initial={{ y: 26 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1.1, ease: EASE }}
+              >
+                Edits that keep
+              </motion.span>
+              <motion.span
+                className="block"
+                initial={{ y: 34 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1.2, delay: 0.08, ease: EASE }}
+              >
+                people <em className="text-sunset">watching.</em>
+              </motion.span>
+            </h1>
 
-                <div className="mt-9 flex flex-wrap items-center gap-4">
-                  <button
-                    id="hero-primary-cta"
-                    type="button"
-                    onClick={() => jumpToContact()}
-                    className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-twilight-ink px-7 py-3 text-sm font-bold text-twilight transition-colors hover:bg-sunset cursor-pointer"
-                  >
-                    Start a Project
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </button>
+            <p className="mt-8 max-w-[38ch] text-[17px] leading-[1.7] text-twilight-ink/80">
+              I&apos;m AbdulRahman. I edit Reels, Shorts and brand films — and design the motion
+              that holds them together.
+            </p>
 
-                  <a
-                    href="#work"
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-twilight-muted transition-colors hover:text-twilight-ink"
-                  >
-                    Watch my work
-                    <ArrowDown className="h-4 w-4" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Right 5 Cols: Floating Live Showreel Window */}
-              <motion.div style={{ y: reelY }} className="lg:col-span-5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (heroReel) setExternalModalSlot(heroReel);
-                    else {
-                      document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
-                    }
-                  }}
-                  aria-label="Watch featured Motion Reel with sound"
-                  className="group relative block aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-twilight text-left twilight-shadow cursor-pointer"
-                >
-                  {heroReel?.video_url ? (
-                    <video
-                      src={heroReel.video_url}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center bg-twilight-card text-xs text-twilight-muted">
-                      Loading reel…
-                    </div>
-                  )}
-
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-twilight/75 via-transparent to-transparent" />
-
-                  {heroReel?.video_url && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sunset text-twilight shadow-lg transition-transform duration-300 group-hover:scale-110">
-                        <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-twilight-ink">
-                    <span className="font-semibold">
-                      {heroReel ? heroReel.title.trim() : "Featured Reel"}
-                    </span>
-                    <span className="text-twilight-muted">Play with sound</span>
-                  </div>
-                </button>
-              </motion.div>
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+              <button
+                id="hero-primary-cta"
+                type="button"
+                onClick={() => startProject()}
+                className="group inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-twilight-ink px-7 text-sm font-semibold text-twilight transition-colors hover:bg-sunset cursor-pointer"
+              >
+                Start a project
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </button>
+              <a
+                href="#work"
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm text-twilight-ink/80 underline decoration-white/30 underline-offset-[6px] transition-colors hover:text-twilight-ink hover:decoration-sunset"
+              >
+                See the work
+              </a>
             </div>
+          </motion.div>
 
-            {/* Quiet Bottom Cue */}
-            <div className="mt-12 flex items-center justify-between text-xs text-twilight-muted">
-              <span>AbdulRahman · VORQEL</span>
-              <span>48–72h turnaround</span>
+          <div className="absolute inset-x-0 bottom-0">
+            <div className="mx-auto flex max-w-[1240px] items-end justify-between px-6 pb-8 text-xs text-twilight-ink/60 sm:px-10">
+              <span>Video editing &amp; motion design</span>
+              <a href="#work" className="flex flex-col items-center gap-2 hover:text-twilight-ink" aria-label="Scroll to work">
+                <span className="relative block h-10 w-px overflow-hidden bg-white/20">
+                  <span className="absolute inset-x-0 top-0 h-4 animate-[scroll-cue_2.2s_ease-in-out_infinite] bg-sunset" />
+                </span>
+              </a>
+              <span>48–72h delivery</span>
             </div>
           </div>
         </section>
 
-        {/* SECTION 2 — SELECTED WORK IN EXPANSIVE GALLERY WHITE SPACE (Ref #6/#7 Spirit) */}
-        <section id="work" className="bg-background text-foreground">
-          <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32 lg:py-40">
-            <GentleRise>
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <h2 className="font-display text-4xl font-extrabold leading-[1.02] text-foreground sm:text-5xl">
-                    Selected work.
-                  </h2>
-                  <p className="mt-3 max-w-[44ch] text-base leading-relaxed text-muted-foreground">
-                    Short-form Reels, motion design, and brand stories.
-                  </p>
-                </div>
+        {/* ───────── 2 · Night valley — Selected work ───────── */}
+        <section id="work" className="relative overflow-hidden">
+          <Stars className="opacity-70" />
+          <Fireflies count={18} seed={11} />
 
-                <button
-                  type="button"
-                  onClick={() => jumpToContact()}
-                  className="inline-flex min-h-[44px] w-fit items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-foreground cursor-pointer"
-                >
-                  Work together
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            </GentleRise>
+          <div className="relative mx-auto max-w-[1240px] px-6 pb-28 pt-28 sm:px-10 sm:pt-36 lg:pb-36">
+            <Rise className="grid gap-8 lg:grid-cols-12 lg:items-end">
+              <h2 className="font-display text-5xl leading-[1.04] sm:text-6xl lg:col-span-7 lg:text-7xl">
+                A few things
+                <br />
+                I&apos;ve <em className="text-sunset">made.</em>
+              </h2>
+              <p className="max-w-[36ch] text-[15px] leading-[1.75] text-twilight-muted lg:col-span-5 lg:justify-self-end">
+                Short-form, motion and brand stories. Each one cut to hold attention from the first
+                frame to the last. Sound on is better.
+              </p>
+            </Rise>
 
             <PortfolioMedia
               onSlotsLoaded={handleSlotsLoaded}
-              externalActiveSlot={externalModalSlot}
-              onClearExternalSlot={() => setExternalModalSlot(null)}
-              onRequestSimilar={(slot) => jumpToContact(slot.title.trim())}
+              externalActiveSlot={modalSlot}
+              onClearExternalSlot={() => setModalSlot(null)}
+              onRequestSimilar={(slot) => startProject(slot.title.trim())}
             />
           </div>
-        </section>
 
-        {/* SECTION 3 — EFFORTLESS PLAYABLE TIMELINE (DEEP TWILIGHT STAGE) */}
-        <section id="timeline" className="twilight-atmosphere text-twilight-ink">
-          <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32 lg:py-40">
-            <GentleRise className="mx-auto mb-12 max-w-2xl text-center">
-              <h2 className="font-display text-4xl font-extrabold leading-[1.04] text-twilight-ink sm:text-5xl">
-                How a raw clip becomes a finished edit.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-twilight-muted">
-                Press play or drag the orange bar to see what changes at each moment.
-              </p>
-            </GentleRise>
-
-            <GentleRise delay={0.08}>
-              <RetentionMonitor />
-            </GentleRise>
+          {/* Ridges bridging the valley into the cabin */}
+          <div ref={valleyRef} className="relative h-[180px] sm:h-[240px]">
+            <motion.div style={{ y: farY }} className="absolute inset-x-0 bottom-0">
+              <Ridge variant="far" fill="#2a2358" className="h-[180px] sm:h-[240px]" />
+            </motion.div>
+            <motion.div style={{ y: midY }} className="absolute inset-x-0 bottom-0">
+              <Ridge variant="mid" fill="#1e1942" className="h-[160px] sm:h-[210px]" />
+            </motion.div>
+            <div className="absolute inset-x-0 bottom-0">
+              <Ridge variant="pines" fill="#0f0d21" className="h-[120px] sm:h-[160px]" />
+            </div>
           </div>
         </section>
 
-        {/* SECTION 4 — CALM PROCESS & HONEST ABOUT (EXPANSIVE WHITE SPACE) */}
-        <section id="about" className="bg-background text-foreground">
-          <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32 lg:py-40">
-            <GentleRise>
-              <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-foreground sm:text-5xl">
-                Simple from start to export.
+        {/* ───────── 3 · The cabin — How I edit ───────── */}
+        <section id="edit" className="relative bg-[#0f0d21]">
+          <div className="mx-auto max-w-[1240px] px-6 pt-20 sm:px-10 sm:pt-28">
+            <Rise className="mx-auto max-w-2xl text-center">
+              <h2 className="font-display text-5xl leading-[1.05] sm:text-6xl">
+                Where the <em className="text-sunset">quiet work</em> happens.
               </h2>
-            </GentleRise>
+              <p className="mx-auto mt-6 max-w-[42ch] text-[15px] leading-[1.75] text-twilight-muted">
+                Here&apos;s what happens to a raw clip over 45 seconds. Press play, or drag the
+                line yourself.
+              </p>
+            </Rise>
 
-            <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-12">
-              {STEPS.map((step, idx) => (
-                <GentleRise key={step.n} delay={idx * 0.06}>
-                  <div className="border-t border-border-strong pt-6">
-                    <span className="font-mono-spec text-xs font-medium text-primary">
-                      {step.n}
-                    </span>
-                    <h3 className="mt-3 font-display text-xl font-bold text-foreground">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2.5 max-w-[32ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
-                      {step.desc}
-                    </p>
-                  </div>
-                </GentleRise>
-              ))}
+            <div ref={cabinRef} className="relative mt-16 overflow-hidden rounded-[28px] sm:mt-20">
+              <motion.img
+                src="/scenes/edit-cabin.webp"
+                alt="A cosy wooden cabin studio at night with an editing monitor, a warm lamp and mountains outside the window."
+                loading="lazy"
+                style={{ scale: cabinScale }}
+                className="aspect-[16/10] w-full object-cover sm:aspect-[16/8]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{ background: "linear-gradient(180deg, rgba(15,13,33,0) 55%, #0f0d21 100%)" }}
+              />
             </div>
 
-            {/* Quiet, Believable Human Note */}
-            <GentleRise className="mt-24 border-t border-border pt-20 sm:mt-32 sm:pt-24">
-              <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-                <div className="lg:col-span-5">
-                  <h2 className="font-display text-3xl font-extrabold leading-[1.06] text-foreground sm:text-4xl">
-                    One editor.
-                    <br />
-                    No middlemen.
-                  </h2>
-                </div>
-                <div className="lg:col-span-7">
-                  <p className="max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
-                    I&apos;m <span className="font-semibold text-foreground">AbdulRahman</span>. For
-                    the past two years, I&apos;ve focused on editing and motion design that respects
-                    the viewer&apos;s time—clear pacing, custom graphics, and zero recycled
-                    templates.
-                  </p>
-                  <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
-                    You talk directly with the person cutting your videos, from raw upload to final
-                    export.
-                  </p>
+            <Rise className="relative z-10 mx-auto -mt-24 max-w-5xl sm:-mt-40">
+              <RetentionMonitor />
+            </Rise>
+          </div>
 
-                  <div className="mt-8 flex flex-wrap gap-2.5">
-                    {TOOLS.map((tool) => (
-                      <span
-                        key={tool}
-                        className="rounded-full border border-border-strong bg-card px-4 py-1.5 text-xs font-semibold text-foreground"
-                      >
-                        {tool}
-                      </span>
-                    ))}
+          {/* Three steps, lots of air */}
+          <div className="mx-auto max-w-[1240px] px-6 py-28 sm:px-10 sm:py-36">
+            <Rise>
+              <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">
+                Working together is simple.
+              </h2>
+            </Rise>
+            <div className="mt-16 grid gap-14 md:grid-cols-3 md:gap-10">
+              {STEPS.map((s, i) => (
+                <Rise key={s.n} delay={i * 0.08}>
+                  <div className="border-t border-white/12 pt-7">
+                    <span className="font-display text-2xl italic text-sunset">{s.n}</span>
+                    <h3 className="mt-4 font-display text-[1.75rem] leading-tight">{s.title}</h3>
+                    <p className="mt-3 max-w-[30ch] text-[15px] leading-[1.75] text-twilight-muted">{s.desc}</p>
                   </div>
-                </div>
-              </div>
-            </GentleRise>
+                </Rise>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* SECTION 5 — CALM TWILIGHT BOOKING CLOSE */}
-        <section id="contact" className="twilight-atmosphere text-twilight-ink">
-          <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32 lg:py-36">
-            <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
-              <GentleRise className="lg:col-span-5">
-                <h2 className="font-display text-4xl font-extrabold leading-[1.04] text-twilight-ink sm:text-5xl">
-                  Let&apos;s build your next video.
+        {/* ───────── 4 · About ───────── */}
+        <section id="about" className="relative bg-[#0f0d21]">
+          <div className="mx-auto max-w-[1240px] px-6 pb-32 sm:px-10 sm:pb-44">
+            <div className="grid gap-12 border-t border-white/10 pt-24 lg:grid-cols-12 lg:gap-16 lg:pt-32">
+              <Rise className="lg:col-span-5">
+                <h2 className="font-display text-5xl leading-[1.05] sm:text-6xl">
+                  One editor.
+                  <br />
+                  <em className="text-twilight-muted">No hand-offs.</em>
                 </h2>
-                <p className="mt-5 max-w-[38ch] text-base leading-relaxed text-twilight-muted">
-                  Tell me what you&apos;re working on. I read every brief myself and reply directly.
+              </Rise>
+              <Rise delay={0.08} className="lg:col-span-6 lg:col-start-7">
+                <p className="text-[17px] leading-[1.8] text-twilight-ink/85">
+                  For the last two years I&apos;ve done one thing: make videos people don&apos;t
+                  scroll past. I cut, animate, mix and grade every project myself — so the person
+                  you brief is the person who delivers.
                 </p>
+                <p className="mt-6 text-[15px] leading-[1.8] text-twilight-muted">
+                  DaVinci Resolve for the edit and colour. After Effects for motion. Photoshop and
+                  Illustrator for everything that needs to look designed.
+                </p>
+                <a
+                  href={INSTAGRAM}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-10 inline-flex min-h-[44px] items-center gap-2 text-sm text-twilight-ink underline decoration-white/30 underline-offset-[6px] transition-colors hover:decoration-sunset"
+                >
+                  <Instagram className="h-4 w-4" />
+                  More on @vorqel
+                </a>
+              </Rise>
+            </div>
+          </div>
+        </section>
 
-                <div className="mt-10 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/15 bg-twilight/70 px-4 py-3.5">
+        {/* ───────── 5 · Lantern by the lake ───────── */}
+        <section id="contact" ref={lakeRef} className="relative overflow-hidden">
+          <div className="relative h-[92svh] min-h-[620px] overflow-hidden">
+            <motion.img
+              src="/scenes/lantern-lake.webp"
+              alt="A paper lantern glows on a wooden dock at a calm mountain lake under the stars."
+              loading="lazy"
+              style={{ y: lakeY }}
+              className="absolute inset-0 h-[118%] w-full object-cover object-[45%_center]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, #0f0d21 0%, rgba(15,13,33,0.2) 22%, rgba(15,13,33,0) 60%, #0d0b1d 100%)",
+              }}
+            />
+            <Fireflies count={10} seed={23} className="top-1/2" />
+
+            <div className="relative mx-auto flex h-full max-w-[1240px] flex-col items-center px-6 pt-32 text-center sm:px-10 sm:pt-40">
+              <Rise>
+                <h2 className="font-display text-5xl leading-[1.04] sm:text-7xl">
+                  Have something
+                  <br />
+                  worth <em className="text-sunset">watching?</em>
+                </h2>
+                <p className="mx-auto mt-7 max-w-[38ch] text-[16px] leading-[1.75] text-twilight-ink/80">
+                  Tell me about it. I read every message myself and reply with a clear plan.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => goTo("brief")}
+                  className="mt-10 inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/35 px-6 text-sm font-medium transition-colors hover:border-sunset hover:bg-sunset hover:text-twilight cursor-pointer"
+                >
+                  Write to me
+                  <ArrowDown className="h-4 w-4" />
+                </button>
+              </Rise>
+            </div>
+          </div>
+
+          <div id="brief" className="relative bg-[#0d0b1d]">
+            <div className="mx-auto grid max-w-[1240px] gap-14 px-6 pb-32 pt-8 sm:px-10 lg:grid-cols-12 lg:gap-16">
+              <Rise className="lg:col-span-4">
+                <h3 className="font-display text-3xl leading-tight">Prefer to just message?</h3>
+                <div className="mt-8 space-y-3">
+                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 px-4 py-3.5">
                     <a
                       href={MAILTO}
-                      className="inline-flex items-center gap-2.5 text-sm font-medium text-twilight-ink transition-colors hover:text-sunset break-all"
+                      className="inline-flex min-w-0 items-center gap-2.5 text-sm text-twilight-ink transition-colors hover:text-sunset"
                     >
                       <Mail className="h-4 w-4 shrink-0 text-sunset" />
-                      {EMAIL}
+                      <span className="truncate">{EMAIL}</span>
                     </a>
                     <button
                       type="button"
                       onClick={copyEmail}
-                      className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-twilight-ink transition-colors hover:border-sunset hover:text-sunset cursor-pointer"
+                      aria-label="Copy email address"
+                      className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full border border-white/20 px-3 text-xs text-twilight-ink transition-colors hover:border-sunset cursor-pointer"
                     >
-                      {copiedEmail ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-sunset" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          Copy
-                        </>
-                      )}
+                      {copied ? <Check className="h-3.5 w-3.5 text-sunset" /> : <Copy className="h-3.5 w-3.5" />}
+                      {copied ? "Copied" : "Copy"}
                     </button>
                   </div>
-
                   <a
                     href={INSTAGRAM}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[52px] items-center justify-between rounded-xl border border-white/15 bg-twilight/70 px-4 py-3.5 text-sm font-medium text-twilight-ink transition-colors hover:border-sunset"
+                    className="flex min-h-[52px] items-center justify-between rounded-2xl border border-white/10 px-4 py-3.5 text-sm text-twilight-ink transition-colors hover:border-sunset"
                   >
                     <span className="inline-flex items-center gap-2.5">
                       <Instagram className="h-4 w-4 text-sunset" />
-                      @vorqel on Instagram
+                      @vorqel
                     </span>
                     <ArrowRight className="h-4 w-4 text-twilight-muted" />
                   </a>
                 </div>
-              </GentleRise>
 
-              <GentleRise
-                delay={0.08}
-                className="rounded-2xl bg-card p-7 text-foreground sm:p-9 lg:col-span-7 twilight-shadow"
-              >
-                <ProjectInquiryForm referenceTitle={bookingReference} />
-              </GentleRise>
+                {heroReel?.video_url && (
+                  <button
+                    type="button"
+                    onClick={() => setModalSlot(heroReel)}
+                    className="group mt-10 hidden w-full items-center gap-4 rounded-2xl border border-white/10 p-3 text-left transition-colors hover:border-sunset/60 lg:flex cursor-pointer"
+                  >
+                    <span className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg bg-black">
+                      <video
+                        src={`${heroReel.video_url}#t=2.2`}
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </span>
+                    <span>
+                      <span className="block text-xs text-twilight-muted">Before you go</span>
+                      <span className="mt-0.5 inline-flex items-center gap-1.5 font-display text-lg">
+                        <Play className="h-3.5 w-3.5 text-sunset" fill="currentColor" />
+                        {heroReel.title.trim()}
+                      </span>
+                    </span>
+                  </button>
+                )}
+              </Rise>
+
+              <Rise delay={0.08} className="lg:col-span-8">
+                <div className="rounded-[28px] bg-[#faf9fc] p-7 text-[#16132e] sm:p-10">
+                  <h3 className="font-display text-3xl leading-tight">Start a project</h3>
+                  <p className="mt-2 text-sm text-[#4c4968]">Takes about a minute.</p>
+                  <div className="mt-8">
+                    <ProjectInquiryForm referenceTitle={reference} />
+                  </div>
+                </div>
+              </Rise>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Quiet Twilight Footer */}
-      <footer className="border-t border-white/10 bg-twilight text-twilight-ink">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-6 py-10 text-xs text-twilight-muted sm:flex-row sm:items-center sm:px-10">
+      <footer className="border-t border-white/[0.07] bg-[#0d0b1d]">
+        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-6 px-6 py-10 text-xs text-twilight-muted sm:flex-row sm:items-center sm:px-10">
           <div className="flex items-center gap-2.5 text-twilight-ink">
             <VorqelMark className="h-4 w-4" />
-            <span className="font-display font-bold tracking-[0.18em]">VORQEL</span>
+            <span className="font-semibold tracking-[0.3em]">VORQEL</span>
             <span className="text-twilight-muted">· AbdulRahman</span>
           </div>
-
           <div className="flex flex-wrap items-center gap-6">
-            <a href="#work" className="hover:text-twilight-ink transition-colors">
-              Work
-            </a>
-            <a href="#timeline" className="hover:text-twilight-ink transition-colors">
-              How I Edit
-            </a>
-            <a href="#about" className="hover:text-twilight-ink transition-colors">
-              About
-            </a>
-            <a
-              href={INSTAGRAM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-twilight-ink transition-colors"
-            >
-              @vorqel
-            </a>
+            {NAV.map((item) => (
+              <a key={item.id} href={`#${item.id}`} className="transition-colors hover:text-twilight-ink">
+                {item.label}
+              </a>
+            ))}
             <span>© {new Date().getFullYear()}</span>
           </div>
         </div>

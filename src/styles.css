@@ -37,7 +37,7 @@
   --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-display: "Anybody", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Chivo Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -143,7 +143,44 @@
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    font-weight: 400 !important;
+    font-synthesis: none;
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow-caps {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .star-field {
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(247, 246, 250, 0.85), transparent 60%),
+      radial-gradient(1px 1px at 28% 62%, rgba(247, 246, 250, 0.55), transparent 60%),
+      radial-gradient(1.5px 1.5px at 41% 30%, rgba(247, 246, 250, 0.75), transparent 60%),
+      radial-gradient(1px 1px at 57% 12%, rgba(247, 246, 250, 0.6), transparent 60%),
+      radial-gradient(1px 1px at 66% 48%, rgba(247, 246, 250, 0.5), transparent 60%),
+      radial-gradient(1.5px 1.5px at 78% 24%, rgba(255, 194, 122, 0.7), transparent 60%),
+      radial-gradient(1px 1px at 88% 66%, rgba(247, 246, 250, 0.6), transparent 60%),
+      radial-gradient(1px 1px at 94% 8%, rgba(247, 246, 250, 0.7), transparent 60%),
+      radial-gradient(1px 1px at 6% 82%, rgba(247, 246, 250, 0.45), transparent 60%),
+      radial-gradient(1px 1px at 48% 88%, rgba(247, 246, 250, 0.4), transparent 60%);
+    background-size: 520px 520px;
+    animation: star-twinkle 7s ease-in-out infinite alternate;
+  }
+
+  .firefly {
+    position: absolute;
+    border-radius: 9999px;
+    background: #ffc27a;
+    box-shadow: 0 0 10px 3px rgba(255, 147, 59, 0.55);
+    opacity: 0;
+    animation-name: firefly-drift;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
   }
 
   .font-mono-spec {
@@ -177,7 +214,36 @@
   }
 }
 
+@keyframes firefly-drift {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  20% { opacity: 0.9; }
+  50% { opacity: 0.35; transform: translate3d(var(--drift, 20px), calc(var(--drift, 20px) * -1.2), 0); }
+  80% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(calc(var(--drift, 20px) * -0.6), calc(var(--drift, 20px) * -2), 0); }
+}
+
+@keyframes star-twinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60% { transform: translateY(250%); }
+  100% { transform: translateY(250%); }
+}
+
+html.lenis-on,
+html.lenis-on body {
+  height: auto;
+}
+
+html.lenis-on {
+  scroll-behavior: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .firefly { opacity: 0.6; }
   html {
     scroll-behavior: auto;
   }
