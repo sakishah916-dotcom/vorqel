@@ -8,9 +8,29 @@ export const Route = createFileRoute("/api/public/portfolio-slots")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const url = new URL(request.url);
         const preview = url.searchParams.get("preview") === "true";
+
+        // Local development fallback: when SUPABASE_SERVICE_ROLE_KEY is absent locally,
+        // proxy published public slots from the live deployment so real videos render in preview.
+        if (!preview && (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY)) {
+          try {
+            const upstream = await fetch("https://vorqel.lovable.app/api/public/portfolio-slots", {
+              headers: { accept: "application/json" },
+            });
+            if (upstream.ok) {
+              const data = await upstream.text();
+              return new Response(data, {
+                status: 200,
+                headers: { "content-type": "application/json", "cache-control": "no-store" },
+              });
+            }
+          } catch {
+            // Fall through to normal error handling if offline
+          }
+        }
+
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         if (preview && !isValidPasscode(request.headers.get("x-admin-passcode"))) {
           return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 });
         }

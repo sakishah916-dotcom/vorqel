@@ -25,10 +25,11 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-signal: var(--signal);
-  --color-cinema: var(--cinema);
-  --color-cinema-surface: var(--cinema-surface);
-  --color-cinema-foreground: var(--cinema-foreground);
-  --color-cinema-muted: var(--cinema-muted);
+  --color-signal-bright: var(--signal-bright);
+  --color-paper: var(--paper);
+  --color-paper-surface: var(--paper-surface);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-muted: var(--paper-muted);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -43,42 +44,41 @@
 :root {
   --radius: 0.5rem;
 
-  /* Daylight Commercial Edit Suite — Architectural Chalk & Carbon Ink */
-  --background: #f4f3ee;
-  --foreground: #111214;
-  --card: #ffffff;
-  --card-foreground: #111214;
-  --popover: #ffffff;
-  --popover-foreground: #111214;
+  /* Cinema Obsidian Stage — primary theatrical dark canvas */
+  --background: #08090c;
+  --foreground: #f5f3ee;
+  --card: #111318;
+  --card-foreground: #f5f3ee;
+  --popover: #111318;
+  --popover-foreground: #f5f3ee;
 
-  /* Committed Production Accent — International Cobalt */
-  --primary: #1240c4;
+  /* Editorial Crimson Signal — inspired by classic cinema poster & tally lighting */
+  --primary: #c82619;
   --primary-foreground: #ffffff;
-  --primary-glow: #0d319b;
+  --primary-glow: #df3325;
+  --signal: #c82619;
+  --signal-bright: #ff5a45;
 
-  /* Studio Tally Accent — Vermilion (reserved strictly for active playhead & hook cues) */
-  --signal: #c83214;
+  /* Dark Stage Neutrals */
+  --secondary: #171a21;
+  --secondary-foreground: #f5f3ee;
+  --muted: #14171d;
+  --muted-foreground: #a9aeb8;
+  --accent: rgba(200, 38, 25, 0.14);
+  --accent-foreground: #ff5a45;
 
-  /* Structural Neutrals */
-  --secondary: #eae8e0;
-  --secondary-foreground: #111214;
-  --muted: #eae8e0;
-  --muted-foreground: #4b4e54;
-  --accent: #e4e9f7;
-  --accent-foreground: #1240c4;
+  /* High-Contrast Daylight Editorial Contrast Act */
+  --paper: #f4f3ee;
+  --paper-surface: #ffffff;
+  --paper-ink: #0b0c0f;
+  --paper-muted: #44474e;
 
-  /* Dark Cinema Screening Bay — dedicated exclusively to video playback & timeline monitor */
-  --cinema: #111214;
-  --cinema-surface: #181a1f;
-  --cinema-foreground: #f4f3ee;
-  --cinema-muted: #a8adb6;
-
-  --destructive: #b91c1c;
+  --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(17, 18, 20, 0.13);
-  --border-strong: rgba(17, 18, 20, 0.28);
-  --input: rgba(17, 18, 20, 0.22);
-  --ring: #1240c4;
+  --border: rgba(245, 243, 238, 0.11);
+  --border-strong: rgba(245, 243, 238, 0.24);
+  --input: rgba(245, 243, 238, 0.2);
+  --ring: #ff5a45;
 }
 
 @layer base {
@@ -90,7 +90,7 @@
     scroll-behavior: smooth;
     background-color: var(--background);
     color: var(--foreground);
-    scrollbar-color: rgba(17, 18, 20, 0.28) var(--background);
+    scrollbar-color: rgba(245, 243, 238, 0.24) var(--background);
     scrollbar-width: thin;
   }
 
@@ -99,7 +99,7 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "ss01" on, "cv01" on;
-    caret-color: var(--primary);
+    caret-color: var(--signal-bright);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
@@ -129,20 +129,20 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(17, 18, 20, 0.24);
+    background: rgba(245, 243, 238, 0.22);
     border: 2px solid var(--background);
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(17, 18, 20, 0.42);
+    background: rgba(245, 243, 238, 0.42);
   }
 }
 
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.032em;
   }
 
   .font-mono-spec {
@@ -158,18 +158,22 @@
     text-wrap: balance;
   }
 
-  .studio-shadow {
-    box-shadow: 0 12px 32px -16px rgba(17, 18, 20, 0.14),
-                0 2px 6px -2px rgba(17, 18, 20, 0.06);
+  .cinema-depth {
+    box-shadow: 0 28px 64px -24px rgba(0, 0, 0, 0.72),
+                0 6px 18px -6px rgba(0, 0, 0, 0.45);
   }
 
-  .cinema-shadow {
-    box-shadow: 0 24px 56px -24px rgba(0, 0, 0, 0.45),
-                0 4px 12px -4px rgba(0, 0, 0, 0.25);
+  .paper-depth {
+    box-shadow: 0 18px 40px -20px rgba(11, 12, 15, 0.16),
+                0 2px 6px -2px rgba(11, 12, 15, 0.06);
+  }
+
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
   }
 }
 
-/* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -198,6 +202,6 @@
     @apply inline-flex items-center gap-1 rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground;
   }
   .admin-input {
-    @apply w-full rounded-md border border-input bg-card px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20;
+    @apply w-full rounded-md border border-input bg-card px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-signal-bright focus:ring-2 focus:ring-primary/25;
   }
 }

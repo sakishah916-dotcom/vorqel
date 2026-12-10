@@ -16,8 +16,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
-      <div className="w-full max-w-md border border-border bg-card p-8 studio-shadow">
-        <p className="font-mono-spec text-xs text-muted-foreground">404</p>
+      <div className="w-full max-w-md rounded-lg border border-border-strong bg-card p-8 cinema-depth">
+        <p className="font-mono-spec text-xs text-signal-bright">404</p>
         <h1 className="mt-3 font-display text-3xl font-bold tracking-tight">
           This frame isn&apos;t in the cut.
         </h1>
@@ -27,7 +27,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-glow"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             Back to VORQEL
           </Link>
@@ -46,7 +46,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
-      <div className="w-full max-w-md border border-border bg-card p-8 studio-shadow">
+      <div className="w-full max-w-md rounded-lg border border-border-strong bg-card p-8 cinema-depth">
         <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
           This page didn&apos;t load cleanly
         </h1>
@@ -82,12 +82,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#F4F3EE" },
-      { title: "VORQEL — AbdulRahman | High-Retention Video Editing & Motion Graphics" },
+      { name: "theme-color", content: "#08090C" },
+      { title: "VORQEL — AbdulRahman | Video Editor & Motion Graphics Designer" },
       {
         name: "description",
         content:
-          "VORQEL (AbdulRahman) edits high-retention Reels, Shorts, and custom motion graphics for creators, founders, and brands. Delivered in 48–72 hours. Claim a free 3-second hook test.",
+          "VORQEL (AbdulRahman) crafts high-retention Reels, Shorts, YouTube edits, and custom motion graphics for creators, founders, and brands. Delivered in 48–72 hours.",
       },
       { name: "author", content: "AbdulRahman" },
       {
@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Reels, Shorts, and custom motion graphics engineered for watch time and delivered in 48–72 hours. Claim a free 3-second hook test.",
+          "Attention is earned. I make sure you keep it. High-retention Reels, Shorts, and custom motion graphics delivered in 48–72 hours.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "Reels, Shorts, and custom motion graphics engineered for watch time and delivered in 48–72 hours.",
+          "Attention is earned. I make sure you keep it. Video editing and motion graphics for creators, founders, and brands.",
       },
       {
         property: "og:image",
@@ -163,7 +163,6 @@ function RootComponent() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      // Ctrl + Alt + V -> open admin
       if (e.ctrlKey && e.altKey && (e.key === "v" || e.key === "V")) {
         e.preventDefault();
         router.navigate({ to: "/admin" });
@@ -176,7 +175,6 @@ function RootComponent() {
   return (
     <MotionConfig reducedMotion="user">
       <QueryClientProvider client={queryClient}>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
       </QueryClientProvider>
     </MotionConfig>
