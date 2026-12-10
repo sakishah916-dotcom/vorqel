@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T11:48:30Z",
+  "title": "Design System: VORQEL Studio",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "International Cobalt",
+        "canonical": "#1240c4",
+        "tonalRamp": ["#061542", "#092169", "#0d319b", "#1240c4", "#3b6af0", "#7094f8", "#b3c7fc", "#e4e9f7"]
+      },
+      "signal-tally": {
+        "role": "secondary",
+        "displayName": "Studio Tally Vermilion",
+        "canonical": "#c83214",
+        "tonalRamp": ["#471005", "#731b09", "#9e260e", "#c83214", "#e25335", "#f0826b", "#f8b9ac", "#fde8e4"]
+      },
+      "studio-chalk": {
+        "role": "neutral",
+        "displayName": "Architectural Studio Chalk",
+        "canonical": "#f4f3ee",
+        "tonalRamp": ["#111214", "#2c2e33", "#4b4e54", "#767980", "#a8adb6", "#d2d1ca", "#eae8e0", "#f4f3ee"]
+      },
+      "carbon-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#111214",
+        "tonalRamp": ["#090a0b", "#111214", "#181a1f", "#272a31", "#4b4e54", "#767980", "#a8adb6", "#e4e6ea"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero thesis headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Primary section headlines without kickers." },
+      "title": { "displayName": "Title", "purpose": "Ledger items, offer cards, and reel titles." },
+      "body": { "displayName": "Body", "purpose": "Scannable client copy constrained to 46-60ch." },
+      "spec-mono": { "displayName": "Spec Mono", "purpose": "Timecodes, durations, aspect ratios, and budget figures only." }
+    },
+    "shadows": [
+      {
+        "name": "studio-shadow",
+        "value": "0 12px 32px -16px rgba(17, 18, 20, 0.14), 0 2px 6px -2px rgba(17, 18, 20, 0.06)",
+        "purpose": "Subtle offset depth on featured offer cards and the inline booking desk."
+      },
+      {
+        "name": "cinema-shadow",
+        "value": "0 24px 56px -24px rgba(0, 0, 0, 0.45), 0 4px 12px -4px rgba(0, 0, 0, 0.25)",
+        "purpose": "Grounded depth on the dark RetentionMonitor and media modals."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-studio",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Crisp deceleration for modal entry and UI state shifts."
+      },
+      {
+        "name": "playhead-spring",
+        "value": "spring(stiffness: 320, damping: 32)",
+        "purpose": "Tactile snap of the vermilion timeline playhead in RetentionMonitor."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Cobalt CTA",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary conversion trigger for the Free 3-Second Hook Test and brief submission.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Request a Free 3-Second Hook Test <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border-radius: 6px; border: none; background: var(--primary, #1240c4); color: #ffffff; font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: var(--primary-glow, #0d319b); } .ds-btn-primary:focus-visible { outline: 2px solid #1240c4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Studio Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Subordinate action button for watching work or direct Instagram DM.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Watch Selected Edits</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 6px; border: 1px solid rgba(17, 18, 20, 0.28); background: #ffffff; color: #111214; font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-secondary:hover { background: #eae8e0; border-color: #111214; } .ds-btn-secondary:focus-visible { outline: 2px solid #1240c4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Selectable Brief Chip",
+      "kind": "chip",
+      "description": "Accessible format and budget selector used in ProjectInquiryForm.",
+      "html": "<div class=\"ds-chip-row\"><button class=\"ds-chip ds-chip-active\" type=\"button\" aria-pressed=\"true\">Short-form Content</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Motion Graphics</button></div>",
+      "css": ".ds-chip-row { display: flex; gap: 8px; flex-wrap: wrap; } .ds-chip { min-height: 40px; padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(17, 18, 20, 0.28); background: #ffffff; color: #111214; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; } .ds-chip:hover { background: #eae8e0; border-color: #111214; } .ds-chip-active { background: #1240c4; border-color: #1240c4; color: #ffffff; } .ds-chip-active:hover { background: #0d319b; border-color: #0d319b; }"
+    },
+    {
+      "name": "Studio Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Persistent-label text input for the booking and free hook-test brief.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Your name</span><input class=\"ds-input\" type=\"text\" placeholder=\"e.g. Jordan Reyes\" /></label>",
+      "css": ".ds-field { display: block; max-width: 320px; } .ds-label { display: block; margin-bottom: 6px; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; color: #111214; } .ds-input { width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 6px; border: 1px solid rgba(17, 18, 20, 0.22); background: #ffffff; color: #111214; font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; } .ds-input:focus { outline: none; border-color: #1240c4; box-shadow: 0 0 0 2px rgba(18, 64, 196, 0.2); }"
+    },
+    {
+      "name": "Sticky Studio Topbar",
+      "kind": "nav",
+      "description": "Minimal hairline navigation carrying the geometric VORQEL V-mark and primary CTA.",
+      "html": "<header class=\"ds-nav\"><div class=\"ds-nav-brand\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 100 100\" fill=\"none\"><g transform=\"translate(5, 7.76)\"><path d=\"M0 0H22.72V56.768L7.936 84.48H0Z\" fill=\"currentColor\"/><path d=\"M19.136 84.48L33.92 56.768C58.624 38.016 63.616 18.176 68.16 0H89.856C81.856 32 56.32 84.48 23.616 84.48Z\" fill=\"currentColor\"/></g></svg><span>VORQEL</span></div><nav class=\"ds-nav-links\"><a href=\"#work\">Work</a><a href=\"#craft\">Why VORQEL</a><a href=\"#offers\">Ways to Start</a></nav><button class=\"ds-nav-cta\" type=\"button\">Free 3s Hook Test</button></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; background: #f4f3ee; border-bottom: 1px solid rgba(17, 18, 20, 0.13); font-family: 'Hanken Grotesk', sans-serif; } .ds-nav-brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; letter-spacing: 0.16em; color: #111214; } .ds-nav-links { display: flex; gap: 24px; } .ds-nav-links a { color: #4b4e54; text-decoration: none; font-size: 14px; font-weight: 500; } .ds-nav-links a:hover { color: #111214; } .ds-nav-cta { min-height: 40px; padding: 8px 16px; border-radius: 6px; border: none; background: #1240c4; color: #ffffff; font-size: 12px; font-weight: 600; cursor: pointer; } .ds-nav-cta:hover { background: #0d319b; }"
+    },
+    {
+      "name": "Retention Timeline Monitor",
+      "kind": "custom",
+      "description": "Dark carbon 4-track NLE timeline strip showing how VORQEL cuts the 0:00–0:45 retention arc.",
+      "html": "<div class=\"ds-monitor\"><div class=\"ds-monitor-bar\"><span>Edit breakdown · 9:16</span><span class=\"ds-tc\">00:00:01:18</span></div><div class=\"ds-tracks\"><div class=\"ds-lane\"><span>V3 GFX</span><div class=\"ds-bar\"><span class=\"ds-seg ds-seg-cobalt\"></span></div></div><div class=\"ds-lane\"><span>V2 TYPE</span><div class=\"ds-bar\"><span class=\"ds-seg ds-seg-vermilion\"></span></div></div><div class=\"ds-lane\"><span>V1 CUT</span><div class=\"ds-bar\"><span class=\"ds-seg ds-seg-bone\"></span></div></div></div></div>",
+      "css": ".ds-monitor { border-radius: 8px; overflow: hidden; background: #111214; color: #f4f3ee; font-family: 'Hanken Grotesk', sans-serif; box-shadow: 0 24px 56px -24px rgba(0,0,0,0.45); } .ds-monitor-bar { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: #a8adb6; } .ds-tc { font-family: 'Chivo Mono', monospace; color: #f4f3ee; } .ds-tracks { padding: 16px; display: flex; flex-direction: column; gap: 8px; background: #0d0e10; } .ds-lane { display: flex; align-items: center; gap: 12px; font-family: 'Chivo Mono', monospace; font-size: 10px; color: #a8adb6; } .ds-lane > span { width: 56px; } .ds-bar { flex: 1; height: 22px; border-radius: 3px; background: rgba(255,255,255,0.05); position: relative; } .ds-seg { position: absolute; top: 3px; bottom: 3px; border-radius: 2px; } .ds-seg-cobalt { left: 4%; width: 22%; background: #3b6af0; } .ds-seg-vermilion { left: 2%; width: 28%; background: #e25335; } .ds-seg-bone { left: 0%; width: 32%; background: #d9d6cc; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Daylight Commercial Edit Suite",
+    "overview": "VORQEL rejects the default dark-neon freelancer video-editor template in favor of the tactile clarity of a daylight commercial editing house and production call sheet. Bright architectural chalk grounds (#f4f3ee) paired with dense carbon ink (#111214) make offers, workflow schedules, and booking controls effortless to read on laptops and phones in daylight, while a single deliberate dark Cinema Screening Bay (#111214) frames live video playback and the interactive NLE timeline monitor so color-graded Reels and Shorts pop with theatrical contrast.",
+    "keyCharacteristics": [
+      "High-contrast daylight studio surfaces (16.87:1 ink-on-chalk contrast) punctuated by a single dark theatrical Cinema Screening Bay strictly for video work and the live timeline monitor.",
+      "Committed International Cobalt (#1240c4) primary action language paired with restrained Studio Tally Vermilion (#c83214) reserved for active playhead and zero-risk trial cues.",
+      "Expressive Bricolage Grotesque display headlines paired with Hanken Grotesk UI/body prose and Chivo Mono reserved strictly for timecodes, durations, aspect ratios, and numeric budgets.",
+      "Working on-page conversion controls (ProjectInquiryForm + RetentionMonitor) with zero fake metrics, zero eyebrow kickers, and full keyboard/reduced-motion accessibility."
+    ],
+    "rules": [
+      {
+        "name": "The Screening-Bay Boundary Rule",
+        "body": "Dark carbon (#111214) belongs strictly to surfaces showing moving video or timeline geometry (RetentionMonitor, Selected edits screening band, and VideoPlayerModal). Editorial, process, and booking surfaces remain in daylight chalk (#f4f3ee).",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-Halo Rule",
+        "body": "Never place zero-offset glowing drop shadows, ambient blurred blobs, or gradient text behind buttons or headings. Depth comes from crisp 1px borders and restrained offset shadows.",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Mono Rule",
+        "body": "Chivo Mono is used strictly for real measurements, timecodes, durations, aspect ratios, and numeric prices—never as decorative costume for ordinary prose labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Kicker Rule",
+        "body": "Headings stand alone without uppercase eyebrow labels above them. If context is needed, fold it into the heading or a crisp supporting line below.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep body and secondary text contrast at WCAG AA/AAA (>= 7:1 on daylight chalk, >= 8:1 in the Cinema Screening Bay).",
+      "Do use the dark Cinema Screening Bay (#111214) strictly to frame video work and timeline monitors.",
+      "Do keep Chivo Mono reserved for real measurements, timecodes, durations, aspect ratios, and budget ranges.",
+      "Do preserve keyboard focus indicators (2px solid #1240c4), Skip to main content, prefers-reduced-motion, and >= 44px hit areas on all primary controls."
+    ],
+    "donts": [
+      "Don't add eyebrow kickers above section or card headings.",
+      "Don't use same-size icon-in-box feature cards, glowing purple gradients, floating blurred orbs, or custom cursor hijacks.",
+      "Don't fabricate client metrics, view counts, testimonials, or unconfirmed pricing tiers.",
+      "Don't replace working inline booking actions with modal-only dead ends."
+    ]
+  }
+}

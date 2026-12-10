@@ -8,26 +8,28 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { CustomCursor } from "@/components/CustomCursor";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <div className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
+      <div className="w-full max-w-md border border-border bg-card p-8 studio-shadow">
+        <p className="font-mono-spec text-xs text-muted-foreground">404</p>
+        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight">
+          This frame isn&apos;t in the cut.
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          The page you&apos;re looking for doesn&apos;t exist or moved to another route.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-glow"
           >
-            Go home
+            Back to VORQEL
           </Link>
         </div>
       </div>
@@ -43,27 +45,29 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+    <div className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
+      <div className="w-full max-w-md border border-border bg-card p-8 studio-shadow">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
+          This page didn&apos;t load cleanly
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Something failed while rendering this view. Retry the request or return to the main
+          portfolio.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex flex-wrap gap-3">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-glow cursor-pointer"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
           >
             Go home
           </a>
@@ -78,17 +82,44 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VORQEL — AbdulRahman | Video Editor & Motion Graphics Designer" },
-      { name: "description", content: "VORQEL is the portfolio of AbdulRahman — a video editor and motion graphics designer crafting attention-focused, high-retention content." },
+      { name: "theme-color", content: "#F4F3EE" },
+      { title: "VORQEL — AbdulRahman | High-Retention Video Editing & Motion Graphics" },
+      {
+        name: "description",
+        content:
+          "VORQEL (AbdulRahman) edits high-retention Reels, Shorts, and custom motion graphics for creators, founders, and brands. Delivered in 48–72 hours. Claim a free 3-second hook test.",
+      },
       { name: "author", content: "AbdulRahman" },
-      { property: "og:title", content: "VORQEL — AbdulRahman | Video Editor & Motion Graphics Designer" },
-      { property: "og:description", content: "VORQEL is the portfolio of AbdulRahman — a video editor and motion graphics designer crafting attention-focused, high-retention content." },
+      {
+        property: "og:title",
+        content: "VORQEL — High-Retention Video Editing & Motion Graphics",
+      },
+      {
+        property: "og:description",
+        content:
+          "Reels, Shorts, and custom motion graphics engineered for watch time and delivered in 48–72 hours. Claim a free 3-second hook test.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "VORQEL — AbdulRahman | Video Editor & Motion Graphics Designer" },
-      { name: "twitter:description", content: "VORQEL is the portfolio of AbdulRahman — a video editor and motion graphics designer crafting attention-focused, high-retention content." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/351c892d-efd1-4858-8757-1ee0e593a3d5/id-preview-cb184b69--572f95f4-6c8e-4254-81f9-67a91a13b639.lovable.app-1781077449658.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/351c892d-efd1-4858-8757-1ee0e593a3d5/id-preview-cb184b69--572f95f4-6c8e-4254-81f9-67a91a13b639.lovable.app-1781077449658.png" },
+      {
+        name: "twitter:title",
+        content: "VORQEL — High-Retention Video Editing & Motion Graphics",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Reels, Shorts, and custom motion graphics engineered for watch time and delivered in 48–72 hours.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/351c892d-efd1-4858-8757-1ee0e593a3d5/id-preview-cb184b69--572f95f4-6c8e-4254-81f9-67a91a13b639.lovable.app-1781077449658.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/351c892d-efd1-4858-8757-1ee0e593a3d5/id-preview-cb184b69--572f95f4-6c8e-4254-81f9-67a91a13b639.lovable.app-1781077449658.png",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -96,7 +127,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Chivo+Mono:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap",
       },
     ],
   }),
@@ -113,6 +144,12 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+        >
+          Skip to main content
+        </a>
         {children}
         <Scripts />
       </body>
@@ -137,11 +174,11 @@ function RootComponent() {
   }, [router]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <CustomCursor />
-    </QueryClientProvider>
+    <MotionConfig reducedMotion="user">
+      <QueryClientProvider client={queryClient}>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </QueryClientProvider>
+    </MotionConfig>
   );
 }
-
