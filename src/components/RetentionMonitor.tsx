@@ -224,10 +224,10 @@ export function RetentionMonitor({ onStartProject }: { onStartProject?: () => vo
           >
             <RotateCcw className="h-4 w-4" />
           </button>
-          <div className="pl-1">
-            <div className="font-mono-spec text-sm font-medium sm:text-base">
+          <div className="min-w-0 pl-0.5 sm:pl-1">
+            <div className="whitespace-nowrap font-mono-spec text-[13px] font-medium sm:text-base">
               {timecode(currentTime)}
-              <span className="ml-2 text-xs text-twilight-muted">/ 00:00:45:00</span>
+              <span className="ml-1.5 text-[11px] text-twilight-muted sm:ml-2 sm:text-xs">/ 00:00:45:00</span>
             </div>
             <div className="text-[11px] text-twilight-muted">Drag the playhead or click any clip</div>
           </div>
@@ -252,7 +252,7 @@ export function RetentionMonitor({ onStartProject }: { onStartProject?: () => vo
 
       <div className="grid lg:grid-cols-12">
         {/* Program monitor */}
-        <div className="flex flex-col justify-between border-b border-white/10 bg-[#100e22] p-5 sm:p-6 lg:col-span-5 lg:border-b-0 lg:border-r">
+        <div className="flex min-w-0 flex-col justify-between border-b border-white/10 bg-[#100e22] p-5 sm:p-6 lg:col-span-5 lg:border-b-0 lg:border-r">
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium">{mode === "edited" ? "Program monitor" : "Raw camera clip"}</span>
             <span className="font-mono-spec text-[11px] text-sunset">{mode === "edited" ? beat.badge : "No cuts · flat"}</span>
@@ -397,7 +397,7 @@ export function RetentionMonitor({ onStartProject }: { onStartProject?: () => vo
         </div>
 
         {/* Timeline + inspector */}
-        <div className="flex flex-col lg:col-span-7">
+        <div className="flex min-w-0 flex-col lg:col-span-7">
           <div role="group" aria-label="Jump to stage" className="grid grid-cols-2 border-b border-white/10 sm:grid-cols-4">
             {BEATS.map((b) => {
               const selected = b.id === beat.id;
@@ -423,98 +423,106 @@ export function RetentionMonitor({ onStartProject }: { onStartProject?: () => vo
 
           {/* Multi-track timeline */}
           <div className="border-b border-white/10 bg-[#100e22] px-4 py-5 sm:px-6">
-            <div className="mb-3 flex items-center gap-3">
-              <div className="w-16 shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-twilight-muted">Time</div>
-              <div
-                ref={rulerRef}
-                role="slider"
-                tabIndex={0}
-                aria-label="Scrub timeline"
-                aria-valuemin={0}
-                aria-valuemax={TOTAL_SECONDS}
-                aria-valuenow={Math.round(currentTime)}
-                onPointerDown={(e) => {
-                  setDragging(true);
-                  setIsPlaying(false);
-                  seek(e.clientX);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowRight") jump(Math.min(TOTAL_SECONDS, currentTime + 2));
-                  else if (e.key === "ArrowLeft") jump(Math.max(0, currentTime - 2));
-                  else if (e.key === " ") {
-                    e.preventDefault();
-                    setIsPlaying((p) => !p);
-                  }
-                }}
-                className="relative flex h-7 flex-1 cursor-ew-resize touch-none select-none items-center justify-between rounded-md bg-white/[0.05] px-2 font-mono-spec text-[10px] text-twilight-muted"
-              >
-                <span>00:00</span>
-                <span>00:15</span>
-                <span>00:30</span>
-                <span>00:45</span>
-                <div style={{ left: `${pct}%` }} className="pointer-events-none absolute inset-y-0 w-[2px] bg-sunset">
-                  <span className="absolute -left-[5px] -top-1 h-3 w-3 rounded-full bg-sunset ring-2 ring-[#100e22]" />
-                </div>
-              </div>
+            <div className="mb-2 flex items-center justify-between text-[11px] text-twilight-muted sm:hidden">
+              <span>Tracks</span>
+              <span>Swipe timeline ↔</span>
             </div>
-
-            <div className="relative space-y-2.5">
-              <div className="pointer-events-none absolute inset-y-0 left-[76px] right-0 z-10">
-                <div style={{ left: `${pct}%` }} className="absolute bottom-[-4px] top-[-10px] w-[2px] bg-sunset" />
-              </div>
-
-              {LANES.map((lane) => {
-                const active = beat.activeTracks.includes(lane.key);
-                return (
-                  <div key={lane.key} className="flex items-center gap-3">
-                    <div className="flex w-16 shrink-0 items-center gap-1.5 text-[10px]">
-                      <span className={`font-mono-spec ${active ? "font-semibold text-twilight-ink" : "text-twilight-muted"}`}>{lane.code}</span>
-                      <span className={active ? "text-twilight-ink" : "text-twilight-muted"}>{lane.name}</span>
-                    </div>
-                    <div className="relative h-8 flex-1 overflow-hidden rounded-md border border-white/[0.08] bg-white/[0.03]">
-                      {lane.key === "audio" ? (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            const r = e.currentTarget.getBoundingClientRect();
-                            jump(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * TOTAL_SECONDS);
-                          }}
-                          aria-label="Scrub audio track"
-                          className="flex h-full w-full items-center gap-[2px] px-1.5 cursor-pointer"
-                        >
-                          {WAVEFORM.map((h, i) => (
-                            <span
-                              key={i}
-                              style={{ height: `${Math.max(18, h * 0.72)}%` }}
-                              className={`flex-1 rounded-full transition-colors ${(i / WAVEFORM.length) * 100 <= pct ? "bg-sunset/85" : "bg-white/20"}`}
-                            />
-                          ))}
-                        </button>
-                      ) : (
-                        lane.segments.map((seg, i) => {
-                          const on = currentTime >= seg.start && currentTime <= seg.end;
-                          return (
-                            <button
-                              key={i}
-                              type="button"
-                              onClick={() => jump(seg.start + 0.5)}
-                              style={{
-                                left: `${(seg.start / TOTAL_SECONDS) * 100}%`,
-                                width: `${((seg.end - seg.start) / TOTAL_SECONDS) * 100}%`,
-                              }}
-                              className={`absolute bottom-1 top-1 flex items-center overflow-hidden rounded px-2 text-left text-[10px] font-semibold transition-opacity cursor-pointer ${lane.clip} ${lane.clipText} ${
-                                on ? "opacity-100" : "opacity-35 hover:opacity-75"
-                              }`}
-                            >
-                              <span className="truncate">{seg.label}</span>
-                            </button>
-                          );
-                        })
-                      )}
+            <div className="overflow-x-auto pb-1 sm:overflow-visible sm:pb-0">
+              <div className="min-w-[640px] sm:min-w-0">
+                <div className="mb-3 flex items-center gap-3">
+                  <div className="w-16 shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-twilight-muted">Time</div>
+                  <div
+                    ref={rulerRef}
+                    role="slider"
+                    tabIndex={0}
+                    aria-label="Scrub timeline"
+                    aria-valuemin={0}
+                    aria-valuemax={TOTAL_SECONDS}
+                    aria-valuenow={Math.round(currentTime)}
+                    onPointerDown={(e) => {
+                      setDragging(true);
+                      setIsPlaying(false);
+                      seek(e.clientX);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowRight") jump(Math.min(TOTAL_SECONDS, currentTime + 2));
+                      else if (e.key === "ArrowLeft") jump(Math.max(0, currentTime - 2));
+                      else if (e.key === " ") {
+                        e.preventDefault();
+                        setIsPlaying((p) => !p);
+                      }
+                    }}
+                    className="relative flex h-7 flex-1 cursor-ew-resize touch-none select-none items-center justify-between rounded-md bg-white/[0.05] px-2 font-mono-spec text-[10px] text-twilight-muted"
+                  >
+                    <span>00:00</span>
+                    <span>00:15</span>
+                    <span>00:30</span>
+                    <span>00:45</span>
+                    <div style={{ left: `${pct}%` }} className="pointer-events-none absolute inset-y-0 w-[2px] bg-sunset">
+                      <span className="absolute -left-[5px] -top-1 h-3 w-3 rounded-full bg-sunset ring-2 ring-[#100e22]" />
                     </div>
                   </div>
-                );
-              })}
+                </div>
+
+                <div className="relative space-y-2.5">
+                  <div className="pointer-events-none absolute inset-y-0 left-[76px] right-0 z-10">
+                    <div style={{ left: `${pct}%` }} className="absolute bottom-[-4px] top-[-10px] w-[2px] bg-sunset" />
+                  </div>
+
+                  {LANES.map((lane) => {
+                    const active = beat.activeTracks.includes(lane.key);
+                    return (
+                      <div key={lane.key} className="flex items-center gap-3">
+                        <div className="flex w-16 shrink-0 items-center gap-1.5 text-[10px]">
+                          <span className={`font-mono-spec ${active ? "font-semibold text-twilight-ink" : "text-twilight-muted"}`}>{lane.code}</span>
+                          <span className={active ? "text-twilight-ink" : "text-twilight-muted"}>{lane.name}</span>
+                        </div>
+                        <div className="relative h-8 flex-1 overflow-hidden rounded-md border border-white/[0.08] bg-white/[0.03]">
+                          {lane.key === "audio" ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                const r = e.currentTarget.getBoundingClientRect();
+                                jump(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * TOTAL_SECONDS);
+                              }}
+                              aria-label="Scrub audio track"
+                              className="flex h-full w-full items-center gap-[2px] px-1.5 cursor-pointer"
+                            >
+                              {WAVEFORM.map((h, i) => (
+                                <span
+                                  key={i}
+                                  style={{ height: `${Math.max(18, h * 0.72)}%` }}
+                                  className={`flex-1 rounded-full transition-colors ${(i / WAVEFORM.length) * 100 <= pct ? "bg-sunset/85" : "bg-white/20"}`}
+                                />
+                              ))}
+                            </button>
+                          ) : (
+                            lane.segments.map((seg, i) => {
+                              const on = currentTime >= seg.start && currentTime <= seg.end;
+                              return (
+                                <button
+                                  key={i}
+                                  type="button"
+                                  onClick={() => jump(seg.start + 0.5)}
+                                  style={{
+                                    left: `${(seg.start / TOTAL_SECONDS) * 100}%`,
+                                    width: `${((seg.end - seg.start) / TOTAL_SECONDS) * 100}%`,
+                                  }}
+                                  className={`absolute bottom-1 top-1 flex items-center overflow-hidden rounded px-2 text-left text-[10px] font-semibold transition-opacity cursor-pointer ${lane.clip} ${lane.clipText} ${
+                                    on ? "opacity-100" : "opacity-35 hover:opacity-75"
+                                  }`}
+                                >
+                                  <span className="truncate">{seg.label}</span>
+                                </button>
+                              );
+                            })
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
 

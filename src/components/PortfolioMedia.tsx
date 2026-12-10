@@ -123,8 +123,8 @@ export function PortfolioMedia({
       ) : (
         <>
           {hasBothFormats && (
-            <div className="mt-14 flex flex-wrap items-center justify-between gap-4">
-              <div role="group" aria-label="Filter by format" className="inline-flex flex-wrap gap-2">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-3 sm:mt-14 sm:gap-4">
+              <div role="group" aria-label="Filter by format" className="inline-flex flex-wrap gap-1.5 sm:gap-2">
                 {(
                   [
                     { id: "all", label: "Everything", count: counts.all },
@@ -139,7 +139,7 @@ export function PortfolioMedia({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setFilter(tab.id)}
-                      className={`inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors sm:min-h-[40px] sm:gap-2 sm:px-4 sm:text-xs cursor-pointer ${
                         active
                           ? "border-twilight-ink bg-twilight-ink text-twilight"
                           : "border-white/15 text-twilight-muted hover:border-white/40 hover:text-twilight-ink"
@@ -151,13 +151,57 @@ export function PortfolioMedia({
                   );
                 })}
               </div>
-              <span className="text-xs text-twilight-muted">Hover to preview · click for sound</span>
+              <span className="hidden text-xs text-twilight-muted sm:inline">Hover to preview · click for sound</span>
+              <span className="text-xs text-twilight-muted sm:hidden">Tap any video to watch with sound</span>
             </div>
           )}
 
+          {/* Mobile layout: full-width widescreens + swipeable reel carousel for verticals (no orphan cards) */}
+          <div className="mt-8 space-y-10 sm:hidden">
+            {visibleSlots.some((s) => s.orientation === "horizontal") && (
+              <div className="space-y-8">
+                {visibleSlots
+                  .filter((s) => s.orientation === "horizontal")
+                  .map((slot) => (
+                    <VideoCard
+                      key={slot.id}
+                      slot={slot}
+                      dimmed={false}
+                      onHoverChange={() => {}}
+                      onOpen={() => setActiveSlot(slot)}
+                    />
+                  ))}
+              </div>
+            )}
+
+            {visibleSlots.some((s) => s.orientation === "vertical") && (
+              <div>
+                <div className="mb-3 flex items-center justify-between text-xs text-twilight-muted">
+                  <span className="eyebrow-caps text-sunset">Vertical Reels</span>
+                  <span>Swipe →</span>
+                </div>
+                <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  {visibleSlots
+                    .filter((s) => s.orientation === "vertical")
+                    .map((slot) => (
+                      <div key={slot.id} className="w-[70vw] max-w-[260px] shrink-0 snap-start">
+                        <VideoCard
+                          slot={slot}
+                          dimmed={false}
+                          onHoverChange={() => {}}
+                          onOpen={() => setActiveSlot(slot)}
+                        />
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Desktop / tablet layout (unchanged) */}
           <motion.div
             layout
-            className="mt-10 grid grid-cols-2 items-start gap-x-4 gap-y-12 sm:grid-cols-6 sm:gap-x-8 sm:gap-y-14 lg:gap-x-10 lg:gap-y-16"
+            className="mt-10 hidden items-start sm:grid sm:grid-cols-6 sm:gap-x-8 sm:gap-y-14 lg:gap-x-10 lg:gap-y-16"
           >
             {visibleSlots.map((slot, index) => (
               <motion.div
@@ -447,7 +491,7 @@ export function VideoPlayerModal({
                       type="button"
                       onClick={togglePlay}
                       aria-label={playing ? "Pause video" : "Play video"}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 hover:border-white/50 cursor-pointer"
+                      className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/20 hover:border-white/50 sm:inline-flex cursor-pointer"
                     >
                       {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                     </button>
@@ -455,7 +499,7 @@ export function VideoPlayerModal({
                       type="button"
                       onClick={() => setMuted((m) => !m)}
                       aria-label={muted ? "Unmute video" : "Mute video"}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 hover:border-white/50 cursor-pointer"
+                      className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/20 hover:border-white/50 sm:inline-flex cursor-pointer"
                     >
                       {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                     </button>
@@ -465,7 +509,7 @@ export function VideoPlayerModal({
                   <button
                     type="button"
                     onClick={() => onRequestSimilar(slot)}
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-sunset px-5 py-2 text-xs font-bold text-twilight transition-colors hover:bg-twilight-ink cursor-pointer"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-sunset px-5 py-2 text-xs font-bold text-twilight transition-colors hover:bg-twilight-ink sm:min-h-[42px] sm:w-auto cursor-pointer"
                   >
                     I want one like this
                     <ArrowRight className="h-3.5 w-3.5" />

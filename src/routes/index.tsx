@@ -165,7 +165,7 @@ function Index() {
       {/* ───────── Header ───────── */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-          scrolled ? "border-b border-white/[0.07] bg-twilight/75 backdrop-blur-md" : "bg-transparent"
+          scrolled || menuOpen ? "border-b border-white/[0.08] bg-[#141229]/92 backdrop-blur-md" : "bg-transparent"
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-6 sm:px-10">
@@ -208,7 +208,7 @@ function Index() {
         </div>
 
         {menuOpen && (
-          <div id="mobile-menu" className="border-t border-white/10 bg-twilight/95 px-6 py-6 backdrop-blur-md md:hidden">
+          <div id="mobile-menu" className="border-t border-white/10 bg-[#141229]/98 px-6 py-6 shadow-2xl backdrop-blur-md md:hidden">
             <nav aria-label="Mobile" className="flex flex-col">
               {NAV.map((item) => (
                 <button
@@ -221,6 +221,14 @@ function Index() {
                 </button>
               ))}
             </nav>
+            <button
+              type="button"
+              onClick={() => startProject()}
+              className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-sunset px-6 text-sm font-semibold text-twilight cursor-pointer"
+            >
+              Start a project
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         )}
       </header>
@@ -232,12 +240,20 @@ function Index() {
             src="/scenes/hero-dusk.webp"
             alt="An editor sits on a mountain ridge at dusk, laptop glowing, watching the sun set over violet hills."
             style={{ y: paintY, scale: paintScale }}
-            className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
+            className="absolute inset-0 h-full w-full object-cover object-[78%_center] sm:object-[68%_center]"
             fetchPriority="high"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0"
+            className="absolute inset-0 sm:hidden"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(20,18,41,0.72) 0%, rgba(20,18,41,0.52) 44%, rgba(20,18,41,0.12) 72%, #141229 100%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 hidden sm:block"
             style={{
               background:
                 "linear-gradient(90deg, rgba(20,18,41,0.62) 0%, rgba(20,18,41,0.28) 42%, rgba(20,18,41,0) 65%), linear-gradient(180deg, rgba(20,18,41,0) 55%, #141229 100%)",
@@ -247,9 +263,9 @@ function Index() {
 
           <motion.div
             style={{ y: copyY, opacity: copyFade }}
-            className="relative mx-auto flex h-full max-w-[1240px] flex-col justify-center px-6 pt-16 sm:px-10"
+            className="relative mx-auto flex h-full max-w-[1240px] flex-col justify-start px-6 pb-24 pt-28 sm:justify-center sm:px-10 sm:pb-0 sm:pt-16"
           >
-            <h1 className="font-display text-[3.3rem] leading-[1.02] tracking-[-0.015em] text-twilight-ink sm:text-[5rem] lg:text-[6.25rem]">
+            <h1 className="font-display text-[3.1rem] leading-[1.02] tracking-[-0.015em] text-twilight-ink sm:text-[5rem] lg:text-[6.25rem]">
               <motion.span
                 className="block"
                 initial={{ y: 26 }}
@@ -268,24 +284,24 @@ function Index() {
               </motion.span>
             </h1>
 
-            <p className="mt-8 max-w-[38ch] text-[17px] leading-[1.7] text-twilight-ink/80">
+            <p className="mt-5 max-w-[34ch] text-[15.5px] leading-[1.68] text-twilight-ink/90 sm:mt-8 sm:max-w-[38ch] sm:text-[17px] sm:leading-[1.7] sm:text-twilight-ink/80">
               I&apos;m AbdulRahman. I edit Reels, Shorts and brand films — and design the motion
               that holds them together.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-6">
+            <div className="mt-7 flex flex-wrap items-center gap-5 sm:mt-10 sm:gap-6">
               <button
                 id="hero-primary-cta"
                 type="button"
                 onClick={() => startProject()}
-                className="group inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-twilight-ink px-7 text-sm font-semibold text-twilight transition-colors hover:bg-sunset cursor-pointer"
+                className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-twilight-ink px-6 text-sm font-semibold text-twilight transition-colors hover:bg-sunset sm:min-h-[52px] sm:px-7 cursor-pointer"
               >
                 Start a project
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </button>
               <a
                 href="#work"
-                className="inline-flex min-h-[44px] items-center gap-2 text-sm text-twilight-ink/80 underline decoration-white/30 underline-offset-[6px] transition-colors hover:text-twilight-ink hover:decoration-sunset"
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm text-twilight-ink/90 underline decoration-white/35 underline-offset-[6px] transition-colors hover:text-twilight-ink hover:decoration-sunset sm:text-twilight-ink/80 sm:decoration-white/30"
               >
                 See the work
               </a>
@@ -293,14 +309,14 @@ function Index() {
           </motion.div>
 
           <div className="absolute inset-x-0 bottom-0">
-            <div className="mx-auto flex max-w-[1240px] items-end justify-between px-6 pb-8 text-xs text-twilight-ink/60 sm:px-10">
-              <span>Video editing &amp; motion design</span>
-              <a href="#work" className="flex flex-col items-center gap-2 hover:text-twilight-ink" aria-label="Scroll to work">
-                <span className="relative block h-10 w-px overflow-hidden bg-white/20">
+            <div className="mx-auto grid max-w-[1240px] grid-cols-[1fr_auto_1fr] items-end gap-3 px-6 pb-6 text-[11px] text-twilight-ink/65 sm:px-10 sm:pb-8 sm:text-xs sm:text-twilight-ink/60">
+              <span className="leading-snug">Video editing &amp; motion design</span>
+              <a href="#work" className="flex flex-col items-center justify-self-center gap-2 hover:text-twilight-ink" aria-label="Scroll to work">
+                <span className="relative block h-8 w-px overflow-hidden bg-white/25 sm:h-10 sm:bg-white/20">
                   <span className="absolute inset-x-0 top-0 h-4 animate-[scroll-cue_2.2s_ease-in-out_infinite] bg-sunset" />
                 </span>
               </a>
-              <span>48–72h delivery</span>
+              <span className="text-right leading-snug">48–72h delivery</span>
             </div>
           </div>
         </section>
@@ -358,13 +374,13 @@ function Index() {
               </p>
             </Rise>
 
-            <div ref={cabinRef} className="relative mt-16 overflow-hidden rounded-[28px] sm:mt-20">
+            <div ref={cabinRef} className="relative mt-12 overflow-hidden rounded-[22px] sm:mt-20 sm:rounded-[28px]">
               <motion.img
                 src="/scenes/edit-cabin.webp"
                 alt="A cosy wooden cabin studio at night with an editing monitor, a warm lamp and mountains outside the window."
                 loading="lazy"
                 style={{ scale: cabinScale }}
-                className="aspect-[16/10] w-full object-cover sm:aspect-[16/8]"
+                className="aspect-[16/11] w-full object-cover sm:aspect-[16/8]"
               />
               <div
                 aria-hidden="true"
@@ -373,19 +389,19 @@ function Index() {
               />
             </div>
 
-            <Rise className="relative z-10 mx-auto -mt-24 max-w-5xl sm:-mt-40">
+            <Rise className="relative z-10 mx-auto -mt-8 max-w-5xl sm:-mt-40">
               <RetentionMonitor onStartProject={() => startProject()} />
             </Rise>
           </div>
 
           {/* Three steps, lots of air */}
-          <div className="mx-auto max-w-[1240px] px-6 py-28 sm:px-10 sm:py-36">
+          <div className="mx-auto max-w-[1240px] px-6 py-20 sm:px-10 sm:py-36">
             <Rise>
               <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">
                 Working together is simple.
               </h2>
             </Rise>
-            <div className="mt-16 grid gap-14 md:grid-cols-3 md:gap-10">
+            <div className="mt-10 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-10">
               {STEPS.map((s, i) => (
                 <Rise key={s.n} delay={i * 0.08}>
                   <div className="border-t border-white/12 pt-7">
@@ -477,14 +493,14 @@ function Index() {
           </div>
 
           <div id="brief" className="relative bg-[#0d0b1d]">
-            <div className="mx-auto grid max-w-[1240px] gap-14 px-6 pb-32 pt-8 sm:px-10 lg:grid-cols-12 lg:gap-16">
-              <Rise className="lg:col-span-4">
+            <div className="mx-auto grid max-w-[1240px] gap-12 px-6 pb-28 pt-8 sm:gap-14 sm:px-10 sm:pb-32 lg:grid-cols-12 lg:gap-16">
+              <Rise className="min-w-0 lg:col-span-4">
                 <h3 className="font-display text-3xl leading-tight">Prefer to just message?</h3>
-                <div className="mt-8 space-y-3">
-                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 px-4 py-3.5">
+                <div className="mt-7 space-y-3 sm:mt-8">
+                  <div className="flex min-w-0 items-center justify-between gap-2.5 overflow-hidden rounded-2xl border border-white/10 px-4 py-3.5">
                     <a
                       href={MAILTO}
-                      className="inline-flex min-w-0 items-center gap-2.5 text-sm text-twilight-ink transition-colors hover:text-sunset"
+                      className="inline-flex min-w-0 flex-1 items-center gap-2.5 text-sm text-twilight-ink transition-colors hover:text-sunset"
                     >
                       <Mail className="h-4 w-4 shrink-0 text-sunset" />
                       <span className="truncate">{EMAIL}</span>
@@ -539,8 +555,8 @@ function Index() {
                 )}
               </Rise>
 
-              <Rise delay={0.08} className="lg:col-span-8">
-                <div className="rounded-[28px] bg-[#faf9fc] p-7 text-[#16132e] sm:p-10">
+              <Rise delay={0.08} className="min-w-0 lg:col-span-8">
+                <div className="rounded-[24px] bg-[#faf9fc] p-6 text-[#16132e] sm:rounded-[28px] sm:p-10">
                   <h3 className="font-display text-3xl leading-tight">Start a project</h3>
                   <p className="mt-2 text-sm text-[#4c4968]">Takes about a minute.</p>
                   <div className="mt-8">
